@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bioprocess Spent-Media Economics Dataset: At-Line CE-MS vs Core vs Send-Out | OpenChemWorks</title>
+<meta name="description" content="Compare bioprocess spent-media TCO from 10 to 240 samples/month: published OpenChemWorks RUN-1 ($82.92/sample) and PLAN-1 ($99), UC Davis Vet Med ($161-$188), Bio-Synthesis ($300), and parameterized at-line CE-MS brackets. Download the 42-row CC BY 4.0 CSV.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://openchemworks.com/insights/spent-media-economics-dataset">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0C2340">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OpenChemWorks">
+<meta property="og:title" content="Bioprocess Spent-Media Economics Dataset: At-Line CE-MS vs Core vs Send-Out">
+<meta property="og:description" content="Compare bioprocess spent-media TCO from 10 to 240 samples/month: published OpenChemWorks RUN-1 ($82.92/sample) and PLAN-1 ($99), UC Davis Vet Med ($161-$188), Bio-Synthesis ($300), and parameterized at-line CE-MS brackets. Download the 42-row CC BY 4.0 CSV.">
+<meta property="og:url" content="https://openchemworks.com/insights/spent-media-economics-dataset">
+<meta property="og:image" content="https://openchemworks.com/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bioprocess Spent-Media Economics Dataset: At-Line CE-MS vs Core vs Send-Out">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://openchemworks.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://openchemworks.com/insights/"}, {"@type": "ListItem", "position": 3, "name": "Bioprocess Spent-Media Economics Dataset"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bioprocess Spent-Media Economics Dataset: At-Line CE-MS vs Core vs Send-Out", "description": "Compare bioprocess spent-media TCO from 10 to 240 samples/month: published OpenChemWorks RUN-1 ($82.92/sample) and PLAN-1 ($99), UC Davis Vet Med ($161-$188), Bio-Synthesis ($300), and parameterized at-line CE-MS break-even brackets. Download the 42-row CC BY 4.0 CSV.", "url": "https://openchemworks.com/insights/spent-media-economics-dataset", "mainEntityOfPage": "https://openchemworks.com/insights/spent-media-economics-dataset", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "inLanguage": "en-US", "image": "https://openchemworks.com/img/og-card.jpg", "author": {"@type": "Organization", "@id": "https://openchemworks.com/#business", "name": "OpenChemWorks", "url": "https://openchemworks.com/", "logo": {"@type": "ImageObject", "url": "https://openchemworks.com/icon-512.png"}}, "publisher": {"@type": "Organization", "@id": "https://openchemworks.com/#business", "name": "OpenChemWorks", "url": "https://openchemworks.com/", "logo": {"@type": "ImageObject", "url": "https://openchemworks.com/icon-512.png"}}, "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Bioprocess Spent-Media Total Cost of Ownership (TCO) & Turnaround Dataset (November 2026)", "description": "42-row multi-scenario dataset comparing monthly spend, effective per-sample cost, turnaround, and analyte coverage from 10 to 240 spent-media samples per month across OpenChemWorks (AA-1, Standing 15, PLAN-1, RUN-1), UC Davis Vet Med Amino Acid Lab, Bio-Synthesis, and three explicitly parameterized at-line CE-MS overhead brackets (no invented vendor quotes).", "url": "https://openchemworks.com/insights/spent-media-economics-dataset", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "@id": "https://openchemworks.com/#business", "name": "OpenChemWorks", "url": "https://openchemworks.com/"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://openchemworks.com/datasets/bioprocess-spent-media-tco-2026-11.csv"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are the at-line CE-MS rows parameterized brackets instead of a Repligen REBEL price quote?", "acceptedAnswer": {"@type": "Answer", "text": "Neither Repligen nor 908 Devices publishes open list pricing for the REBEL instrument, annual service contract, or microfluidic SMArt kits on public web pages. Rather than inventing a vendor quote, this dataset publishes three transparent algebraic overhead brackets alongside published send-out rates so you can inspect break-even sensitivity and plug your own vendor quote into our analyzer vs send-out calculator."}}, {"@type": "Question", "name": "What does one 24-point bioreactor run cost across OpenChemWorks, an academic core, and commercial send-out?", "acceptedAnswer": {"@type": "Answer", "text": "For 24 clarified spent-media time points, OpenChemWorks RUN-1 is $1,990 total ($82.92 per sample, $0 liquid prep) with a combined trend chart and chromatograms. At published list rates read November 5, 2026, UC Davis Vet Med (1 to 50 sample physiological tier) is $4,512 ($188 per sample, academic/industry tiers apply) and Bio-Synthesis (modified standard) is $7,200 ($300 per sample)."}}, {"@type": "Question", "name": "At what monthly sample volume does an at-line CE-MS system break even against RUN-1 or PLAN-1?", "acceptedAnswer": {"@type": "Answer", "text": "Against OpenChemWorks RUN-1 ($82.92 per sample), a low-overhead parameterized scenario ($1,500/month amortized CapEx plus service, $48/sample consumables and labor) breaks even around 43 samples per month, while a mid-overhead scenario ($2,500/month fixed plus $63/sample variable) breaks even near 126 samples per month. Against PLAN-1 ($99/sample), those break-evens are 30 and 70 samples per month."}}, {"@type": "Question", "name": "Does OpenChemWorks separate chemical glutamine decay from cellular amino acid uptake on RUN-1 runs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Including a matched fresh-medium baseline lets you pair raw AA-1 and RUN-1 concentrations with our free Spent-Media Depletion & Ammonia Estimator or add custom Python qAA mass-balance and feed-rebalancing modeling to your run deliverables."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261116a">
+<link rel="alternate" type="application/rss+xml" title="OpenChemWorks: methods, notes and insights" href="/feed.xml">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-27TQ6F9EE9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  try{var c=localStorage.getItem('ocw-consent');if(c==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
+  gtag('js', new Date());
+  gtag('config', 'G-27TQ6F9EE9');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ubar"><div class="container"><span>HPLC testing laboratory · Davis, California</span><span class="ubar-r"><span>Published prices</span><span>Book online</span><a href="mailto:info@openchemworks.com">info@openchemworks.com</a></span></div></div>
+<header class="topbar" id="topbar">
+  <div class="container">
+    <a class="logo" href="/" aria-label="OpenChemWorks home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0C2340"/><path d="M12 44 H20 C22 44 22.5 41 24 41 C25.5 41 26 44 27.5 44 H31" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44 C33 44 33.6 18 36.5 18 C39.4 18 40 44 42 44" fill="none" stroke="#E8792B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 44 H45.5 C47 44 47.5 36 49.5 36 C51.5 36 52 44 53 44" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="name">Open<em>Chem</em>Works</span><span class="sub">Analytical Laboratory · Davis, California</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span><span class="lbl">Menu</span></button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-services">Services</button><div class="mega" id="m-services"><a href="/services/amino-acid-analysis"><span class="t"><b>Free amino acid analysis</b><span class="d">19 amino acids and ammonia by AQC and HPLC. $150 per sample.</span></span></a><a href="/services/total-amino-acid-analysis"><span class="t"><b>Total amino acids</b><span class="d">Amino acid composition of proteins and powders after acid hydrolysis. $230 per sample.</span></span></a><a href="/services/creatine-testing"><span class="t"><b>Creatine testing</b><span class="d">Powders, capsules &amp; drinks $120; gummies &amp; chews $180 (incl. recovery).</span></span></a><a href="/services/supplement-lot-testing"><span class="t"><b>Supplement lot testing</b><span class="d">Every production or ingredient lot. $125 per sample at 15+ a month.</span></span></a><a href="/services/bioreactor-amino-acid-monitoring"><span class="t"><b>Bioreactor run package</b><span class="d">Up to 24 time points from one run, one trend chart. $1,990 per run.</span></span></a><a href="/services/method-development"><span class="t"><b>Custom HPLC methods</b><span class="d">Other compounds and matrices: a free feasibility call, then a documented method.</span></span></a><a href="/services/contract-manufacturers"><span class="t"><b>For CDMOs and contract labs</b><span class="d">Client projects and overflow work at published prices.</span></span></a><a href="/services/sample-submission"><span class="t"><b>How to send samples</b><span class="d">Volumes, containers, labeling and shipping.</span></span></a><div class="foot"><span>Prices on every page · book online</span><a href="/services/">All services →</a></div></div></div>
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-apps">Applications</button><div class="mega mega-icons" id="m-apps"><a href="/applications/cell-culture-media"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.9 L6.8,27.2 L7.3,26.6 L7.7,26.2 L8.1,24.8 L8.6,28.4 L9.0,27.9 L9.4,21.7 L9.8,24.0 L10.3,23.6 L10.7,23.7 L11.1,26.7 L11.5,26.6 L12.0,26.9 L12.4,26.7 L12.8,28.6 L13.2,26.9 L13.7,25.6 L14.1,28.5 L14.5,27.5 L15.0,12.1 L15.4,12.1 L15.8,27.4 L16.2,26.5 L16.7,23.9 L17.1,27.8 L17.5,25.3 L17.9,24.3 L18.4,28.5 L18.8,28.6 L19.2,20.9 L19.7,15.8 L20.1,27.1 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,28.2 L22.6,23.5 L23.1,25.6 L23.5,28.8 L23.9,29.0 L24.3,28.8 L24.8,26.6 L25.2,25.9 L25.6,28.7 L26.1,29.0 L26.5,28.8 L26.9,25.5 L27.3,23.3 L27.8,28.2 L28.2,29.0 L28.6,28.6 L29.0,26.2 L29.5,27.3 L29.9,28.6 L30.3,25.1 L30.8,24.0 L31.2,28.4 L31.6,29.0 L32.0,29.0 L32.5,28.9 L32.9,26.2 L33.3,24.5 L33.7,28.3 L34.2,27.9 L34.6,23.2 L35.0,26.2 L35.4,28.9 L35.9,29.0 L36.3,28.8 L36.7,26.6 L37.2,25.9 L37.6,28.7 L38.0,29.0 L38.4,29.0 L38.9,28.2 L39.3,27.3 L39.7,28.7 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cell culture media</b><span class="d">Glutamine, ammonia, asparagine and essential amino acids in fresh, fed and spent media.</span></span></a><a href="/applications/cell-and-gene-therapy"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.9 L6.8,27.2 L7.3,26.6 L7.7,26.2 L8.1,24.8 L8.6,28.4 L9.0,27.9 L9.4,21.7 L9.8,24.0 L10.3,23.6 L10.7,23.7 L11.1,26.7 L11.5,26.6 L12.0,26.9 L12.4,26.7 L12.8,28.6 L13.2,26.9 L13.7,25.6 L14.1,28.5 L14.5,27.5 L15.0,12.1 L15.4,12.1 L15.8,27.4 L16.2,26.5 L16.7,23.9 L17.1,27.8 L17.5,25.3 L17.9,24.3 L18.4,28.5 L18.8,28.6 L19.2,20.9 L19.7,15.8 L20.1,27.1 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,28.2 L22.6,23.5 L23.1,25.6 L23.5,28.8 L23.9,29.0 L24.3,28.8 L24.8,26.6 L25.2,25.9 L25.6,28.7 L26.1,29.0 L26.5,28.8 L26.9,25.5 L27.3,23.3 L27.8,28.2 L28.2,29.0 L28.6,28.6 L29.0,26.2 L29.5,27.3 L29.9,28.6 L30.3,25.1 L30.8,24.0 L31.2,28.4 L31.6,29.0 L32.0,29.0 L32.5,28.9 L32.9,26.2 L33.3,24.5 L33.7,28.3 L34.2,27.9 L34.6,23.2 L35.0,26.2 L35.4,28.9 L35.9,29.0 L36.3,28.8 L36.7,26.6 L37.2,25.9 L37.6,28.7 L38.0,29.0 L38.4,29.0 L38.9,28.2 L39.3,27.3 L39.7,28.7 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cell and gene therapy</b><span class="d">Spent-media amino acids and ammonia from T-cell, NK, iPSC and HEK293 vector runs.</span></span></a><a href="/applications/fermentation"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.6 L6.8,23.7 L7.3,22.0 L7.7,24.1 L8.1,22.2 L8.6,28.0 L9.0,27.6 L9.4,19.0 L9.8,22.6 L10.3,25.0 L10.7,25.1 L11.1,26.5 L11.5,25.8 L12.0,22.4 L12.4,21.0 L12.8,27.9 L13.2,25.1 L13.7,22.7 L14.1,28.1 L14.5,27.5 L15.0,12.1 L15.4,12.1 L15.8,27.4 L16.2,26.0 L16.7,22.9 L17.1,27.6 L17.5,25.3 L17.9,24.3 L18.4,28.5 L18.8,28.8 L19.2,25.8 L19.7,23.8 L20.1,28.3 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,28.1 L22.6,22.7 L23.1,25.1 L23.5,28.8 L23.9,29.0 L24.3,28.9 L24.8,26.9 L25.2,26.3 L25.6,28.7 L26.1,29.0 L26.5,28.8 L26.9,25.5 L27.3,23.3 L27.8,28.2 L28.2,29.0 L28.6,28.5 L29.0,25.6 L29.5,26.9 L29.9,28.6 L30.3,25.3 L30.8,24.3 L31.2,28.5 L31.6,29.0 L32.0,29.0 L32.5,28.9 L32.9,26.2 L33.3,24.5 L33.7,28.3 L34.2,27.8 L34.6,22.3 L35.0,25.8 L35.4,28.9 L35.9,29.0 L36.3,28.8 L36.7,26.3 L37.2,25.5 L37.6,28.6 L38.0,29.0 L38.4,29.0 L38.9,28.1 L39.3,27.2 L39.7,28.7 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Precision &amp; microbial fermentation</b><span class="d">Free amino acids and ammonia in yeast, fungal and bacterial broths.</span></span></a><a href="/applications/cultivated-meat"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.7 L6.8,24.0 L7.3,22.2 L7.7,22.2 L8.1,19.0 L8.6,27.6 L9.0,27.9 L9.4,21.2 L9.8,23.8 L10.3,23.7 L10.7,23.7 L11.1,24.8 L11.5,23.3 L12.0,13.7 L12.4,10.2 L12.8,26.7 L13.2,24.7 L13.7,22.0 L14.1,28.0 L14.5,28.7 L15.0,25.7 L15.4,25.7 L15.8,28.5 L16.2,23.9 L16.7,18.4 L17.1,26.7 L17.5,22.8 L17.9,21.1 L18.4,28.1 L18.8,28.8 L19.2,25.5 L19.7,23.4 L20.1,28.2 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,28.1 L22.6,22.4 L23.1,25.0 L23.5,28.8 L23.9,29.0 L24.3,28.7 L24.8,24.0 L25.2,22.6 L25.6,28.3 L26.1,29.0 L26.5,28.7 L26.9,22.9 L27.3,19.0 L27.8,27.6 L28.2,29.0 L28.6,28.3 L29.0,23.8 L29.5,25.8 L29.9,28.4 L30.3,22.3 L30.8,20.5 L31.2,28.0 L31.6,29.0 L32.0,29.0 L32.5,28.7 L32.9,23.5 L33.3,20.1 L33.7,27.7 L34.2,27.1 L34.6,18.4 L35.0,23.9 L35.4,28.8 L35.9,29.0 L36.3,28.7 L36.7,24.9 L37.2,23.8 L37.6,28.4 L38.0,29.0 L38.4,28.9 L38.9,27.7 L39.3,26.3 L39.7,28.5 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cultivated meat</b><span class="d">Spent-media profiles for media cost, recycling and hydrolysate media.</span></span></a><a href="/applications/protein-hydrolysates"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.3 L6.8,19.2 L7.3,16.1 L7.7,20.6 L8.1,17.6 L8.6,27.3 L9.0,26.1 L9.4,8.5 L9.8,15.9 L10.3,22.7 L10.7,23.0 L11.1,23.6 L11.5,22.7 L12.0,28.3 L12.4,29.0 L12.8,29.0 L13.2,29.0 L13.7,29.0 L14.1,29.0 L14.5,29.0 L15.0,29.0 L15.4,29.0 L15.8,28.8 L16.2,24.3 L16.7,19.3 L17.1,26.8 L17.5,22.4 L17.9,20.6 L18.4,28.1 L18.8,28.7 L19.2,23.4 L19.7,19.9 L20.1,27.7 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,26.4 L22.6,10.8 L23.1,17.8 L23.5,28.4 L23.9,29.0 L24.3,28.4 L24.8,20.8 L25.2,18.5 L25.6,27.8 L26.1,29.0 L26.5,28.4 L26.9,17.8 L27.3,10.8 L27.8,26.4 L28.2,29.0 L28.6,28.0 L29.0,22.2 L29.5,24.8 L29.9,28.0 L30.3,17.5 L30.8,14.4 L31.2,27.4 L31.6,29.0 L32.0,29.0 L32.5,28.6 L32.9,22.0 L33.3,17.6 L33.7,27.3 L34.2,25.0 L34.6,7.2 L35.0,18.5 L35.4,28.6 L35.9,29.0 L36.3,28.4 L36.7,20.8 L37.2,18.5 L37.6,27.8 L38.0,29.0 L38.4,29.0 L38.9,27.8 L39.3,26.6 L39.7,28.6 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Protein hydrolysates &amp; peptones</b><span class="d">Free and total amino acids: lot checks and how much is still in peptides.</span></span></a><a href="/applications/wine-and-brewing"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.9 L6.8,27.0 L7.3,26.3 L7.7,25.9 L8.1,24.4 L8.6,28.3 L9.0,28.4 L9.4,25.1 L9.8,26.5 L10.3,27.5 L10.7,27.5 L11.1,27.2 L11.5,26.5 L12.0,23.8 L12.4,22.6 L12.8,28.2 L13.2,28.2 L13.7,27.6 L14.1,28.8 L14.5,27.5 L15.0,12.1 L15.4,12.1 L15.8,27.2 L16.2,21.0 L16.7,12.4 L17.1,25.8 L17.5,25.9 L17.9,25.1 L18.4,28.6 L18.8,28.8 L19.2,25.0 L19.7,22.6 L20.1,28.1 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,26.4 L22.6,10.8 L23.1,17.8 L23.5,28.4 L23.9,29.0 L24.3,28.9 L24.8,28.0 L25.2,27.7 L25.6,28.9 L26.1,29.0 L26.5,29.0 L26.9,28.1 L27.3,27.5 L27.8,28.8 L28.2,29.0 L28.6,28.8 L29.0,27.9 L29.5,28.3 L29.9,28.8 L30.3,27.3 L30.8,26.8 L31.2,28.8 L31.6,29.0 L32.0,29.0 L32.5,28.9 L32.9,27.9 L33.3,27.3 L33.7,28.7 L34.2,28.6 L34.6,26.8 L35.0,27.9 L35.4,29.0 L35.9,29.0 L36.3,28.9 L36.7,27.8 L37.2,27.5 L37.6,28.8 L38.0,29.0 L38.4,29.0 L38.9,28.4 L39.3,27.7 L39.7,28.8 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Wine &amp; brewing</b><span class="d">Ammonia and amino acids in juice and wort, to calculate YAN.</span></span></a><a href="/applications/label-claims"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.9 L6.8,27.4 L7.3,26.8 L7.7,26.7 L8.1,24.1 L8.6,11.6 L9.0,11.6 L9.4,23.8 L9.8,26.3 L10.3,24.2 L10.7,24.3 L11.1,27.3 L11.5,27.1 L12.0,24.1 L12.4,23.0 L12.8,28.3 L13.2,29.0 L13.7,28.5 L14.1,23.6 L14.5,23.3 L15.0,25.7 L15.4,26.2 L15.8,28.6 L16.2,25.9 L16.7,22.5 L17.1,27.7 L17.5,26.8 L17.9,26.2 L18.4,28.7 L18.8,28.8 L19.2,26.2 L19.7,24.4 L20.1,28.3 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,28.5 L22.6,25.6 L23.1,26.9 L23.5,28.9 L23.9,29.0 L24.3,28.9 L24.8,27.6 L25.2,27.2 L25.6,28.8 L26.1,29.0 L26.5,28.9 L26.9,26.5 L27.3,25.0 L27.8,28.4 L28.2,29.0 L28.6,28.8 L29.0,27.3 L29.5,28.0 L29.9,28.7 L30.3,25.1 L30.8,24.0 L31.2,28.4 L31.6,29.0 L32.0,29.0 L32.5,28.8 L32.9,25.8 L33.3,23.8 L33.7,28.2 L34.2,27.5 L34.6,20.7 L35.0,25.0 L35.4,28.8 L35.9,29.0 L36.3,28.9 L36.7,27.4 L37.2,26.9 L37.6,28.8 L38.0,29.0 L38.4,29.0 L38.9,29.0 L39.3,29.0 L39.7,29.0 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Supplements, beverages &amp; pet food</b><span class="d">BCAAs, glutamine, arginine and creatine against the label.</span></span></a><div class="foot"><span>One method per question, every sample type</span><a href="/applications/">All applications →</a></div></div></div>
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-res" aria-current="true">Resources</button><div class="mega" id="m-res"><a href="/methods/"><span class="t"><b>Methods library</b><span class="d">How the analysis works: derivatization, hydrolysis, sample prep, QC, reading a profile.</span></span></a><a href="/insights/"><span class="t"><b>Guides</b><span class="d">Costs, label checks, spiking tests, method choice and more.</span></span></a><a href="/jobs/"><span class="t"><b>Testing by task</b><span class="d">Start from what you need to find out.</span></span></a><a href="/notes/"><span class="t"><b>Application notes</b><span class="d">Glutamine and ammonia, hydrolysates, cultivated-meat media costs.</span></span></a><a href="/tools"><span class="t"><b>Tools</b><span class="d">Unit converter and analyzer-or-send-out calculator.</span></span></a><a href="/example-report.pdf"><span class="t"><b>Example report</b><span class="d">What every report includes: results, chromatogram, QC.</span></span></a><div class="foot"><span>Every page cites its sources</span><a href="/insights/">All guides →</a></div></div></div>
+      <a href="/pricing">Prices</a>
+      <a href="/about">About</a>
+      <a class="btn btn-orange ob-cta" href="/pricing#order">Price &amp; book<span class="ob-badge" hidden></span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="phero">
+<canvas aria-hidden="true" class="anim" data-anim="quiet" id="heroAnim"></canvas>
+<div class="container">
+<div class="inner">
+<nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a><span class="sep">/</span><a href="/insights/">Guides</a><span class="sep">/</span><span aria-current="page">Bioprocess Spent-Media Economics Dataset</span></nav>
+<span class="kicker">Insights &middot; Open Dataset</span>
+<h1>Bioprocess Spent-Media Economics Dataset: At-Line CE-MS vs. Academic Core vs. Commercial Send-Out</h1>
+<div class="meta-row"><span>Published November 29, 2026</span><span>Updated November 29, 2026</span><span>OpenChemWorks Laboratory</span></div>
+</div>
+</div>
+</section>
+<section class="section art-sec"><div class="container art-grid">
+<aside class="art-rail"><nav aria-label="On this page" class="toc2"><b>On this page</b><ol><li><a href="#at-a-glance">The short answer</a></li><li><a href="#rules">Strict non-fabrication rules</a></li><li><a href="#single-run">1 fed-batch run (24 samples/mo)</a></li><li><a href="#four-runs">4 fed-batch runs (96 samples/mo)</a></li><li><a href="#full-matrix">Full 42-row TCO matrix (10 to 240/mo)</a></li><li><a href="#breakeven">Break-even sensitivity vs. vendor quotes</a></li><li><a href="#operational-tradeoffs">Analyte scope, turnaround &amp; modeling</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#methods-sources">Methods and sources</a></li></ol></nav></aside>
+<div class="art-main"><article class="prose">
+<p class="updated"><strong>Published November 29, 2026. Published send-out and academic-core rates verified November 5, 2026; at-line CE-MS columns are explicit algebraic sensitivity brackets (not vendor quotes).</strong></p>
+
+<div class="summary-box rv"><h2 id="at-a-glance">The short answer</h2>
+<ul>
+<li><strong>Below 40 to 125 spent-media samples per month, send-out HPLC beats owning an at-line instrument on monthly cash cost.</strong> A single 24-point fed-batch run on OpenChemWorks <code>RUN-1</code> is <strong>$1,990 ($82.92 per sample, $0 liquid prep)</strong> with zero capital expenditure, zero service contract, and a combined depletion chart plus chromatograms.</li>
+<li><strong>Published academic core and quote-based send-out rates span $161 to $300 per sample.</strong> Verified list prices read November 5, 2026 place UC Davis Vet Med physiological panels at <strong>$188/sample (1 to 50)</strong> or <strong>$161/sample (51+)</strong> (~1 week) and Bio-Synthesis modified/blank standards at <strong>$300/sample</strong> (5 to 7 business days).</li>
+<li><strong>At-line CE-MS (e.g., Repligen / 908 Devices REBEL) is quote-only publicly.</strong> Rather than invent vendor pricing, the 42-row CSV models three transparent overhead brackets (<code>$1,500</code>, <code>$2,500</code>, and <code>$3,500/mo</code> amortized CapEx + service; <code>$48</code> to <code>$78/sample</code> consumables + operator labor) so you can benchmark break-even before signing a CapEx PO.</li>
+<li><strong>Scope honesty:</strong> OpenChemWorks provides research, process development, and internal process-monitoring data (non-ISO 17025, non-GLP, non-GMP), with optional Python <code>qAA</code> uptake and thermal glutamine separation modeling.</li>
+</ul>
+</div>
+
+<p><a class="btn btn-orange" href="/pricing?add=RUN-1#order">Book RUN-1 ($1,990 / 24 pts)</a> <a class="btn btn-outline-blue" href="/datasets/bioprocess-spent-media-tco-2026-11.csv" download>Download 42-Row TCO Dataset (CSV)</a> <a class="btn btn-outline-blue" href="/tools/analyzer-vs-send-out-calculator">Plug In Your Own Vendor Quote</a></p>
+
+<h2 id="rules">Strict data &amp; non-fabrication rules</h2>
+<p>Process development teams evaluating spent-media analytics often run into opaque CapEx spreadsheets or unverified competitor assumptions. This dataset follows three strict accounting rules:</p>
+<ol>
+<li><strong>Published send-out and core rates only:</strong> External send-out benchmarks are included only where a per-sample US dollar rate is published on the provider's open website (OpenChemWorks, UC Davis Vet Med Amino Acid Laboratory, Bio-Synthesis). Quote-only laboratories are not estimated.</li>
+<li><strong>Zero invented hardware vendor quotes:</strong> Repligen (formerly 908 Devices) publishes technical specifications for the REBEL / REBEL XT at-line CE-MS analyzer (<code>10 uL</code> minimum sample with <code>10x</code> dilution, <code>~10 to 15 min/sample</code> runtime, up to <code>200 runs</code> per microfluidic SMArt kit, <code>21 CFR Part 11</code> software readiness), but does not publish instrument CapEx, service contract, or kit list prices publicly. All at-line CE-MS rows in this dataset are explicitly labeled <em>Parameterized Sensitivity Brackets</em>, never vendor quotes.</li>
+<li><strong>Full TCO parity:</strong> Every in-house bracket adds both fixed monthly amortization (5-year straight-line instrument depreciation + annual preventive maintenance / 12) and variable run cost (consumables + <code>0.15 hr</code> spin-down/prep/data-review labor at <code>$85/hr</code> loaded = <code>$12.75/sample</code>). Clarified liquid spent media carries <code>$0</code> prep surcharge at OpenChemWorks.</li>
+</ol>
+
+<h2 id="single-run">Scenario 1: One fed-batch run per month (24 time points)</h2>
+<p>For a team running 1 fed-batch bioreactor campaign per month (or 2 runs with 12 time points each = 24 samples/month), fixed hardware amortization dominates per-sample economics.</p>
+
+<figure class="viz rv">
+<p class="viz-title">Monthly spend at 24 samples/month (1 bioreactor run)</p>
+<p class="viz-sub">Published rates vs. parameterized at-line CE-MS overhead brackets (lower is less cash spent). Orange is OpenChemWorks RUN-1.</p>
+<div class="vbars">
+<div class="vb-row"><div class="vb-head"><span class="vb-name">OpenChemWorks RUN-1 (24 pts, $82.92/sample)</span><span class="vb-val">$1,990</span></div><div class="vb-track"><div class="vb-fill hl" style="--w:27.6%;transition-delay:0ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">At-Line CE-MS Bracket A (Low model: $1.5k + $48/n)</span><span class="vb-val">$2,652</span></div><div class="vb-track"><div class="vb-fill" style="--w:36.8%;transition-delay:80ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">OpenChemWorks Standing 15 ($125/sample)</span><span class="vb-val">$3,000</span></div><div class="vb-track"><div class="vb-fill" style="--w:41.7%;transition-delay:160ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">At-Line CE-MS Bracket B (Mid model: $2.5k + $63/n)</span><span class="vb-val">$4,012</span></div><div class="vb-track"><div class="vb-fill" style="--w:55.7%;transition-delay:240ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">UC Davis Vet Med (1-50 tier, $188/sample)</span><span class="vb-val">$4,512</span></div><div class="vb-track"><div class="vb-fill" style="--w:62.7%;transition-delay:320ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">At-Line CE-MS Bracket C (High model: $3.5k + $78/n)</span><span class="vb-val">$5,372</span></div><div class="vb-track"><div class="vb-fill" style="--w:74.6%;transition-delay:400ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">Bio-Synthesis Modified Standard ($300/sample)</span><span class="vb-val">$7,200</span></div><div class="vb-track"><div class="vb-fill" style="--w:100.0%;transition-delay:480ms"></div></div></div>
+<div class="vb-axis"><span>$0</span><span>$3,600</span><span>$7,200</span></div>
+</div>
+<figcaption>Figure 1: Total monthly outlay for 24 clarified spent-media time points. OpenChemWorks RUN-1 ($1,990) undercuts even the lowest parameterized at-line overhead model ($2,652) and saves $2,522/month vs. published UC Davis Vet Med physiological rates.</figcaption>
+</figure>
+
+<h2 id="four-runs">Scenario 2: Four fed-batch runs per month (96 samples/mo)</h2>
+<p>At 96 samples/month (4 fed-batch runs or a biweekly perfusion cadence), volume discounts narrow the gap against low-overhead hardware models while mid- and high-overhead hardware brackets still exceed send-out HPLC.</p>
+
+<figure class="viz rv">
+<p class="viz-title">Monthly spend at 96 samples/month (4 bioreactor runs)</p>
+<p class="viz-sub">Published rates vs. parameterized at-line CE-MS overhead brackets at 96 samples/month.</p>
+<div class="vbars">
+<div class="vb-row"><div class="vb-head"><span class="vb-name">At-Line CE-MS Bracket A (Low model: $1.5k + $48/n)</span><span class="vb-val">$6,108</span></div><div class="vb-track"><div class="vb-fill" style="--w:21.2%;transition-delay:0ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">OpenChemWorks 4x RUN-1 ($82.92/sample)</span><span class="vb-val">$7,960</span></div><div class="vb-track"><div class="vb-fill hl" style="--w:27.6%;transition-delay:80ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">At-Line CE-MS Bracket B (Mid model: $2.5k + $63/n)</span><span class="vb-val">$8,548</span></div><div class="vb-track"><div class="vb-fill" style="--w:29.7%;transition-delay:160ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">OpenChemWorks PLAN-1 (30+/mo 6-mo, $99/sample)</span><span class="vb-val">$9,504</span></div><div class="vb-track"><div class="vb-fill hl" style="--w:33.0%;transition-delay:240ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">At-Line CE-MS Bracket C (High model: $3.5k + $78/n)</span><span class="vb-val">$10,988</span></div><div class="vb-track"><div class="vb-fill" style="--w:38.2%;transition-delay:320ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">UC Davis Vet Med (51+ tier, $161/sample)</span><span class="vb-val">$15,456</span></div><div class="vb-track"><div class="vb-fill" style="--w:53.7%;transition-delay:400ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">Bio-Synthesis Modified Standard ($300/sample)</span><span class="vb-val">$28,800</span></div><div class="vb-track"><div class="vb-fill" style="--w:100.0%;transition-delay:480ms"></div></div></div>
+<div class="vb-axis"><span>$0</span><span>$14,400</span><span>$28,800</span></div>
+</div>
+<figcaption>Figure 2: Monthly spend at 96 samples/month. Only the lowest-overhead hardware scenario ($6,108) beats 4x RUN-1 ($7,960), while mid ($8,548) and high ($10,988) overhead scenarios remain more expensive than send-out HPLC.</figcaption>
+</figure>
+
+<h2 id="full-matrix">Full 42-row TCO matrix (10 to 240 samples/month)</h2>
+<p>The summary table below condenses effective per-sample cost (USD/sample) across all six throughput levels in the machine-readable CSV. Note that OpenChemWorks <code>PILOT</code> offers new liquid customers 5 <code>AA-1</code> samples for <strong>$250 total ($50/sample)</strong>, credited in full toward a first order of 20+ samples within 90 days.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Monthly Samples</th><th>OCW RUN-1 Optimal</th><th>OCW Standing / PLAN-1</th><th>UC Davis Vet Med</th><th>Bio-Synthesis</th><th>At-Line Bracket A ($1.5k + $48n)</th><th>At-Line Bracket B ($2.5k + $63n)</th><th>At-Line Bracket C ($3.5k + $78n)</th></tr></thead>
+<tbody>
+<tr><td><strong>10</strong> (pilot/screen)</td><td><strong>$150.00</strong> ($1,500)</td><td>$150.00 ($1,500)</td><td>$188.00 ($1,880)</td><td>$300.00 ($3,000)</td><td>$198.00 ($1,980)</td><td>$313.00 ($3,130)</td><td>$428.00 ($4,280)</td></tr>
+<tr><td><strong>24</strong> (1 run)</td><td><strong>$82.92</strong> ($1,990)</td><td>$125.00 ($3,000)</td><td>$188.00 ($4,512)</td><td>$300.00 ($7,200)</td><td>$110.50 ($2,652)</td><td>$167.17 ($4,012)</td><td>$223.83 ($5,372)</td></tr>
+<tr><td><strong>48</strong> (2 runs)</td><td>$82.92 ($3,980)</td><td>$99.00 ($4,752)</td><td>$188.00 ($9,024)</td><td>$300.00 ($14,400)</td><td><strong>$79.25</strong> ($3,804)</td><td>$115.08 ($5,524)</td><td>$150.92 ($7,244)</td></tr>
+<tr><td><strong>96</strong> (4 runs)</td><td>$82.92 ($7,960)</td><td>$99.00 ($9,504)</td><td>$161.00 ($15,456)</td><td>$300.00 ($28,800)</td><td><strong>$63.63</strong> ($6,108)</td><td>$89.04 ($8,548)</td><td>$114.46 ($10,988)</td></tr>
+<tr><td><strong>150</strong> (perfusion)</td><td>$83.56 ($12,534)</td><td>$99.00 ($14,850)</td><td>$161.00 ($24,150)</td><td>$300.00 ($45,000)</td><td><strong>$58.00</strong> ($8,700)</td><td>$79.67 ($11,950)</td><td>$101.33 ($15,200)</td></tr>
+<tr><td><strong>240</strong> (10 runs)</td><td>$82.92 ($19,900)</td><td>$99.00 ($23,760)</td><td>$161.00 ($38,640)</td><td>$300.00 ($72,000)</td><td><strong>$54.25</strong> ($13,020)</td><td>$73.42 ($17,620)</td><td>$92.58 ($22,220)</td></tr>
+</tbody>
+</table>
+</div>
+<p><a class="btn btn-outline-blue" href="/datasets/bioprocess-spent-media-tco-2026-11.csv" download>Download full 42-row CSV dataset (CC BY 4.0)</a></p>
+
+<h2 id="breakeven">Break-even sensitivity vs. actual vendor quotes</h2>
+<p>Because hardware break-even follows <code>N_be = Fixed_Monthly / (SendOut_Rate - Variable_Per_Sample)</code>, small shifts in your chip/cartridge cost or annual service contract move the break-even volume dramatically:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Parameterized At-Line Scenario</th><th>Fixed Monthly Assumption</th><th>Variable / Sample (Cons. + Labor)</th><th>Break-Even vs. PLAN-1 ($99/sample)</th><th>Break-Even vs. RUN-1 ($82.92/sample)</th></tr></thead>
+<tbody>
+<tr><td><strong>Bracket A (Low Overhead)</strong></td><td>$1,500/mo</td><td>$48.00 ($35.25 + $12.75)</td><td><strong>30 samples/mo</strong> (~1.3 runs)</td><td><strong>43 samples/mo</strong> (~1.8 runs)</td></tr>
+<tr><td><strong>Bracket B (Mid Overhead)</strong></td><td>$2,500/mo</td><td>$63.00 ($50.25 + $12.75)</td><td><strong>70 samples/mo</strong> (~2.9 runs)</td><td><strong>126 samples/mo</strong> (~5.2 runs)</td></tr>
+<tr><td><strong>Bracket C (High Overhead)</strong></td><td>$3,500/mo</td><td>$78.00 ($65.25 + $12.75)</td><td><strong>167 samples/mo</strong> (~7.0 runs)</td><td><strong>712 samples/mo</strong> (~29.7 runs)</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Why this matters before signing a CapEx PO:</strong> If your actual vendor quote lands near Bracket B or Bracket C once annual service, microfluidic kits, QC/calibration injections, and analyst review time are included, send-out <code>RUN-1</code> stays cheaper up through 5+ bioreactor runs per month, freeing capital until your steady-state utilization is locked in. Run your own exact vendor numbers through our <a href="/tools/analyzer-vs-send-out-calculator">Analyzer vs. Send-Out Calculator</a>.</p>
+
+<h2 id="operational-tradeoffs">Analyte scope, turnaround &amp; computational modeling</h2>
+<ul>
+<li><strong>What at-line CE-MS buys you:</strong> Same-shift decisions inside your own lab (<code>~10 to 15 min/sample</code> runtime on REBEL) plus water-soluble vitamins and intact dipeptides (such as alanyl-glutamine) alongside amino acids. It requires bench space, trained operator coverage, and preventive maintenance.</li>
+<li><strong>What OpenChemWorks send-out HPLC buys you:</strong> Zero CapEx, 19 free amino acids plus <strong>ammonia</strong> (critical for CHO/HEK293 inhibition tracking) by AQC C18 HPLC-UV/FLD, raw chromatograms and calibration QC on every sample, and <strong>3 to 5 business days</strong> standard turnaround (<strong>overnight turnaround available on request</strong>).</li>
+<li><strong>What academic cores buy you:</strong> Subsidized internal rates for university investigators; external industry users face industry rate tiers, longer queues (1 to 5+ weeks), and ninhydrin IEC sensitivity to salts or buffers without pre-screening.</li>
+<li><strong>Computational Spent-Media Process Optimization Modeling:</strong> Beyond raw concentration tables, pair any <code>RUN-1</code> or <code>AA-1</code> batch with our <a href="/tools/spent-media-depletion-estimator">Spent-Media Depletion &amp; Ammonia Estimator</a> and <a href="/notes/spent-media-glutamine-deamidation-qaa">Glutamine Thermal Decay vs. Cellular qAA ODE Note</a> to separate 37 C chemical deamidation (<code>k_chem = 0.105/day</code>) from biological uptake (<code>qAA</code>, pmol/cell/day) and pinpoint over-fed amino acids before your next feed reformulation.</li>
+</ul>
+
+<h2 id="faq">Frequently asked questions</h2>
+<p><strong>Why are the at-line CE-MS rows parameterized brackets instead of a Repligen REBEL price quote?</strong><br>Neither Repligen nor 908 Devices publishes open list pricing for the REBEL instrument, annual service contract, or microfluidic SMArt kits on public web pages. Rather than inventing a vendor quote, this dataset publishes three transparent algebraic overhead brackets alongside published send-out rates so you can inspect break-even sensitivity and plug your own vendor quote into our <a href="/tools/analyzer-vs-send-out-calculator">analyzer vs send-out calculator</a>.</p>
+<p><strong>What does one 24-point bioreactor run cost across OpenChemWorks, an academic core, and commercial send-out?</strong><br>For 24 clarified spent-media time points, OpenChemWorks <code>RUN-1</code> is $1,990 total ($82.92 per sample, $0 liquid prep) with a combined trend chart and chromatograms. At published list rates read November 5, 2026, UC Davis Vet Med (1 to 50 sample physiological tier) is $4,512 ($188 per sample, academic/industry tiers apply) and Bio-Synthesis (modified standard) is $7,200 ($300 per sample).</p>
+<p><strong>At what monthly sample volume does an at-line CE-MS system break even against RUN-1 or PLAN-1?</strong><br>Against OpenChemWorks <code>RUN-1</code> ($82.92 per sample), a low-overhead parameterized scenario ($1,500/month amortized CapEx plus service, $48/sample consumables and labor) breaks even around 43 samples per month, while a mid-overhead scenario ($2,500/month fixed plus $63/sample variable) breaks even near 126 samples per month. Against <code>PLAN-1</code> ($99/sample), those break-evens are 30 and 70 samples per month.</p>
+<p><strong>Does OpenChemWorks separate chemical glutamine decay from cellular amino acid uptake on RUN-1 runs?</strong><br>Yes. Including a matched fresh-medium baseline lets you pair raw <code>AA-1</code> and <code>RUN-1</code> concentrations with our free <a href="/tools/spent-media-depletion-estimator">Spent-Media Depletion &amp; Ammonia Estimator</a> or add custom Python <code>qAA</code> mass-balance and feed-rebalancing modeling to your run deliverables.</p>
+
+<h2 id="methods-sources">Methods and sources</h2>
+<ul>
+<li>OpenChemWorks published pricing (<a href="/pricing">/pricing</a>) and bioreactor monitoring (<a href="/services/bioreactor-amino-acid-monitoring">RUN-1</a>): <code>AA-1</code> $150, <code>Standing 15</code> $125, <code>PLAN-1</code> $99 (6-mo plan), <code>RUN-1</code> $1,990 (up to 24 time points), <code>PILOT</code> $250 (5 liquid <code>AA-1</code> samples), $0 prep for clarified liquids, $180 online minimum.</li>
+<li>UC Davis School of Veterinary Medicine Amino Acid Laboratory, Services and Current Rates (effective December 2024; read November 5, 2026): Physiological panel $188 (1-50 samples), $161 (51+ samples), approx. 1 week turnaround. https://www.vetmed.ucdavis.edu/labs/amino-acid-laboratory</li>
+<li>Bio-Synthesis, Amino Acid Analysis and Quantification Services (read November 5, 2026): Modified or blank standard $300/sample, 5-7 business days. https://www.biosyn.com/amino-acid-analysis.aspx</li>
+<li>Repligen / 908 Devices REBEL technical specifications (public product literature): microfluidic CE-ESI-HPMS, 10 uL sample input (10x min dilution), ~10-15 min/sample runtime, up to 200 runs per SMArt kit, ~30+ analytes (amino acids, dipeptides, vitamins, biogenic amines). Pricing not publicly listed; modeled as parameterized brackets only.</li>
+<li>Machine-readable dataset: <a href="/datasets/bioprocess-spent-media-tco-2026-11.csv" download>/datasets/bioprocess-spent-media-tco-2026-11.csv</a> (42 rows, CC BY 4.0).</li>
+<li>Paired reading: <a href="/insights/repligen-rebel-vs-send-out-spent-media-analysis">Repligen (908 Devices) REBEL vs send-out spent media analysis</a>, <a href="/applications/spent-media">Spent media analysis</a>, and <a href="/insights/amino-acid-testing-price-index">2026 US Lab Price Index</a>.</li>
+</ul>
+
+<p class="review-line">OpenChemWorks Laboratory &middot; Reviewed by the OpenChemWorks laboratory &middot; Published November 29, 2026</p>
+</article></div></div></section>
+<section class="section band tight">
+<div class="container">
+<div class="section-title" style="margin-bottom:1.6rem"><h2>Related tools and guides</h2></div>
+<div class="tiles">
+<a class="tile plain" href="/tools/analyzer-vs-send-out-calculator"><span class="body"><span class="eyebrow">Calculator</span><h3>Analyzer vs. Send-Out Calculator</h3><p>Enter your actual vendor CapEx, service, and chip quotes to find exact monthly break-even.</p><span class="go">Calculate &rarr;</span></span></a>
+<a class="tile plain" href="/tools/spent-media-depletion-estimator"><span class="body"><span class="eyebrow">Calculator</span><h3>Spent-Media Depletion &amp; NH3 Estimator</h3><p>Forecast amino acid exhaustion day and separate 37 C glutamine thermal decay from cellular qAA.</p><span class="go">Model &rarr;</span></span></a>
+<a class="tile plain" href="/notes/spent-media-glutamine-deamidation-qaa"><span class="body"><span class="eyebrow">Application Note &middot; CSV</span><h3>Glutamine Thermal Decay vs. Cellular qAA</h3><p>Coupled ODE equations and kinetic reference CSV for bioreactor feed rebalancing.</p><span class="go">Read &rarr;</span></span></a>
+<a class="tile plain" href="/insights/repligen-rebel-vs-send-out-spent-media-analysis"><span class="body"><span class="eyebrow">Comparison</span><h3>Repligen REBEL vs. Send-Out Analysis</h3><p>Turnaround, analyte panel scope, and when send-out RUN-1 outperforms CapEx.</p><span class="go">Read &rarr;</span></span></a>
+</div>
+</div>
+</section>
+<section class="cta-band">
+<div class="container">
+<div class="cta-copy"><span class="kicker">Bioreactor RUN-1 &amp; Modeling</span><h2>Monitor one full run for $1,990</h2><p>Up to 24 clarified spent-media time points, 19 amino acids plus ammonia, combined trend chart, raw chromatograms, and $0 liquid prep. Overnight turnaround available on request.</p></div>
+<div class="cta-side">
+<ul class="cta-prices"><li><span>RUN-1 (up to 24 pts)</span><b>$1,990</b></li><li><span>Standing 15 / PLAN-1</span><b>$125 / $99</b></li><li><span>5-Sample Liquid Pilot</span><b>$250</b></li></ul>
+<div class="actions"><a class="btn btn-orange" href="/pricing?add=RUN-1#order">Book RUN-1 ($1,990)</a><a class="btn btn-outline-white" href="/quote">Request Run + Modeling Quote</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="ft3">
+  <div class="container">
+    <div class="f-brand">
+      <a class="logo logo-inv" href="/" aria-label="OpenChemWorks home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0C2340"/><path d="M12 44 H20 C22 44 22.5 41 24 41 C25.5 41 26 44 27.5 44 H31" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44 C33 44 33.6 18 36.5 18 C39.4 18 40 44 42 44" fill="none" stroke="#E8792B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 44 H45.5 C47 44 47.5 36 49.5 36 C51.5 36 52 44 53 44" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="name">Open<em>Chem</em>Works</span><span class="sub">Analytical Laboratory · Davis, California</span></span>
+    </a>
+      <p>Independent analytical testing laboratory. Amino acids, creatine and custom HPLC methods, with published prices and online booking.</p>
+      <p><a href="mailto:info@openchemworks.com">info@openchemworks.com</a><br>720 Olive Drive Suite G, Davis, CA 95616</p>
+      <p class="f-cta"><a class="btn btn-orange" href="/pricing#order">Price &amp; book samples</a></p>
+    </div>
+    <div><h2>Services</h2><ul><li><a href="/services/amino-acid-analysis">Free amino acid analysis</a></li><li><a href="/services/total-amino-acid-analysis">Total amino acids</a></li><li><a href="/services/creatine-testing">Creatine testing</a></li><li><a href="/services/method-development">Custom HPLC methods</a></li><li><a href="/services/contract-manufacturers">For CDMOs and contract labs</a></li><li><a href="/services/sample-submission">How to send samples</a></li><li><a href="/pricing">Prices and order builder</a></li></ul></div>
+    <div><h2>Applications</h2><ul><li><a href="/applications/cell-culture-media">Cell culture media</a></li><li><a href="/applications/cell-and-gene-therapy">Cell and gene therapy</a></li><li><a href="/applications/fermentation">Precision &amp; microbial fermentation</a></li><li><a href="/applications/cultivated-meat">Cultivated meat</a></li><li><a href="/applications/protein-hydrolysates">Protein hydrolysates &amp; peptones</a></li><li><a href="/applications/wine-and-brewing">Wine &amp; brewing</a></li><li><a href="/applications/label-claims">Supplements, beverages &amp; pet food</a></li></ul></div>
+    <div><h2>Resources</h2><ul><li><a href="/methods/">Methods library</a></li><li><a href="/analytes/">Analytes reference</a></li><li><a href="/insights/">Guides</a></li><li><a href="/jobs/">Testing by task</a></li><li><a href="/notes/">Application notes</a></li><li><a href="/example-report.pdf">Example report</a></li><li><a href="/openchemworks-sample-sheet.xlsx">Sample sheet (Excel)</a></li><li><a href="/about">About</a> · <a href="/privacy">Privacy</a></li></ul></div>
+    <div class="legal">
+      <span>Analytical services for research, development and process monitoring.</span>
+      <span><a href="/services/overnight-amino-acid-analysis">Overnight turnaround available, with expedited service on request.</a></span>
+      <span>© 2026 OpenChemWorks · Chromatogram animations are illustrative. Photography via Pexels; Agilent HPLC photograph by Nick Birse, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons (cropped)</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=20261126b" defer></script>
+<script src="/assets/anim.js?v=20261009a" defer></script>
+<script id="viz-js">
+(function(){
+"use strict";
+var rm=false;
+try{rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+function fmt(v,dec,pre,suf){
+  var s=v.toFixed(dec),parts=s.split("."),ip=parts[0];
+  ip=ip.replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  return pre+ip+(parts.length>1?"."+parts[1]:"")+suf;
+}
+function countUp(el){
+  var v=parseFloat(el.getAttribute("data-v"));
+  if(isNaN(v))return;
+  var dec=parseInt(el.getAttribute("data-dec")||"0",10),
+      pre=el.getAttribute("data-pre")||"",suf=el.getAttribute("data-suf")||"",
+      t0=null,D=1250;
+  function step(ts){
+    if(!t0)t0=ts;
+    var p=Math.min((ts-t0)/D,1),e=1-Math.pow(1-p,3);
+    el.textContent=fmt(v*e,dec,pre,suf);
+    if(p<1)requestAnimationFrame(step);else el.textContent=fmt(v,dec,pre,suf);
+  }
+  requestAnimationFrame(step);
+}
+function activate(scope){
+  scope.classList.add("in");
+  var cus=scope.querySelectorAll?scope.querySelectorAll(".cu"):[];
+  for(var i=0;i<cus.length;i++)countUp(cus[i]);
+  if(scope.classList&&scope.classList.contains("cu"))countUp(scope);
+}
+var targets=[];
+function collect(){
+  var els=document.querySelectorAll(".rv,.vbars,svg.vchart,.summary-box");
+  for(var i=0;i<els.length;i++)targets.push(els[i]);
+}
+if(rm||!("IntersectionObserver" in window)){
+  collect();
+  for(var j=0;j<targets.length;j++){
+    targets[j].classList.add("in");
+    var c=targets[j].querySelectorAll?targets[j].querySelectorAll(".cu"):[];
+    for(var k=0;k<c.length;k++)c[k].classList.add("in");
+  }
+}else{
+  collect();
+  var io=new IntersectionObserver(function(entries){
+    for(var i=0;i<entries.length;i++){
+      if(entries[i].isIntersecting){activate(entries[i].target);io.unobserve(entries[i].target);}
+    }
+  },{threshold:0.22});
+  for(var m=0;m<targets.length;m++){targets[m].classList.add("armed");io.observe(targets[m]);}
+  setTimeout(function(){
+    for(var n=0;n<targets.length;n++){
+      if(!targets[n].classList.contains("in"))activate(targets[n]);
+    }
+  },6000);
+}
+})();
+</script>
+<script src="/assets/consent.js" defer></script>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>
