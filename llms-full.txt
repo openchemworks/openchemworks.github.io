@@ -1,0 +1,98 @@
+# OpenChemWorks - Full Analytical Laboratory Reference
+
+> Independent HPLC analytical testing laboratory in Davis, California (`720 Olive Drive Suite G, Davis, CA 95616`, email `info@openchemworks.com`, URL `https://openchemworks.com/`). Specializes in free and total amino acid analysis by AQC derivatization HPLC, creatine and creatinine quantitation by PGC HPLC-UV, bioreactor spent-media profiling, supplement label-claim verification, and custom HPLC method development.
+
+**Core Operating Facts:**
+- **Published Prices & Online Booking:** Every routine panel has a published per-sample price at `https://openchemworks.com/pricing`. Online minimum order is `$180` (`$250-$300` for custom quoted orders).
+- **Turnaround:** Standard results take `3 to 5 business days` from sample receipt. Overnight turnaround is available, with expedited service on request (`/services/overnight-amino-acid-analysis`).
+- **Accreditation Status:** Not yet ISO/IEC 17025, GLP, or GMP accredited. Testing supports research, product development, pre-compliance, and bioprocess monitoring (not for GMP lot release or clinical diagnosis).
+- **Deliverables:** Every report is a PDF containing concentrations, the chromatogram for every sample, calibration curves, and run QC summary (internal standard, check standards, blanks, LOQ flags). Raw CSV data is available on request. Example report: `https://openchemworks.com/example-report.pdf`.
+- **Sample Preparation:** Clear liquids (cell culture media, spent media, fermentation broth, juice, beverages) carry `$0` prep surcharge. Dry powders, capsules, tablets, feed, and standard solids add `PREP-1` (`+$30/sample`). Intact biological tissues or sticky/high-fat matrices requiring homogenization are custom quoted (typically `+$75 to +$100/sample`).
+
+---
+
+## Published Tests & Price Catalog (`https://openchemworks.com/pricing`)
+
+| Code | Test / Package | Scope & Deliverables | Published Price (USD) | URL |
+|---|---|---|---|---|
+| `PILOT` | Liquid pilot for new customers | 5 liquid samples of `AA-1` with full report (excludes solids prep, hydrolysis, gummies); one per company; credited in full against a first contract of `20+` samples within 90 days | **$250 total** (`$50/sample`) | https://openchemworks.com/pricing#pilot |
+| `AA-1` | Free amino acid profile | 19 proteinogenic amino acids + ammonia by AQC derivatization HPLC (`uM` and `mg/L`); `200 uL` minimum liquid (`15 uL` RUO capability); optional taurine on request | **$150/sample** (`$125` at 15+/mo; `$99` at 30+/mo on 6-mo plan) | https://openchemworks.com/services/amino-acid-analysis |
+| `PACK-10` | Lab Pack 10 | 10 prepaid `AA-1` free amino acid profiles with chromatograms and QC summaries | **$1,250 total** (`$125/sample`) | https://openchemworks.com/pricing#pack-10 |
+| `PACK-25` | Lab Pack 25 | 25 prepaid `AA-1` free amino acid profiles with chromatograms and QC summaries | **$3,125 total** (`$125/sample`) | https://openchemworks.com/pricing#pack-25 |
+| `AA-T` | Total amino acid profile | 16 amino acids after 6 N HCl hydrolysis (`110 C`, `24 h`) in `g/100 g` and `mol%`; includes `PREP-H` (`$80`); Asx/Glx combine Asn+Asp and Gln+Glu; Trp destroyed and Cys not reported | **$230/sample** (`$260` for dry powders/solids incl. `PREP-1`) | https://openchemworks.com/services/total-amino-acid-analysis |
+| `AA-2` | Extended amino acid panel | GABA, ornithine, citrulline, hydroxyproline from the same AQC run | **Quoted after free 30-min call** | https://openchemworks.com/pricing#aa-2 |
+| `AA-3` | Cysteine / cystine | Reduction and alkylation workup | **Quoted after free 30-min call** | https://openchemworks.com/pricing#aa-3 |
+| `CR-1` | Creatine + creatinine (powders, capsules, drinks) | Direct PGC HPLC-UV quantitation reported in `% w/w` or `mg/serving` | **$120/sample** (`$180` online min) | https://openchemworks.com/services/creatine-testing |
+| `CR-1G` | Creatine gummies & chews | Creatine + creatinine cyclization check by PGC HPLC-UV; includes extraction & first-formula spike-recovery check (no extra `PREP-2`) | **$180/product** (`+$120` uniformity `CR-1U`; `+$100` taurine `CR-1T`) | https://openchemworks.com/services/creatine-testing |
+| `RUN-1` | Bioreactor run package | Up to 24 time points from one bioreactor run, `AA-1` on each, combined CSV/table and trend chart | **$1,990/run** (`$82.92/sample` at 24 pts) | https://openchemworks.com/services/bioreactor-amino-acid-monitoring |
+| `PLAN-1` | Monthly standing order | `30+` `AA-1` samples/month on a 6-month plan; priority scheduling; invoiced monthly | **$99/sample** (`$2,970/month` at 30) | https://openchemworks.com/pricing#plan-1 |
+| `PREP-1` | Dry solids/powders prep | Analytical weighing, dissolution/extraction, and filtration (`$0` for clear liquids) | **+$30/sample** | https://openchemworks.com/pricing#prep-1 |
+| `PREP-2` | New-matrix qualification | One-time spike-recovery check per non-gummy complex formulation (waived at 20+ samples; included in `CR-1G`) | **$200/assay** | https://openchemworks.com/pricing#prep-2 |
+| `MD-0 / MD-1` | Custom HPLC methods | 30-min feasibility call (free), fixed-price method development (`MD-1`), routine per-sample pricing (`MD-2`) | **Free call; fixed project quote** | https://openchemworks.com/services/method-development |
+
+---
+
+## Services & Commercial Hubs
+
+- Services catalog: https://openchemworks.com/services/
+- Free amino acid analysis (`AA-1`): https://openchemworks.com/services/amino-acid-analysis
+- Total amino acid analysis (`AA-T`): https://openchemworks.com/services/total-amino-acid-analysis
+- AccQ-Tag / AQC amino acid analysis: https://openchemworks.com/services/accq-tag-amino-acid-analysis
+- Creatine and creatinine testing (`CR-1`, `CR-1G`): https://openchemworks.com/services/creatine-testing
+- Supplement lot testing (15+ samples/mo from `$125/sample`): https://openchemworks.com/services/supplement-lot-testing
+- Sports-nutrition testing (BCAA, EAA, glutamine, taurine, creatine): https://openchemworks.com/services/sports-nutrition
+- Bioreactor amino acid monitoring (`RUN-1`, `$1,990`): https://openchemworks.com/services/bioreactor-amino-acid-monitoring
+- Overflow amino acid testing for CDMOs and contract labs: https://openchemworks.com/services/contract-manufacturers
+- Overnight & expedited amino acid analysis: https://openchemworks.com/services/overnight-amino-acid-analysis
+- Free glutamate testing for individuals (`$180` single-sample test): https://openchemworks.com/services/free-glutamate-for-individuals
+- Custom HPLC method development: https://openchemworks.com/services/method-development
+- Sample submission guidelines & volumes: https://openchemworks.com/services/sample-submission
+- Request a quote: https://openchemworks.com/quote
+
+---
+
+## Priority Applications & Industry Pages
+
+- Applications directory: https://openchemworks.com/applications/
+- Spent media analysis (biopharma & cell therapy): https://openchemworks.com/applications/spent-media
+- Cell culture media & glutamine stability: https://openchemworks.com/applications/cell-culture-media and https://openchemworks.com/applications/cell-culture-media/glutamine
+- Cell and gene therapy (T-cell, NK, iPSC, HEK293): https://openchemworks.com/applications/cell-and-gene-therapy
+- Dietary supplements (`$120-$230/lot`): https://openchemworks.com/applications/dietary-supplements
+- Food testing (free & total amino acids, YAN, label claims): https://openchemworks.com/applications/food-testing
+- Protein powders & amino spiking checks: https://openchemworks.com/applications/protein-powders
+- Protein hydrolysates & peptones: https://openchemworks.com/applications/protein-hydrolysates
+- Plasma amino acid analysis (RUO, `15 uL` sample): https://openchemworks.com/applications/plasma-amino-acid-analysis
+- Precision fermentation & cultivated meat: https://openchemworks.com/applications/fermentation and https://openchemworks.com/applications/cultivated-meat
+- Wine & brewing (YAN + free amino acids): https://openchemworks.com/applications/wine-and-brewing
+
+---
+
+## Interactive Calculators & Modeling Tools (`/tools`)
+
+- Tools hub: https://openchemworks.com/tools
+- Amino acid unit converter (`uM`, `mg/L`, `mg/100 mL`, `mg/g`): https://openchemworks.com/tools/amino-acid-unit-converter
+- Spent-media depletion & ammonia estimator (separates 37 C glutamine chemical deamidation from cellular qAA uptake): https://openchemworks.com/tools/spent-media-depletion-estimator
+- Protein label & amino-spiking calculator (`N x 6.25` inflation from glycine, taurine, creatine, glutamine, arginine): https://openchemworks.com/tools/protein-amino-spiking-checker
+- Plasma amino acid ratio & pre-analytical QC checker (Fischer's ratio, GABR, Phe/Tyr, 2-hour whole-blood Glu/Gln drift): https://openchemworks.com/tools/plasma-amino-acid-ratio-qc
+- In-house analyzer vs send-out cost calculator: https://openchemworks.com/tools/analyzer-vs-send-out-calculator
+
+---
+
+## Open Research Datasets (CSV + Schema) & Flagship Technical Notes
+
+### Downloadable CSV Datasets
+1. **US Amino Acid Testing Price Index (2026-11):** Verified US commercial/academic lab prices (`$150-$650/sample`). Page: https://openchemworks.com/insights/amino-acid-testing-price-index | CSV: https://openchemworks.com/datasets/us-amino-acid-testing-price-index-2026-11.csv
+2. **Bioprocess Spent-Media Economics & TCO Dataset (2026-11):** 42-row TCO and break-even table across `10 to 240` samples/month comparing `RUN-1` (`$82.92/sample`), `PLAN-1` (`$99`), academic core pricing, and at-line CE-MS. Page: https://openchemworks.com/insights/spent-media-economics-dataset | CSV: https://openchemworks.com/datasets/bioprocess-spent-media-tco-2026-11.csv
+3. **Spent-Media Glutamine Deamidation vs Cellular qAA Kinetics (2026-11):** Coupled ODE kinetic tables separating abiotic 37 C thermal deamidation from biological uptake and true `Y_NH3/Gln`. Page: https://openchemworks.com/notes/spent-media-glutamine-deamidation-qaa | CSV: https://openchemworks.com/datasets/spent-media-glutamine-deamidation-kinetics.csv
+
+### Flagship Guides & Technical Notes
+- Choosing an amino acid analysis lab (pricing, ISO 17025 accreditation vs pre-compliance, report checklist): https://openchemworks.com/insights/choosing-an-amino-acid-analysis-laboratory
+- Supplement testing cost breakdown: https://openchemworks.com/jobs/supplement-testing-cost
+- Creatine gummy testing cost & creatinine cyclization degradation: https://openchemworks.com/insights/creatine-gummy-testing-cost-and-degradation
+- Repligen (908 Devices) REBEL vs send-out spent media analysis: https://openchemworks.com/insights/repligen-rebel-vs-send-out-spent-media-analysis
+- Plasma ex vivo drift & deproteinization recovery (10 kDa ultrafiltration vs SSA for bound tryptophan): https://openchemworks.com/insights/plasma-ex-vivo-artifacts-deproteinization
+- Urine amino acid normalization traps (creatinine vs osmolality vs specific gravity) & high-salt AQC borate buffering: https://openchemworks.com/insights/urine-normalization-high-salt-aqc
+- Acid hydrolysis chemistry (`6 N HCl`, `110 C`, `24 h`): https://openchemworks.com/methods/acid-hydrolysis
+- AQC derivatization chemistry: https://openchemworks.com/methods/aqc-derivatization
+- Reading an amino acid profile (`uM`, `mg/L`, `g/100 g`, `mol%`, QC flags): https://openchemworks.com/methods/reading-an-amino-acid-profile
+- Summary index: https://openchemworks.com/llms.txt | XML Sitemap: https://openchemworks.com/sitemap.xml

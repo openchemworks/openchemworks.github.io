@@ -2,10 +2,13 @@
 
 OpenChemWorks is an amino acid analysis lab in Davis, California. We offer free and total amino acid analysis, creatine testing and custom HPLC methods for research, product development and process monitoring. Prices are published and you can book online. Overnight turnaround available, with expedited service on request. We are not yet accredited. Every report includes the chromatogram, calibration and QC results.
 
+For the complete machine-readable specification, panel pricing table, calculators, and CSV datasets, see: https://openchemworks.com/llms-full.txt
+
 ## Key pages
 
 - Home: https://openchemworks.com/ - Tests, published prices and online booking.
 - Amino acid analysis: https://openchemworks.com/services/amino-acid-analysis - Free amino acid profile, 19 amino acids plus ammonia, $150 per sample.
+- Total amino acid analysis: https://openchemworks.com/services/total-amino-acid-analysis - Total amino acid composition after 6 N HCl hydrolysis (AA-T, 16 results in g/100 g and mol%), $230 per sample ($260 with solids prep).
 - Overnight amino acid analysis: https://openchemworks.com/services/overnight-amino-acid-analysis - How overnight and expedited service works.
 - Pricing: https://openchemworks.com/pricing - Every price in one table, with the order builder ($0 prep surcharge for clear liquids; +$30 PREP-1 per dry powder/capsule/solid; intact tissues custom quoted; $180 online minimum).
 - Request a quote: https://openchemworks.com/quote - For overnight or expedited runs, special sample prep, new sample types or custom methods.
@@ -13,22 +16,26 @@ OpenChemWorks is an amino acid analysis lab in Davis, California. We offer free 
 - AQC derivatization: https://openchemworks.com/methods/aqc-derivatization - How the method works.
 - AccQ-Tag amino acid analysis: https://openchemworks.com/services/accq-tag-amino-acid-analysis - The AccQ-Tag method, run by OpenChemWorks and sold per sample.
 - Bioreactor amino acid monitoring: https://openchemworks.com/services/bioreactor-amino-acid-monitoring - Ship time points and get the whole run back as data (RUN-1, $1,990 for up to 24 time points).
-- Spent media analysis: https://openchemworks.com/applications/spent-media - 19 free amino acids plus ammonia in cell culture spent media ($150/sample, $1,990 RUN-1).
+- CDMOs and contract labs: https://openchemworks.com/services/contract-manufacturers - Overflow and client amino acid testing at published per-sample prices with full QC reports.
 - Creatine testing: https://openchemworks.com/services/creatine-testing - CR-1 ($120 powders, capsules, drinks) and CR-1G ($180 gummies and chews, includes matrix spike recovery plus creatine and creatinine quantitation; +$120 uniformity CR-1U, +$100 taurine CR-1T); $180 minimum order.
 - Supplement lot testing: https://openchemworks.com/services/supplement-lot-testing - Every production or ingredient lot of amino acid and creatine supplements, from $125 per sample at 15+ a month ($180 minimum order).
+- Sports-nutrition testing: https://openchemworks.com/services/sports-nutrition - BCAA, EAA, glutamine, taurine, and creatine label-claim checks for sports-nutrition brands ($120-$230/sample).
 - Supplement testing cost: https://openchemworks.com/jobs/supplement-testing-cost - Published per-sample prices and pre-compliance vs ISO 17025 guidance.
+- Spent media analysis: https://openchemworks.com/applications/spent-media - 19 free amino acids plus ammonia in cell culture spent media ($150/sample, $1,990 RUN-1).
+- Dietary supplements testing: https://openchemworks.com/applications/dietary-supplements - Free amino acid, total amino acid, and creatine testing for powders, capsules, liquids, and gummies ($120-$230/lot).
+- Amino acid testing for food products: https://openchemworks.com/applications/food-testing - Free vs total amino acids for food products, sample amounts and prices.
+- Plasma amino acid analysis (RUO): https://openchemworks.com/applications/plasma-amino-acid-analysis - Research-use-only plasma amino acid profiling (15 uL sample, free amino acids + ammonia).
 - Insights: https://openchemworks.com/insights/ - Guides on amino acid testing, panels, prices and choosing a lab.
+- Choosing an amino acid analysis laboratory: https://openchemworks.com/insights/choosing-an-amino-acid-analysis-laboratory - How to compare labs on pricing, ISO 17025 accreditation vs pre-compliance, and report QC deliverables.
 - US amino acid testing price index (Dataset + CSV): https://openchemworks.com/insights/amino-acid-testing-price-index - Verified US published lab price census ($150-$650/sample) with downloadable CSV (https://openchemworks.com/datasets/us-amino-acid-testing-price-index-2026-11.csv).
 - Creatine gummy testing cost and degradation: https://openchemworks.com/insights/creatine-gummy-testing-cost-and-degradation - Why creatine gummies fail labels, creatinine cyclization, matrix spike recovery, and $180 CR-1G pricing.
 - Repligen (908 Devices) REBEL vs send-out spent media analysis: https://openchemworks.com/insights/repligen-rebel-vs-send-out-spent-media-analysis - Comparing at-line CE-MS vs $1,990 RUN-1 HPLC (overnight turnaround available, with expedited service on request).
 - Bioprocess spent-media economics dataset (Dataset + CSV): https://openchemworks.com/insights/spent-media-economics-dataset - 42-row TCO & break-even dataset across 10 to 240 samples/month comparing RUN-1 ($82.92/sample) and PLAN-1 ($99), UC Davis Vet Med ($161-$188), Bio-Synthesis ($300), and parameterized CE-MS brackets with downloadable CSV (https://openchemworks.com/datasets/bioprocess-spent-media-tco-2026-11.csv).
-
-- Amino acid testing for food products: https://openchemworks.com/applications/food-testing - Free vs total amino acids for food products, sample amounts and prices.
-- Amino acid unit converter: https://openchemworks.com/tools/amino-acid-unit-converter - Convert between µM, mg/L, mg/100 mL and mg/g for the AA-1 amino acids.
-- Spent-media depletion & ammonia estimator: https://openchemworks.com/tools/spent-media-depletion-estimator - Model CHO/HEK293 amino acid exhaustion timing, separate 37 C glutamine thermal decay from cellular qAA uptake, and project chemical ammonia buildup.
 - Glutamine thermal decay vs cellular qAA model: https://openchemworks.com/notes/spent-media-glutamine-deamidation-qaa - Coupled ODE equations and downloadable kinetic CSV (https://openchemworks.com/datasets/spent-media-glutamine-deamidation-kinetics.csv) separating chemical deamidation from true cellular qAA and Y_NH3/Gln.
-- Protein label & amino-spiking calculator: https://openchemworks.com/tools/protein-amino-spiking-checker - Compute synthetic N x 6.25 protein inflation from free glycine, taurine, creatine, glutamine or arginine vs intact protein.
-- Plasma amino acid ratio & pre-analytical QC checker (RUO): https://openchemworks.com/tools/plasma-amino-acid-ratio-qc - Compute Fischer's Ratio, GABR, Phe/Tyr, and screen plasma cohorts for 2-hour whole-blood Glu/Gln ex vivo drift.
 - Plasma ex vivo drift & deproteinization recovery (15 uL RUO): https://openchemworks.com/insights/plasma-ex-vivo-artifacts-deproteinization - Why 2-hour whole-blood delays shift Gln/Glu and how 10 kDa UF vs SSA biases bound tryptophan recovery.
 - Urine normalization traps & high-salt AQC buffering (RUO): https://openchemworks.com/insights/urine-normalization-high-salt-aqc - Creatinine vs osmolality vs specific gravity bias under muscle/creatine shifts plus borate buffer AQC pH limits.
+- Amino acid unit converter: https://openchemworks.com/tools/amino-acid-unit-converter - Convert between µM, mg/L, mg/100 mL and mg/g for the AA-1 amino acids.
+- Spent-media depletion & ammonia estimator: https://openchemworks.com/tools/spent-media-depletion-estimator - Model CHO/HEK293 amino acid exhaustion timing, separate 37 C glutamine thermal decay from cellular qAA uptake, and project chemical ammonia buildup.
+- Protein label & amino-spiking calculator: https://openchemworks.com/tools/protein-amino-spiking-checker - Compute synthetic N x 6.25 protein inflation from free glycine, taurine, creatine, glutamine or arginine vs intact protein.
+- Plasma amino acid ratio & pre-analytical QC checker (RUO): https://openchemworks.com/tools/plasma-amino-acid-ratio-qc - Compute Fischer's Ratio, GABR, Phe/Tyr, and screen plasma cohorts for 2-hour whole-blood Glu/Gln ex vivo drift.
 - Analyzer or send-out calculator: https://openchemworks.com/tools/analyzer-vs-send-out-calculator - Compare in-house analyzer cost per sample with published send-out prices.
