@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Creatine Gummy Degradation &amp; Mass-Balance Calculator | OpenChemWorks</title>
+<meta name="description" content="Free calculator: convert measured creatinine (1.3185x monohydrate) back to lost creatine, separate cyclization from under-dosing, and model Arrhenius shelf-life overage.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://openchemworks.com/tools/creatine-gummy-degradation-calculator">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0C2340">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenChemWorks">
+<meta property="og:title" content="Creatine Gummy Degradation &amp; Mass-Balance Calculator">
+<meta property="og:description" content="Free calculator: convert measured creatinine back to lost creatine, separate thermal/pH cyclization from mixer under-dosing, and project Arrhenius shelf-life overage.">
+<meta property="og:url" content="https://openchemworks.com/tools/creatine-gummy-degradation-calculator">
+<meta property="og:image" content="https://openchemworks.com/img/og/pricing.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Creatine Gummy Degradation and Molar Mass-Balance Calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creatine Gummy Degradation &amp; Mass-Balance Calculator">
+<meta name="twitter:description" content="Free calculator: convert measured creatinine back to lost creatine, separate thermal/pH cyclization from mixer under-dosing, and project Arrhenius shelf-life overage.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://openchemworks.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://openchemworks.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Creatine gummy degradation calculator", "item": "https://openchemworks.com/tools/creatine-gummy-degradation-calculator"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Creatine Gummy Degradation and Mass-Balance Calculator", "applicationCategory": "ScienceApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://openchemworks.com/tools/creatine-gummy-degradation-calculator", "description": "Free browser calculator converting measured creatinine into degraded creatine monohydrate (1.3185x) or anhydrous (1.1592x) equivalents, diagnosing cyclization vs under-dosing, and modeling Arrhenius shelf-life overage.", "dateModified": "2026-11-30", "publisher": {"@type": "Organization", "@id": "https://openchemworks.com/#org", "name": "OpenChemWorks", "url": "https://openchemworks.com/", "logo": "https://openchemworks.com/apple-touch-icon.png", "email": "info@openchemworks.com", "address": {"@type": "PostalAddress", "addressLocality": "Davis", "addressRegion": "CA", "addressCountry": "US"}}, "provider": {"@type": "Organization", "@id": "https://openchemworks.com/#org", "name": "OpenChemWorks", "url": "https://openchemworks.com/", "logo": "https://openchemworks.com/apple-touch-icon.png", "email": "info@openchemworks.com", "address": {"@type": "PostalAddress", "addressLocality": "Davis", "addressRegion": "CA", "addressCountry": "US"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you convert measured creatinine back into degraded creatine?", "acceptedAnswer": {"@type": "Answer", "text": "Cyclization of creatine to creatinine (MW 113.12 g/mol) is 1:1 molar. Multiply measured creatinine by 1.3185 (149.15 / 113.12) to reconstruct degraded creatine monohydrate, or by 1.1592 (131.13 / 113.12) for anhydrous creatine equivalents."}}, {"@type": "Question", "name": "How does measuring both creatine and creatinine diagnose gummy failures?", "acceptedAnswer": {"@type": "Answer", "text": "If measured creatine plus reconstructed creatinine-equivalent creatine matches the label claim, the batch was dosed properly and lost potency to heat, acid pH, or moisture cyclization. If the reconstructed total is still far below label, the batch experienced mixer/depositor under-dosing or incomplete lab extraction."}}, {"@type": "Question", "name": "What Arrhenius activation energy applies to creatine degradation in moist matrices?", "acceptedAnswer": {"@type": "Answer", "text": "Uzzan et al. (2009, PMID 19635041) measured first-order creatine cyclization in pH 4.0 glycerol-water matrices across water activities 0.31 to 0.983 and reported Arrhenius activation energies of 20 kcal/mol at aw >= 0.68 and 23 kcal/mol at aw < 0.68, corresponding to roughly 3x faster loss per +10 C near room temperature."}}, {"@type": "Question", "name": "How much does creatine and creatinine gummy testing cost at OpenChemWorks?", "acceptedAnswer": {"@type": "Answer", "text": "CR-1G costs $180 per gummy product and includes neutral pH 7.0 extraction, simultaneous creatine and creatinine quantitation by PGC HPLC-UV (OCW_PGC_CRE03NF), and a first-formula matrix spike-recovery check. Optional add-ons are +$120 for 5-gummy piece-to-piece uniformity (CR-1U) and +$100 for taurine (CR-1T)."}}]}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261116a">
+<link rel="alternate" type="application/rss+xml" title="OpenChemWorks: methods, notes and guides" href="/feed.xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-27TQ6F9EE9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  try{var c=localStorage.getItem('ocw-consent');if(c==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
+  gtag('js', new Date());
+
+  gtag('config', 'G-27TQ6F9EE9');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ubar"><div class="container"><span>HPLC testing laboratory · Davis, California</span><span class="ubar-r"><span>Published prices</span><span>Book online</span><a href="mailto:info@openchemworks.com">info@openchemworks.com</a></span></div></div>
+<header class="topbar" id="topbar">
+  <div class="container">
+    <a class="logo" href="/" aria-label="OpenChemWorks home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0C2340"/><path d="M12 44 H20 C22 44 22.5 41 24 41 C25.5 41 26 44 27.5 44 H31" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44 C33 44 33.6 18 36.5 18 C39.4 18 40 44 42 44" fill="none" stroke="#E8792B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 44 H45.5 C47 44 47.5 36 49.5 36 C51.5 36 52 44 53 44" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="name">Open<em>Chem</em>Works</span><span class="sub">Analytical Laboratory · Davis, California</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span><span class="lbl">Menu</span></button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-services">Services</button><div class="mega" id="m-services"><a href="/services/amino-acid-analysis"><span class="t"><b>Free amino acid analysis</b><span class="d">19 amino acids and ammonia by AQC and HPLC. $150 per sample.</span></span></a><a href="/services/total-amino-acid-analysis"><span class="t"><b>Total amino acids</b><span class="d">Amino acid composition of proteins and powders after acid hydrolysis. $230 per sample.</span></span></a><a href="/services/creatine-testing"><span class="t"><b>Creatine testing</b><span class="d">Powders, capsules &amp; drinks $120; gummies &amp; chews $180 (incl. recovery).</span></span></a><a href="/services/supplement-lot-testing"><span class="t"><b>Supplement lot testing</b><span class="d">Every production or ingredient lot. $125 per sample at 15+ a month.</span></span></a><a href="/services/bioreactor-amino-acid-monitoring"><span class="t"><b>Bioreactor run package</b><span class="d">Up to 24 time points from one run, one trend chart. $1,990 per run.</span></span></a><a href="/services/method-development"><span class="t"><b>Custom HPLC methods</b><span class="d">Other compounds and matrices: a free feasibility call, then a documented method.</span></span></a><a href="/services/contract-manufacturers"><span class="t"><b>For CDMOs and contract labs</b><span class="d">Client projects and overflow work at published prices.</span></span></a><a href="/services/sample-submission"><span class="t"><b>How to send samples</b><span class="d">Volumes, containers, labeling and shipping.</span></span></a><div class="foot"><span>Prices on every page · book online</span><a href="/services/">All services →</a></div></div></div>
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-apps">Applications</button><div class="mega mega-icons" id="m-apps"><a href="/applications/cell-culture-media"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.9 L6.8,27.2 L7.3,26.6 L7.7,26.2 L8.1,24.8 L8.6,28.4 L9.0,27.9 L9.4,21.7 L9.8,24.0 L10.3,23.6 L10.7,23.7 L11.1,26.7 L11.5,26.6 L12.0,26.9 L12.4,26.7 L12.8,28.6 L13.2,26.9 L13.7,25.6 L14.1,28.5 L14.5,27.5 L15.0,12.1 L15.4,12.1 L15.8,27.4 L16.2,26.5 L16.7,23.9 L17.1,27.8 L17.5,25.3 L17.9,24.3 L18.4,28.5 L18.8,28.6 L19.2,20.9 L19.7,15.8 L20.1,27.1 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,28.2 L22.6,23.5 L23.1,25.6 L23.5,28.8 L23.9,29.0 L24.3,28.8 L24.8,26.6 L25.2,25.9 L25.6,28.7 L26.1,29.0 L26.5,28.8 L26.9,25.5 L27.3,23.3 L27.8,28.2 L28.2,29.0 L28.6,28.6 L29.0,26.2 L29.5,27.3 L29.9,28.6 L30.3,25.1 L30.8,24.0 L31.2,28.4 L31.6,29.0 L32.0,29.0 L32.5,28.9 L32.9,26.2 L33.3,24.5 L33.7,28.3 L34.2,27.9 L34.6,23.2 L35.0,26.2 L35.4,28.9 L35.9,29.0 L36.3,28.8 L36.7,26.6 L37.2,25.9 L37.6,28.7 L38.0,29.0 L38.4,29.0 L38.9,28.2 L39.3,27.3 L39.7,28.7 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cell culture media</b><span class="d">Glutamine, ammonia, asparagine and essential amino acids in fresh, fed and spent media.</span></span></a><a href="/applications/cell-and-gene-therapy"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.9 L6.8,27.2 L7.3,26.6 L7.7,26.2 L8.1,24.8 L8.6,28.4 L9.0,27.9 L9.4,21.7 L9.8,24.0 L10.3,23.6 L10.7,23.7 L11.1,26.7 L11.5,26.6 L12.0,26.9 L12.4,26.7 L12.8,28.6 L13.2,26.9 L13.7,25.6 L14.1,28.5 L14.5,27.5 L15.0,12.1 L15.4,12.1 L15.8,27.4 L16.2,26.5 L16.7,23.9 L17.1,27.8 L17.5,25.3 L17.9,24.3 L18.4,28.5 L18.8,28.6 L19.2,20.9 L19.7,15.8 L20.1,27.1 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,28.2 L22.6,23.5 L23.1,25.6 L23.5,28.8 L23.9,29.0 L24.3,28.8 L24.8,26.6 L25.2,25.9 L25.6,28.7 L26.1,29.0 L26.5,28.8 L26.9,25.5 L27.3,23.3 L27.8,28.2 L28.2,29.0 L28.6,28.6 L29.0,26.2 L29.5,27.3 L29.9,28.6 L30.3,25.1 L30.8,24.0 L31.2,28.4 L31.6,29.0 L32.0,29.0 L32.5,28.9 L32.9,26.2 L33.3,24.5 L33.7,28.3 L34.2,27.9 L34.6,23.2 L35.0,26.2 L35.4,28.9 L35.9,29.0 L36.3,28.8 L36.7,26.6 L37.2,25.9 L37.6,28.7 L38.0,29.0 L38.4,29.0 L38.9,28.2 L39.3,27.3 L39.7,28.7 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cell and gene therapy</b><span class="d">Spent-media amino acids and ammonia from T-cell, NK, iPSC and HEK293 vector runs.</span></span></a><a href="/applications/fermentation"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.6 L6.8,23.7 L7.3,22.0 L7.7,24.1 L8.1,22.2 L8.6,28.0 L9.0,27.6 L9.4,19.0 L9.8,22.6 L10.3,25.0 L10.7,25.1 L11.1,26.5 L11.5,25.8 L12.0,22.4 L12.4,21.0 L12.8,27.9 L13.2,25.1 L13.7,22.7 L14.1,28.1 L14.5,27.5 L15.0,12.1 L15.4,12.1 L15.8,27.4 L16.2,26.0 L16.7,22.9 L17.1,27.6 L17.5,25.3 L17.9,24.3 L18.4,28.5 L18.8,28.8 L19.2,25.8 L19.7,23.8 L20.1,28.3 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,28.1 L22.6,22.7 L23.1,25.1 L23.5,28.8 L23.9,29.0 L24.3,28.9 L24.8,26.9 L25.2,26.3 L25.6,28.7 L26.1,29.0 L26.5,28.8 L26.9,25.5 L27.3,23.3 L27.8,28.2 L28.2,29.0 L28.6,28.5 L29.0,25.6 L29.5,26.9 L29.9,28.6 L30.3,25.3 L30.8,24.3 L31.2,28.5 L31.6,29.0 L32.0,29.0 L32.5,28.9 L32.9,26.2 L33.3,24.5 L33.7,28.3 L34.2,27.8 L34.6,22.3 L35.0,25.8 L35.4,28.9 L35.9,29.0 L36.3,28.8 L36.7,26.3 L37.2,25.5 L37.6,28.6 L38.0,29.0 L38.4,29.0 L38.9,28.1 L39.3,27.2 L39.7,28.7 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Precision &amp; microbial fermentation</b><span class="d">Free amino acids and ammonia in yeast, fungal and bacterial broths.</span></span></a><a href="/applications/cultivated-meat"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.7 L6.8,24.0 L7.3,22.2 L7.7,22.2 L8.1,19.0 L8.6,27.6 L9.0,27.9 L9.4,21.2 L9.8,23.8 L10.3,23.7 L10.7,23.7 L11.1,24.8 L11.5,23.3 L12.0,13.7 L12.4,10.2 L12.8,26.7 L13.2,24.7 L13.7,22.0 L14.1,28.0 L14.5,28.7 L15.0,25.7 L15.4,25.7 L15.8,28.5 L16.2,23.9 L16.7,18.4 L17.1,26.7 L17.5,22.8 L17.9,21.1 L18.4,28.1 L18.8,28.8 L19.2,25.5 L19.7,23.4 L20.1,28.2 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,28.1 L22.6,22.4 L23.1,25.0 L23.5,28.8 L23.9,29.0 L24.3,28.7 L24.8,24.0 L25.2,22.6 L25.6,28.3 L26.1,29.0 L26.5,28.7 L26.9,22.9 L27.3,19.0 L27.8,27.6 L28.2,29.0 L28.6,28.3 L29.0,23.8 L29.5,25.8 L29.9,28.4 L30.3,22.3 L30.8,20.5 L31.2,28.0 L31.6,29.0 L32.0,29.0 L32.5,28.7 L32.9,23.5 L33.3,20.1 L33.7,27.7 L34.2,27.1 L34.6,18.4 L35.0,23.9 L35.4,28.8 L35.9,29.0 L36.3,28.7 L36.7,24.9 L37.2,23.8 L37.6,28.4 L38.0,29.0 L38.4,28.9 L38.9,27.7 L39.3,26.3 L39.7,28.5 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cultivated meat</b><span class="d">Spent-media profiles for media cost, recycling and hydrolysate media.</span></span></a><a href="/applications/protein-hydrolysates"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.3 L6.8,19.2 L7.3,16.1 L7.7,20.6 L8.1,17.6 L8.6,27.3 L9.0,26.1 L9.4,8.5 L9.8,15.9 L10.3,22.7 L10.7,23.0 L11.1,23.6 L11.5,22.7 L12.0,28.3 L12.4,29.0 L12.8,29.0 L13.2,29.0 L13.7,29.0 L14.1,29.0 L14.5,29.0 L15.0,29.0 L15.4,29.0 L15.8,28.8 L16.2,24.3 L16.7,19.3 L17.1,26.8 L17.5,22.4 L17.9,20.6 L18.4,28.1 L18.8,28.7 L19.2,23.4 L19.7,19.9 L20.1,27.7 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,26.4 L22.6,10.8 L23.1,17.8 L23.5,28.4 L23.9,29.0 L24.3,28.4 L24.8,20.8 L25.2,18.5 L25.6,27.8 L26.1,29.0 L26.5,28.4 L26.9,17.8 L27.3,10.8 L27.8,26.4 L28.2,29.0 L28.6,28.0 L29.0,22.2 L29.5,24.8 L29.9,28.0 L30.3,17.5 L30.8,14.4 L31.2,27.4 L31.6,29.0 L32.0,29.0 L32.5,28.6 L32.9,22.0 L33.3,17.6 L33.7,27.3 L34.2,25.0 L34.6,7.2 L35.0,18.5 L35.4,28.6 L35.9,29.0 L36.3,28.4 L36.7,20.8 L37.2,18.5 L37.6,27.8 L38.0,29.0 L38.4,29.0 L38.9,27.8 L39.3,26.6 L39.7,28.6 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Protein hydrolysates &amp; peptones</b><span class="d">Free and total amino acids: lot checks and how much is still in peptides.</span></span></a><a href="/applications/wine-and-brewing"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.9 L6.8,27.0 L7.3,26.3 L7.7,25.9 L8.1,24.4 L8.6,28.3 L9.0,28.4 L9.4,25.1 L9.8,26.5 L10.3,27.5 L10.7,27.5 L11.1,27.2 L11.5,26.5 L12.0,23.8 L12.4,22.6 L12.8,28.2 L13.2,28.2 L13.7,27.6 L14.1,28.8 L14.5,27.5 L15.0,12.1 L15.4,12.1 L15.8,27.2 L16.2,21.0 L16.7,12.4 L17.1,25.8 L17.5,25.9 L17.9,25.1 L18.4,28.6 L18.8,28.8 L19.2,25.0 L19.7,22.6 L20.1,28.1 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,26.4 L22.6,10.8 L23.1,17.8 L23.5,28.4 L23.9,29.0 L24.3,28.9 L24.8,28.0 L25.2,27.7 L25.6,28.9 L26.1,29.0 L26.5,29.0 L26.9,28.1 L27.3,27.5 L27.8,28.8 L28.2,29.0 L28.6,28.8 L29.0,27.9 L29.5,28.3 L29.9,28.8 L30.3,27.3 L30.8,26.8 L31.2,28.8 L31.6,29.0 L32.0,29.0 L32.5,28.9 L32.9,27.9 L33.3,27.3 L33.7,28.7 L34.2,28.6 L34.6,26.8 L35.0,27.9 L35.4,29.0 L35.9,29.0 L36.3,28.9 L36.7,27.8 L37.2,27.5 L37.6,28.8 L38.0,29.0 L38.4,29.0 L38.9,28.4 L39.3,27.7 L39.7,28.8 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Wine &amp; brewing</b><span class="d">Ammonia and amino acids in juice and wort, to calculate YAN.</span></span></a><a href="/applications/label-claims"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L3.4,29.0 L3.9,29.0 L4.3,29.0 L4.7,29.0 L5.1,29.0 L5.6,29.0 L6.0,29.0 L6.4,28.9 L6.8,27.4 L7.3,26.8 L7.7,26.7 L8.1,24.1 L8.6,11.6 L9.0,11.6 L9.4,23.8 L9.8,26.3 L10.3,24.2 L10.7,24.3 L11.1,27.3 L11.5,27.1 L12.0,24.1 L12.4,23.0 L12.8,28.3 L13.2,29.0 L13.7,28.5 L14.1,23.6 L14.5,23.3 L15.0,25.7 L15.4,26.2 L15.8,28.6 L16.2,25.9 L16.7,22.5 L17.1,27.7 L17.5,26.8 L17.9,26.2 L18.4,28.7 L18.8,28.8 L19.2,26.2 L19.7,24.4 L20.1,28.3 L20.5,29.0 L20.9,29.0 L21.4,29.0 L21.8,29.0 L22.2,28.5 L22.6,25.6 L23.1,26.9 L23.5,28.9 L23.9,29.0 L24.3,28.9 L24.8,27.6 L25.2,27.2 L25.6,28.8 L26.1,29.0 L26.5,28.9 L26.9,26.5 L27.3,25.0 L27.8,28.4 L28.2,29.0 L28.6,28.8 L29.0,27.3 L29.5,28.0 L29.9,28.7 L30.3,25.1 L30.8,24.0 L31.2,28.4 L31.6,29.0 L32.0,29.0 L32.5,28.8 L32.9,25.8 L33.3,23.8 L33.7,28.2 L34.2,27.5 L34.6,20.7 L35.0,25.0 L35.4,28.8 L35.9,29.0 L36.3,28.9 L36.7,27.4 L37.2,26.9 L37.6,28.8 L38.0,29.0 L38.4,29.0 L38.9,29.0 L39.3,29.0 L39.7,29.0 L40.1,29.0 L40.6,29.0 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Supplements, beverages &amp; pet food</b><span class="d">BCAAs, glutamine, arginine and creatine against the label.</span></span></a><div class="foot"><span>One method per question, every sample type</span><a href="/applications/">All applications →</a></div></div></div>
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-res" aria-current="true">Resources</button><div class="mega" id="m-res"><a href="/methods/"><span class="t"><b>Methods library</b><span class="d">How the analysis works: derivatization, hydrolysis, sample prep, QC, reading a profile.</span></span></a><a href="/insights/"><span class="t"><b>Guides</b><span class="d">Costs, label checks, spiking tests, method choice and more.</span></span></a><a href="/jobs/"><span class="t"><b>Testing by task</b><span class="d">Start from what you need to find out.</span></span></a><a href="/notes/"><span class="t"><b>Application notes</b><span class="d">Glutamine and ammonia, hydrolysates, cultivated-meat media costs.</span></span></a><a href="/tools"><span class="t"><b>Tools</b><span class="d">Unit converter, spent-media, spiking, plasma QC, creatine gummy and cost calculators.</span></span></a><a href="/example-report.pdf"><span class="t"><b>Example report</b><span class="d">What every report includes: results, chromatogram, QC.</span></span></a><div class="foot"><span>Methods pages cite their sources</span><a href="/insights/">All guides →</a></div></div></div>
+      <a href="/pricing">Prices</a>
+      <a href="/about">About</a>
+      <a class="btn btn-orange ob-cta" href="/pricing#order">Price &amp; book<span class="ob-badge" hidden></span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="phero"><canvas aria-hidden="true" class="anim" data-anim="quiet" id="heroAnim"></canvas><div class="container"><div class="inner">
+<nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a><span class="sep">/</span><a href="/tools">Tools</a><span class="sep">/</span><span aria-current="page">Creatine gummy degradation calculator</span></nav><span class="kicker">Free tool · Creatine &amp; creatinine stoichiometry</span><h1>Creatine gummy degradation &amp; mass-balance calculator</h1>
+<p class="lead">Convert measured creatinine (MW 113.12) back into degraded creatine monohydrate (1.3185x) or anhydrous (1.1592x), separate heat/pH cyclization from mixer under-dosing, and project Arrhenius shelf-life overage.</p>
+<div class="meta-row"><span>Updated November 30, 2026</span><span>Free tool</span></div></div></div></section>
+<style>
+.tool-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:1.1rem 1.2rem}
+.tool-form label{display:grid;gap:.3rem;font-size:.9rem;font-weight:600;color:var(--navy)}
+.tool-form label small{font-weight:400;color:var(--muted);font-size:.8rem;line-height:1.35}
+.tool-form input,.tool-form select{font:inherit;font-weight:400;padding:.55rem .65rem;border:1px solid var(--line-2,#C5CEDA);border-radius:6px;background:#fff;color:var(--text);width:100%;box-sizing:border-box}
+.tool-form input:focus,.tool-form select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.tool-out{padding:0 1.2rem 1.2rem;display:grid;gap:.8rem}
+.tool-out .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.tool-out .calc-out span:first-child{font-size:.85rem;color:var(--text-2)}
+.tool-msg{padding:.75rem .95rem;border-radius:6px;background:var(--band);color:var(--text);font-size:.95rem;line-height:1.55}
+.tool-presets{display:flex;flex-wrap:wrap;gap:.5rem;padding:0 1.2rem .4rem;align-items:center}
+.tool-presets span{font-size:.82rem;color:var(--muted);font-weight:600}
+.preset-btn{font:inherit;font-size:.8rem;padding:.35rem .65rem;border:1px solid var(--line-2,#C5CEDA);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer}
+.preset-btn:hover{border-color:var(--blue);color:var(--blue)}
+.stack-wrap{display:grid;gap:.35rem}
+.stack-bar{height:16px;border-radius:999px;overflow:hidden;display:flex;background:#E5E9F0}
+.stack-retained{background:#0C2340;transition:width .25s ease}
+.stack-cyclized{background:#E8792B;transition:width .25s ease}
+.stack-missing{background:#9AA7B8;transition:width .25s ease}
+.stack-leg{display:flex;flex-wrap:wrap;gap:1rem;font-size:.82rem;color:var(--text-2)}
+.stack-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.rec-box{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:6px;padding:.85rem 1rem;background:#fff;font-size:.92rem;line-height:1.55}
+.rec-box strong{color:var(--navy)}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+@media(max-width:760px){.tool-form,.tool-out .row{grid-template-columns:1fr}}
+</style>
+<section class="section"><div class="container"><div class="prose">
+<div class="answer-box" role="note"><b>Short answer</b><p>Every 1.00 mg of measured creatinine (MW 113.12 g/mol) equals <strong>1.3185 mg of degraded creatine monohydrate</strong> (MW 149.15) or <strong>1.1592 mg of anhydrous creatine</strong> (MW 131.13). Enter your lab's measured creatine and creatinine per gummy below to separate thermal/pH cyclization loss from mixer under-dosing and project Arrhenius shelf-life overage.</p></div>
+<div class="calc" id="calc">
+<div class="calc-hd"><b>Creatine-to-creatinine mass-balance &amp; stability checker</b><span>Runs in your browser. Nothing is sent anywhere.</span></div>
+<div class="tool-presets">
+<span>Quick examples:</span>
+<button class="preset-btn" type="button" data-preset="cyclized">Cook/shelf cyclization (620 mg Cr + 290 mg Crn)</button>
+<button class="preset-btn" type="button" data-preset="underdose">Under-dosed batch (450 mg Cr + 25 mg Crn)</button>
+<button class="preset-btn" type="button" data-preset="mixed">Mixed shortfall (500 mg Cr + 180 mg Crn)</button>
+<button class="preset-btn" type="button" data-preset="clear">Clear</button>
+</div>
+<div class="tool-form">
+<label>Label claim per gummy (mg)<small>Target creatine form mass per piece.</small><input id="claim" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1000"></label>
+<label>Reported creatine basis<small>Match lab CoA &amp; label basis.</small><select id="basis"><option value="1.31851043">Creatine monohydrate (MW 149.15, 1.3185x)</option><option value="1.15921146">Creatine anhydrous / free base (MW 131.13, 1.1592x)</option></select></label>
+<label>Measured creatine (mg/gummy)<small>Intact creatine reported by HPLC.</small><input id="measCr" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 620"></label>
+<label>Measured creatinine (mg/gummy)<small>Cyclization degradant (MW 113.12).</small><input id="measCrn" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 290"></label>
+<label>Piece-to-piece RSD% (optional)<small>From 5-gummy uniformity check (CR-1U).</small><input id="rsd" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="e.g. 4.5"></label>
+<label>Water-activity tier (Arrhenius Ea)<small>Uzzan et al. (2009) pH 4.0 kinetic split.</small><select id="awTier"><option value="23">aw &lt; 0.68 (low-moisture gummy, Ea = 23 kcal/mol)</option><option value="20">aw &gt;= 0.68 (high-moisture gel/chew, Ea = 20 kcal/mol)</option></select></label>
+<label>Stability model source<small>Use empirical batch age or Uzzan 2009 benchmark.</small><select id="kinMode"><option value="empirical">Empirical batch loss (from sample age below)</option><option value="uzzan_low">Uzzan 2009 benchmark: aw 0.31, pH 4.0 (t1/2 = 182 d @ 23 C)</option><option value="uzzan_high">Uzzan 2009 benchmark: aw 0.983, pH 4.0 (t1/2 = 43 d @ 23 C)</option></select></label>
+<label>Sample age at test (days)<small>Used in empirical mode (at test temp below).</small><input id="ageDays" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 90"></label>
+<label>Current storage temp (C)<small>Ambient warehouse ~23 C; accelerated 35-40 C.</small><input id="tCurr" type="number" min="-20" max="80" step="any" inputmode="decimal" placeholder="23"></label>
+<label>Target shelf temp (C)<small>Retail / warehouse storage projection.</small><input id="tTarget" type="number" min="-20" max="80" step="any" inputmode="decimal" placeholder="25"></label>
+<label>Target shelf life (months)<small>Used to project retention &amp; overage.</small><input id="months" type="number" min="1" max="48" step="any" inputmode="decimal" placeholder="18"></label>
+</div>
+<div class="tool-out" aria-live="polite">
+<div class="tool-msg" id="msg">Enter your label claim, measured creatine, and measured creatinine per gummy, or select a quick example above.</div>
+<div class="row" id="results" hidden>
+<div class="calc-out"><span>Degraded creatine eq.</span><b id="o-deg">0 mg</b><span id="o-deg-note"></span></div>
+<div class="calc-out"><span>Reconstructed initial dose</span><b id="o-init">0 mg</b><span id="o-init-note"></span></div>
+<div class="calc-out"><span>Cyclization vs under-dose</span><b id="o-split">0% / 0%</b><span id="o-split-note"></span></div>
+<div class="calc-out"><span>Arrhenius projected retention</span><b id="o-ret">-</b><span id="o-ret-note"></span></div>
+</div>
+<div class="stack-wrap" id="stack" hidden>
+<div class="stack-bar"><div class="stack-retained" id="bar-ret" style="width:100%"></div><div class="stack-cyclized" id="bar-cyc" style="width:0%"></div><div class="stack-missing" id="bar-mis" style="width:0%"></div></div>
+<div class="stack-leg"><span><i style="background:#0C2340"></i>Retained creatine (<b id="leg-ret">0 mg</b>)</span><span><i style="background:#E8792B"></i>Cyclized to creatinine eq. (<b id="leg-cyc">0 mg</b>)</span><span><i style="background:#9AA7B8"></i>Unaccounted shortfall / under-dose (<b id="leg-mis">0 mg</b>)</span></div>
+</div>
+<div class="tool-msg" id="verdict" hidden></div>
+<div class="rec-box" id="rec" hidden></div>
+<div class="tool-actions" id="actions" hidden>
+<button class="preset-btn" type="button" id="dlCsv">Download batch mass-balance CSV</button>
+</div>
+</div>
+<p class="calc-foot">Stoichiometry uses IUPAC molar masses: Creatinine = 113.12 g/mol, Creatine anhydrous = 131.13 g/mol (1.1592x), Creatine monohydrate = 149.15 g/mol (1.3185x). Arrhenius scaling uses R = 1.9872 cal/(mol*K) and Ea = 20 or 23 kcal/mol (Uzzan et al., 2009, PMID 19635041). Real gummy pH, cook duration, and water activity shift rates; verify release and stability checkpoints analytically.</p>
+</div>
+
+<h2>Published stoichiometry &amp; kinetic anchors</h2>
+<div class="table-wrap"><table><thead><tr><th>Parameter / Benchmark</th><th>Published Value</th><th>Practical Gummy Interpretation</th><th>Primary Reference</th></tr></thead><tbody>
+<tr><td>Creatinine -> Creatine monohydrate factor</td><td>1.3185x (149.15 / 113.12)</td><td>Each 100 mg creatinine equals 131.85 mg degraded monohydrate</td><td>Cannan &amp; Shore (1928)</td></tr>
+<tr><td>Creatinine -> Creatine anhydrous factor</td><td>1.1592x (131.13 / 113.12)</td><td>Each 100 mg creatinine equals 115.92 mg degraded free creatine</td><td>IUPAC / Dash &amp; Sawhney (2002)</td></tr>
+<tr><td>Dry powder stability (40 C &amp; 60 C)</td><td>&lt;67 ppm @ 40 C (3+ yr); 106 ppm @ 60 C (44 mo)</td><td>Dry monohydrate powder rarely degrades before cooking</td><td>Jäger et al. (2011, PMC3080578)</td></tr>
+<tr><td>Hydrated pH gradient (25 C, 3 days)</td><td>4% loss (pH 5.5), 12% (pH 4.5), 21% (pH 3.5)</td><td>Fruit-acid gummy slurries cyclize rapidly unless buffered</td><td>Jäger et al. (2011, PMC3080578)</td></tr>
+<tr><td>pH 4.0, aw 0.983 half-life across temp</td><td>368 d (4 C) -> 43 d (23 C) -> 12 d (35 C)</td><td>Ea = 20 kcal/mol; ~3x faster loss per +10 C increase</td><td>Uzzan et al. (2009, PMID 19635041)</td></tr>
+<tr><td>pH 4.0, aw 0.31 half-life at 23 C</td><td>182 days (Ea = 23 kcal/mol)</td><td>Cutting water activity 0.98 -> 0.31 extends t1/2 &gt;4x</td><td>Uzzan et al. (2009, PMID 19635041)</td></tr>
+<tr><td>Unbuffered acidic salt (pH ~3.6, 45 d)</td><td>~90% loss (25 C); ~80% loss (4 C)</td><td>Refrigeration alone does not halt acid-catalyzed cyclization</td><td>Ganguly et al. (2003, PMC2750587)</td></tr>
+</tbody></table></div>
+
+<h2>Why simultaneous creatine + creatinine HPLC settles root cause</h2>
+<ol>
+<li><b>Avoid acid/heat extraction artifacts inside the lab.</b> Extracting acidulated gummies in unbuffered water at 60 to 70 C drives in-flask cyclization during sample prep. OpenChemWorks extracts whole gummies in neutral 50 mM sodium phosphate buffer (pH 7.0) scaled below saturation, then runs porous graphitic carbon HPLC-UV (<code>OCW_PGC_CRE03NF</code>, 210/230 nm spectral ratio check) to resolve creatine and creatinine cleanly (Rs 4.8).</li>
+<li><b>Separate formulation loss from depositor under-dosing.</b> In <code>CR-1G ($180/product)</code>, measuring both peaks plus a first-formula matrix spike-recovery check shows whether total reconstructed creatine meets label (cook/storage cyclization problem) or falls short (hopper mixing/depositing or raw-material problem).</li>
+<li><b>Check piece-to-piece uniformity when dosing looks erratic.</b> Adding <code>CR-1U (+$120)</code> tests 5 individual gummies from the same lot so you know whether high variance across pieces is masking batch mean potency.</li>
+<li><b>Screen incoming raw powder before cooking.</b> Check bulk creatine powder lots with <code>CR-1 ($120) + PREP-1 ($30)</code> ($180 online minimum order) before committing to a gummy run.</li>
+</ol>
+<p>Every OpenChemWorks report includes the results table, chromatogram, calibration curve, and QC summary, with standard 3 to 5 business day turnaround (overnight turnaround available on request). OpenChemWorks supports R&amp;D, stability monitoring, and pre-compliance QA screening, and is not yet accredited under ISO/IEC 17025, GLP, or GMP. See <a href="/services/creatine-testing">creatine testing</a>, <a href="/insights/creatine-gummy-testing-cost-and-degradation">creatine gummy testing cost and degradation</a>, <a href="/services/supplement-lot-testing">supplement lot testing</a>, and <a href="/tools/protein-amino-spiking-checker">protein amino-spiking calculator</a>.</p>
+<p><a class="btn btn-orange" href="/pricing?add=CR-1G#order">Order CR-1G Gummy Test ($180)</a> <a class="btn btn-ghost" href="/pricing?add=CR-1#order">Order CR-1 Powder/Drink ($120)</a> <a class="btn btn-ghost" href="/example-report.pdf">Example report (PDF)</a></p>
+</div></div></section>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var R_CAL = 1.9872;
+  var presets = {
+    cyclized: { claim: 1000, basis: "1.31851043", measCr: 620, measCrn: 290, rsd: 3.8, awTier: "23", kinMode: "empirical", ageDays: 90, tCurr: 23, tTarget: 25, months: 18 },
+    underdose: { claim: 1000, basis: "1.31851043", measCr: 450, measCrn: 25, rsd: 16.5, awTier: "23", kinMode: "empirical", ageDays: 30, tCurr: 23, tTarget: 25, months: 18 },
+    mixed: { claim: 1000, basis: "1.31851043", measCr: 500, measCrn: 180, rsd: 9.2, awTier: "20", kinMode: "empirical", ageDays: 60, tCurr: 25, tTarget: 25, months: 12 },
+    clear: { claim: "", basis: "1.31851043", measCr: "", measCrn: "", rsd: "", awTier: "23", kinMode: "empirical", ageDays: "", tCurr: 23, tTarget: 25, months: 18 }
+  };
+  var calcTracked = false;
+  var lastCsvRow = null;
+
+  function num(id, def) {
+    var v = parseFloat($(id).value);
+    return isNaN(v) ? def : v;
+  }
+
+  function arrheniusScale(kRef, eaKcal, tRefC, tTargetC) {
+    var invDiff = (1 / (tRefC + 273.15)) - (1 / (tTargetC + 273.15));
+    return kRef * Math.exp((eaKcal * 1000 / R_CAL) * invDiff);
+  }
+
+  function update() {
+    var claim = num("claim", 0);
+    var factor = parseFloat($("basis").value) || 1.31851043;
+    var measCr = Math.max(0, num("measCr", -1));
+    var measCrn = Math.max(0, num("measCrn", 0));
+    var rsd = num("rsd", -1);
+    var eaKcal = parseFloat($("awTier").value) || 23;
+    var kinMode = $("kinMode").value;
+    var ageDays = num("ageDays", 0);
+    var tCurr = num("tCurr", 23);
+    var tTarget = num("tTarget", 25);
+    var months = Math.max(1, num("months", 18));
+
+    var msg = $("msg"), res = $("results"), stack = $("stack"), verdict = $("verdict"), rec = $("rec"), actions = $("actions");
+    if (claim <= 0 || num("measCr", -1) < 0) {
+      msg.hidden = false; res.hidden = true; stack.hidden = true; verdict.hidden = true; rec.hidden = true; actions.hidden = true;
+      return;
+    }
+
+    var degEq = measCrn * factor;
+    var initRec = measCr + degEq;
+    var recPct = (initRec / claim) * 100;
+    var retainedPct = (measCr / claim) * 100;
+    var cycPctOfClaim = (degEq / claim) * 100;
+    var missingMg = Math.max(0, claim - initRec);
+    var missingPctOfClaim = (missingMg / claim) * 100;
+
+    var barTotal = Math.max(claim, initRec, 1);
+    var wRet = (measCr / barTotal) * 100;
+    var wCyc = (degEq / barTotal) * 100;
+    var wMis = (missingMg / barTotal) * 100;
+
+    var kTargetDay = 0;
+    var kinNote = "";
+    if (kinMode === "uzzan_low") {
+      var k23Low = Math.LN2 / 182.0;
+      kTargetDay = arrheniusScale(k23Low, 23, 23, tTarget);
+      kinNote = "Uzzan 2009 aw 0.31 pH 4.0 (t1/2=" + (Math.LN2 / kTargetDay).toFixed(0) + " d @ " + tTarget.toFixed(0) + " C)";
+    } else if (kinMode === "uzzan_high") {
+      var k23High = Math.LN2 / 43.0;
+      kTargetDay = arrheniusScale(k23High, 20, 23, tTarget);
+      kinNote = "Uzzan 2009 aw 0.983 pH 4.0 (t1/2=" + (Math.LN2 / kTargetDay).toFixed(0) + " d @ " + tTarget.toFixed(0) + " C)";
+    } else if (ageDays > 0 && initRec > measCr && measCr > 0) {
+      var kObsDay = -Math.log(measCr / initRec) / ageDays;
+      kTargetDay = arrheniusScale(kObsDay, eaKcal, tCurr, tTarget);
+      kinNote = "from observed loss over " + ageDays.toFixed(0) + " d (t1/2=" + (Math.LN2 / kTargetDay).toFixed(0) + " d @ " + tTarget.toFixed(0) + " C)";
+    } else {
+      kinNote = "enter sample age > 0 d (or select Uzzan benchmark)";
+    }
+
+    var shelfDays = months * 30.4375;
+    var projFrac = kTargetDay > 0 ? Math.exp(-kTargetDay * shelfDays) : NaN;
+    var reqOveragePct = (!isNaN(projFrac) && projFrac > 0.05) ? ((1 / projFrac) - 1) * 100 : NaN;
+
+    $("o-deg").textContent = degEq.toFixed(1) + " mg";
+    $("o-deg-note").textContent = measCrn.toFixed(1) + " mg Crn x " + factor.toFixed(4) + " (" + cycPctOfClaim.toFixed(1) + "% of claim)";
+    $("o-init").textContent = initRec.toFixed(1) + " mg";
+    $("o-init-note").textContent = recPct.toFixed(1) + "% of " + claim.toFixed(0) + " mg claim";
+    $("o-split").textContent = cycPctOfClaim.toFixed(0) + "% / " + missingPctOfClaim.toFixed(0) + "%";
+    $("o-split-note").textContent = "cyclized vs unaccounted shortfall";
+
+    if (!isNaN(projFrac)) {
+      $("o-ret").textContent = (projFrac * 100).toFixed(1) + "%";
+      $("o-ret-note").textContent = "at " + months.toFixed(0) + " mo / " + tTarget.toFixed(0) + " C (" + (reqOveragePct <= 100 ? ("+" + reqOveragePct.toFixed(0) + "% overage req.") : ">100% loss") + ")";
+    } else {
+      $("o-ret").textContent = "n/a";
+      $("o-ret-note").textContent = kinNote;
+    }
+
+    $("bar-ret").style.width = wRet.toFixed(1) + "%";
+    $("bar-cyc").style.width = wCyc.toFixed(1) + "%";
+    $("bar-mis").style.width = wMis.toFixed(1) + "%";
+    $("leg-ret").textContent = measCr.toFixed(1) + " mg";
+    $("leg-cyc").textContent = degEq.toFixed(1) + " mg";
+    $("leg-mis").textContent = missingMg.toFixed(1) + " mg";
+
+    var diagTitle = "";
+    var diagDetail = "";
+    if (retainedPct >= 95 && cycPctOfClaim < 5) {
+      diagTitle = "On-Label Potency & Low Cyclization";
+      diagDetail = "Measured creatine is " + retainedPct.toFixed(1) + "% of label claim with minimal creatinine conversion (" + cycPctOfClaim.toFixed(1) + "%).";
+    } else if (recPct >= 88 && cycPctOfClaim >= 10) {
+      diagTitle = "Primary Diagnosis: Thermal / Acid / Moisture Cyclization Loss";
+      diagDetail = "Reconstructed pre-loss dose is " + initRec.toFixed(1) + " mg (" + recPct.toFixed(1) + "% of label), showing the creatine was dosed into the batch but " + degEq.toFixed(1) + " mg (" + cycPctOfClaim.toFixed(1) + "% of claim) cyclized to creatinine during cooking or storage. Focus on lower cook dwell time, pH buffering, lower aw, or validated overage.";
+    } else if (missingPctOfClaim >= 15 && cycPctOfClaim < 10) {
+      diagTitle = "Primary Diagnosis: Mixer / Depositor Under-Dosing or Extraction Deficit";
+      diagDetail = "Only " + degEq.toFixed(1) + " mg (" + cycPctOfClaim.toFixed(1) + "% of claim) appears as creatinine, leaving " + missingMg.toFixed(1) + " mg (" + missingPctOfClaim.toFixed(1) + "% of label) unaccounted for. Check co-packer hopper dosing, piece-to-piece uniformity (CR-1U), raw powder potency (CR-1), and matrix spike recovery.";
+    } else {
+      diagTitle = "Primary Diagnosis: Mixed Cyclization + Dosing / Recovery Shortfall";
+      diagDetail = "Batch shows both " + degEq.toFixed(1) + " mg cyclization loss (" + cycPctOfClaim.toFixed(1) + "% of claim) and " + missingMg.toFixed(1) + " mg unaccounted shortfall (" + missingPctOfClaim.toFixed(1) + "% of claim).";
+    }
+    if (rsd >= 10) {
+      diagDetail += " Elevated piece RSD (" + rsd.toFixed(1) + "%) also points to depositor or slurry homogeneity drift.";
+    }
+    if (!isNaN(projFrac)) {
+      diagDetail += " Arrhenius projection (" + kinNote + "): " + (projFrac * 100).toFixed(1) + "% retained at " + months.toFixed(0) + " months.";
+    }
+    verdict.innerHTML = "<strong>" + diagTitle + ":</strong> " + diagDetail;
+
+    var recParts = ["CR-1G ($180/lot) for simultaneous creatine + creatinine PGC HPLC-UV and matrix spike-recovery check"];
+    if (missingPctOfClaim >= 10 || rsd >= 8 || rsd < 0) {
+      recParts.push("CR-1U (+$120) to check 5-gummy piece-to-piece uniformity");
+    }
+    if (missingPctOfClaim >= 15) {
+      recParts.push("CR-1 ($120) + PREP-1 (+$30) on incoming bulk creatine powder ($180 online min)");
+    }
+    rec.innerHTML = "<strong>Recommended HPLC verification:</strong> " + recParts.join(" + ") + ". <a href=\"/pricing?add=CR-1G#order\">Order CR-1G online →</a> or <a href=\"/quote\">request accelerated stability batch quote</a>.";
+
+    lastCsvRow = {
+      label_claim_mg: claim.toFixed(2),
+      stoich_factor: factor.toFixed(6),
+      measured_creatine_mg: measCr.toFixed(2),
+      measured_creatinine_mg: measCrn.toFixed(2),
+      degraded_creatine_eq_mg: degEq.toFixed(2),
+      reconstructed_initial_mg: initRec.toFixed(2),
+      reconstructed_pct_label: recPct.toFixed(2),
+      unaccounted_shortfall_mg: missingMg.toFixed(2),
+      diagnosis: diagTitle.replace(/,/g, ";"),
+      projected_retention_pct: isNaN(projFrac) ? "" : (projFrac * 100).toFixed(2),
+      target_months: months.toFixed(0),
+      target_temp_c: tTarget.toFixed(1)
+    };
+
+    msg.hidden = true; res.hidden = false; stack.hidden = false; verdict.hidden = false; rec.hidden = false; actions.hidden = false;
+    if (!calcTracked && typeof window.gtag === "function") {
+      calcTracked = true;
+      window.gtag("event", "calculator_complete", { page_path: window.location.pathname });
+    }
+  }
+
+  ["claim", "basis", "measCr", "measCrn", "rsd", "awTier", "kinMode", "ageDays", "tCurr", "tTarget", "months"].forEach(function (id) {
+    $(id).addEventListener("input", update);
+    $(id).addEventListener("change", update);
+  });
+
+  document.querySelectorAll(".preset-btn[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var p = presets[btn.getAttribute("data-preset")];
+      if (!p) return;
+      Object.keys(p).forEach(function (k) { $(k).value = p[k]; });
+      update();
+    });
+  });
+
+  $("dlCsv").addEventListener("click", function () {
+    if (!lastCsvRow) return;
+    var keys = Object.keys(lastCsvRow);
+    var csv = keys.join(",") + "\n" + keys.map(function (k) { return lastCsvRow[k]; }).join(",") + "\n";
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "creatine-gummy-mass-balance-summary.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+
+  update();
+})();
+</script>
+<section class="section band" id="faq"><div class="container">
+<div class="sec-hd"><span class="kicker">FAQ</span><h2>Frequently asked questions</h2></div>
+<div class="faq-list"><details><summary>How do you convert measured creatinine back into degraded creatine?</summary><p>Cyclization of creatine to creatinine (MW 113.12 g/mol) is 1:1 molar. Multiply measured creatinine by 1.3185 (149.15 / 113.12) to reconstruct degraded creatine monohydrate, or by 1.1592 (131.13 / 113.12) for anhydrous creatine equivalents.</p></details><details><summary>How does measuring both creatine and creatinine diagnose gummy failures?</summary><p>If measured creatine plus reconstructed creatinine-equivalent creatine matches the label claim, the batch was dosed properly and lost potency to heat, acid pH, or moisture cyclization. If the reconstructed total is still far below label, the batch experienced mixer/depositor under-dosing or incomplete lab extraction.</p></details><details><summary>What Arrhenius activation energy applies to creatine degradation in moist matrices?</summary><p>Uzzan et al. (2009, PMID 19635041) measured first-order creatine cyclization in pH 4.0 glycerol-water matrices across water activities 0.31 to 0.983 and reported Arrhenius activation energies of 20 kcal/mol at aw &gt;= 0.68 and 23 kcal/mol at aw &lt; 0.68, corresponding to roughly 3x faster loss per +10 C near room temperature.</p></details><details><summary>How much does creatine and creatinine gummy testing cost at OpenChemWorks?</summary><p>CR-1G costs $180 per gummy product and includes neutral pH 7.0 extraction, simultaneous creatine and creatinine quantitation by PGC HPLC-UV (OCW_PGC_CRE03NF), and a first-formula matrix spike-recovery check. Optional add-ons are +$120 for 5-gummy piece-to-piece uniformity (CR-1U) and +$100 for taurine (CR-1T).</p></details></div>
+</div></section>
+<section class="cta-band">
+<div class="container">
+<div class="cta-copy"><span class="kicker">Price and book online</span><h2>Have gummy or powder lots in mind?</h2><p>Pick the tests, the sample type and any preparation. The total updates as you go, and you can book in the same place. Every report includes the chromatogram and QC behind the numbers.</p></div>
+<div class="cta-side">
+<ul class="cta-prices"><li><span>Creatine gummies (CR-1G)</span><b>$180</b></li><li><span>Creatine powders (CR-1)</span><b>$120</b></li><li><span>Uniformity add-on (CR-1U)</span><b>+$120</b></li></ul>
+<div class="actions"><a class="btn btn-orange" href="/pricing?add=CR-1G#order">Open the order builder</a><a class="btn btn-outline-white" href="/pricing">Full price list</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="ft3">
+  <div class="container">
+    <div class="f-brand">
+      <a class="logo logo-inv" href="/" aria-label="OpenChemWorks home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0C2340"/><path d="M12 44 H20 C22 44 22.5 41 24 41 C25.5 41 26 44 27.5 44 H31" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44 C33 44 33.6 18 36.5 18 C39.4 18 40 44 42 44" fill="none" stroke="#E8792B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 44 H45.5 C47 44 47.5 36 49.5 36 C51.5 36 52 44 53 44" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="name">Open<em>Chem</em>Works</span><span class="sub">Analytical Laboratory · Davis, California</span></span>
+    </a>
+      <p>Independent analytical testing laboratory. Amino acids, creatine and custom HPLC methods, with published prices and online booking.</p>
+      <p><a href="mailto:info@openchemworks.com">info@openchemworks.com</a><br>720 Olive Drive Suite G, Davis, CA 95616</p>
+      <p class="f-cta"><a class="btn btn-orange" href="/pricing#order">Price &amp; book samples</a></p>
+    </div>
+    <div><h2>Services</h2><ul><li><a href="/services/amino-acid-analysis">Free amino acid analysis</a></li><li><a href="/services/total-amino-acid-analysis">Total amino acids</a></li><li><a href="/services/creatine-testing">Creatine testing</a></li><li><a href="/services/method-development">Custom HPLC methods</a></li><li><a href="/services/contract-manufacturers">For CDMOs and contract labs</a></li><li><a href="/services/sample-submission">How to send samples</a></li><li><a href="/pricing">Prices and order builder</a></li></ul></div>
+    <div><h2>Applications</h2><ul><li><a href="/applications/cell-culture-media">Cell culture media</a></li><li><a href="/applications/cell-and-gene-therapy">Cell and gene therapy</a></li><li><a href="/applications/fermentation">Precision &amp; microbial fermentation</a></li><li><a href="/applications/cultivated-meat">Cultivated meat</a></li><li><a href="/applications/protein-hydrolysates">Protein hydrolysates &amp; peptones</a></li><li><a href="/applications/wine-and-brewing">Wine &amp; brewing</a></li><li><a href="/applications/label-claims">Supplements, beverages &amp; pet food</a></li></ul></div>
+    <div><h2>Resources</h2><ul><li><a href="/methods/">Methods library</a></li><li><a href="/analytes/">Analytes reference</a></li><li><a href="/insights/">Guides</a></li><li><a href="/jobs/">Testing by task</a></li><li><a href="/notes/">Application notes</a></li><li><a href="/example-report.pdf">Example report</a></li><li><a href="/openchemworks-sample-sheet.xlsx">Sample sheet (Excel)</a></li><li><a href="/about">About</a> · <a href="/privacy">Privacy</a></li></ul></div>
+    <div class="legal">
+      <span>Analytical services for research, development and process monitoring.</span>
+      <span><a href="/services/overnight-amino-acid-analysis">Overnight turnaround available, with expedited service on request.</a></span>
+      <span>© 2026 OpenChemWorks · Chromatogram animations are illustrative. Photography via Pexels; Agilent HPLC photograph by Nick Birse, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons (cropped)</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=20261126b" defer></script>
+<script src="/assets/anim.js?v=20261009a" defer></script>
+<script src="/assets/consent.js" defer></script>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>

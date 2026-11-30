@@ -73,6 +73,7 @@
 - Amino acid unit converter (`uM`, `mg/L`, `mg/100 mL`, `mg/g`): https://openchemworks.com/tools/amino-acid-unit-converter
 - Spent-media depletion & ammonia estimator (separates 37 C glutamine chemical deamidation from cellular qAA uptake): https://openchemworks.com/tools/spent-media-depletion-estimator
 - Protein label & amino-spiking calculator (`N x 6.25` inflation from glycine, taurine, creatine, glutamine, arginine): https://openchemworks.com/tools/protein-amino-spiking-checker
+- Creatine gummy degradation & mass-balance calculator (creatinine-to-creatine `1.3185x`/`1.1592x` stoichiometry, cyclization vs under-dosing, Arrhenius $a_w$ overage): https://openchemworks.com/tools/creatine-gummy-degradation-calculator
 - Plasma amino acid ratio & pre-analytical QC checker (Fischer's ratio, GABR, Phe/Tyr, 2-hour whole-blood Glu/Gln drift): https://openchemworks.com/tools/plasma-amino-acid-ratio-qc
 - In-house analyzer vs send-out cost calculator: https://openchemworks.com/tools/analyzer-vs-send-out-calculator
 
