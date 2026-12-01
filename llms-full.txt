@@ -44,6 +44,9 @@
 - Bioreactor amino acid monitoring (`RUN-1`, `$1,990`): https://openchemworks.com/services/bioreactor-amino-acid-monitoring
 - Overflow amino acid testing for CDMOs and contract labs: https://openchemworks.com/services/contract-manufacturers
 - Lab-to-lab overflow & federal prime subcontracting (`NAICS 541380`, `Net 60`/`Pay-When-Paid`, `GEOCH-THAA`): https://openchemworks.com/services/lab-overflow-subcontracting
+- 24h second-opinion COA & analytical data audit (`$195` single COA, `$350` multi-lot/cohort CSV, zero shipping, `$75` lab credit): https://openchemworks.com/services/coa-analytical-data-audit
+- Urgent 48-72h pre-compliance rush screening (`+50%` rush, `$300` min): https://openchemworks.com/services/pre-compliance-distress-rush-testing
+- Bioprocess kinetic & feed-rebalancing modeling (`+$500` w/ `RUN-1`, `$350` standalone CSV): https://openchemworks.com/services/bioprocess-ai-kinetic-modeling
 - Overnight & expedited amino acid analysis: https://openchemworks.com/services/overnight-amino-acid-analysis
 - Free glutamate testing for individuals (`$180` single-sample test): https://openchemworks.com/services/free-glutamate-for-individuals
 - Custom HPLC method development: https://openchemworks.com/services/method-development
