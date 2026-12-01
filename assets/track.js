@@ -3,7 +3,6 @@
 
   var UTM_KEY = 'ocw-utm';
 
-  // Reads utm_* from the URL, keeps them for the visit (sessionStorage), returns them.
   function loadUtm() {
     var out = {};
     try {
@@ -31,15 +30,15 @@
 
   var utm = loadUtm();
 
-  // Buyer group for this page. Keep in step with "Buyer groups and sorting rules"
-  // in the OpenChemWorks Growth Lab doc. First match wins.
   function pageGroup(path) {
     var p = String(path || '').toLowerCase();
     var rules = [
-      ['cdmo', /contract-manufacturers|analyzer-vs-send-out|method-development/],
-      ['bioprocess', /cell-culture|spent-media|fermentation|cell-and-gene|cultivated-meat|cell-free|bioreactor|ammonia-cell|^\/notes|peptones|ammonia-glutamine|depletion-atlas|\/analytes\/ammonia/],
-      ['supplement_food', /supplement|creatine|sports-nutrition|protein-powders|protein-bars|protein-drink|protein-amino-spiking|verify-bcaa|food|sauces|seasoning|pet-food|animal-feed|plant-based|wine|hydrolysates|label|collagen|homemade|nitrogen-math|medical-nutrition|plasma/],
-      ['lab_shoppers', /^\/$|^\/index|^\/services\/?$|^\/services\/(amino-acid-analysis|total-amino-acid-analysis|accq-tag|overnight|sample-submission)|^\/pricing|^\/quote|^\/about|choosing-an-amino-acid-analysis|price-index|amino-acid-analysis-cost|amino-acid-testing-cost|accredited-amino-acid|how-much-sample|^\/(insights|applications|jobs|tools)\/?$/],
+      ['qc_proof', /^\/qc/],
+      ['cdmo', /contract-manufacturers|lab-overflow|analyzer-vs-send-out|method-development/],
+      ['bioprocess', /cell-culture|spent-media|fermentation|cell-and-gene|cultivated-meat|cell-free|bioreactor|ammonia-cell|^\/notes|peptones|ammonia-glutamine|depletion-atlas|overflow|\/analytes\/ammonia|bioprocess-ai/],
+      ['supplement_food', /supplement|creatine|sports-nutrition|protein-powders|protein-bars|protein-drink|protein-amino-spiking|verify-bcaa|food|sauces|seasoning|pet-food|animal-feed|plant-based|hydrolysates|label|collagen|homemade|nitrogen-math|medical-nutrition|pre-compliance|biostimulants|peptide-net/],
+      ['preclinical_geochem', /plasma|urine|sediment-soil-thaa/],
+      ['lab_shoppers', /^\/$|^\/index|^\/services\/?$|^\/services\/(amino-acid-analysis|total-amino-acid-analysis|accq-tag|overnight|sample-submission|coa-analytical)|^\/pricing|^\/quote|^\/about|choosing-an-amino-acid-analysis|price-index|amino-acid-analysis-cost|amino-acid-testing-cost|accredited-amino-acid|how-much-sample|^\/(insights|applications|jobs|tools)\/?$/],
       ['method_learners', /^\/methods|choosing-an-amino-acid-method|hydrolysis-losses|reading-a-lab-report|unit-converter/],
       ['curiosity', /^\/analytes|nitrogen-conversion|protein-quality|essential-amino|free-glutamate|free-vs-total|what-does-an-amino-acid-panel/]
     ];
@@ -51,14 +50,12 @@
 
   var group = pageGroup(window.location.pathname);
 
-  // Optional experiment tag: <meta name="ocw-exp" content="E2">
   var exp = '';
   try {
     var expMeta = document.querySelector('meta[name="ocw-exp"]');
     if (expMeta) { exp = String(expMeta.getAttribute('content') || '').slice(0, 40); }
   } catch (e) {}
 
-  // Sends a GA4 event only when gtag is available. Never throws.
   function send(name, params) {
     try {
       if (typeof window.gtag === 'function') {
@@ -73,7 +70,10 @@
     } catch (e) {}
   }
 
-  // Tags the page view itself with the group, so GA4 can report sessions by group.
+  window.ocwTrack = function (name, params) {
+    send(name, params || { page_path: window.location.pathname });
+  };
+
   try {
     if (typeof window.gtag === 'function') {
       window.gtag('set', { page_group: group });
@@ -101,7 +101,7 @@
         send('order_samples_click', params);
       }
 
-      link = closestEl(target, 'a[href="/quote"]');
+      link = closestEl(target, 'a[href^="/quote"]');
       if (link) {
         params.link_url = link.getAttribute('href');
         send('quote_click', params);
@@ -113,16 +113,16 @@
         send('email_click', params);
       }
 
-      link = closestEl(target, 'a[href^="tel:"]');
-      if (link) {
-        params.link_url = link.getAttribute('href');
-        send('phone_click', params);
-      }
-
       link = closestEl(target, 'a[href$=".pdf"]');
       if (link) {
         params.link_url = link.getAttribute('href');
         send('report_pdf_click', params);
+      }
+
+      link = closestEl(target, 'a[href$=".csv"], a[href$=".py"]');
+      if (link) {
+        params.link_url = link.getAttribute('href');
+        send('dataset_download', params);
       }
 
       link = closestEl(target, 'a[href$=".xlsx"]');
@@ -131,7 +131,6 @@
         send('sample_sheet_download', params);
       }
 
-      // "Book these samples" in the order builder: the strongest signal before a booking.
       if (closestEl(target, '.ob-go')) {
         send('booking_intent', { page_path: window.location.pathname });
       }

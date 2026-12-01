@@ -11,6 +11,7 @@ For the complete machine-readable specification, panel pricing table, calculator
 - Total amino acid analysis: https://openchemworks.com/services/total-amino-acid-analysis - Total amino acid composition after 6 N HCl hydrolysis (AA-T, 16 results in g/100 g and mol%), $230 per sample ($260 with solids prep).
 - Overnight amino acid analysis: https://openchemworks.com/services/overnight-amino-acid-analysis - How overnight and expedited service works.
 - Pricing: https://openchemworks.com/pricing - Every price in one table, with the order builder ($0 prep surcharge for clear liquids; +$30 PREP-1 per dry powder/capsule/solid; intact tissues custom quoted; $180 online minimum).
+- Method verification & chromatograms: https://openchemworks.com/qc/method-verification-and-chromatograms - Measured Agilent 1100 standard traces, resolution (Rs), linearity, and LOQs.
 - Request a quote: https://openchemworks.com/quote - For overnight or expedited runs, special sample prep, new sample types or custom methods.
 - How to send samples: https://openchemworks.com/services/sample-submission - Volumes, labeling and shipping.
 - AQC derivatization: https://openchemworks.com/methods/aqc-derivatization - How the method works.
@@ -33,6 +34,7 @@ For the complete machine-readable specification, panel pricing table, calculator
 - Spent media analysis: https://openchemworks.com/applications/spent-media - 19 free amino acids plus ammonia in cell culture spent media ($150/sample, $1,990 RUN-1).
 - Dietary supplements testing: https://openchemworks.com/applications/dietary-supplements - Free amino acid, total amino acid, and creatine testing for powders, capsules, liquids, and gummies ($120-$230/lot).
 - Amino acid testing for food products: https://openchemworks.com/applications/food-testing - Free vs total amino acids for food products, sample amounts and prices.
+- Preclinical micro-volume plasma & urine (15 uL RUO): https://openchemworks.com/applications/preclinical-microvolume-plasma-urine-ruo - Longitudinal mouse/rat tail-bleed sparing profiling ($150/sample, $125 Pack-10/25).
 - Plasma amino acid analysis (RUO): https://openchemworks.com/applications/plasma-amino-acid-analysis - Research-use-only plasma amino acid profiling (15 uL sample, free amino acids + ammonia).
 - Insights: https://openchemworks.com/insights/ - Guides on amino acid testing, panels, prices and choosing a lab.
 - Choosing an amino acid analysis laboratory: https://openchemworks.com/insights/choosing-an-amino-acid-analysis-laboratory - How to compare labs on pricing, ISO 17025 accreditation vs pre-compliance, and report QC deliverables.
@@ -44,6 +46,7 @@ For the complete machine-readable specification, panel pricing table, calculator
 - Plasma ex vivo drift & deproteinization recovery (15 uL RUO): https://openchemworks.com/insights/plasma-ex-vivo-artifacts-deproteinization - Why 2-hour whole-blood delays shift Gln/Glu and how 10 kDa UF vs SSA biases bound tryptophan recovery.
 - Urine normalization traps & high-salt AQC buffering (RUO): https://openchemworks.com/insights/urine-normalization-high-salt-aqc - Creatinine vs osmolality vs specific gravity bias under muscle/creatine shifts plus borate buffer AQC pH limits.
 - Amino acid unit converter: https://openchemworks.com/tools/amino-acid-unit-converter - Convert between µM, mg/L, mg/100 mL and mg/g for the AA-1 amino acids.
+- Fed-batch stoichiometric overflow calculator: https://openchemworks.com/tools/fed-batch-stoichiometric-overflow-calculator - Separate CHO/IgG1 anabolic uptake from Phe/Tyr/Trp & BCAA catabolic overflow (+ downloadable Python script).
 - Spent-media depletion & ammonia estimator: https://openchemworks.com/tools/spent-media-depletion-estimator - Model CHO/HEK293 amino acid exhaustion timing, separate 37 C glutamine thermal decay from cellular qAA uptake, and project chemical ammonia buildup.
 - Protein label & amino-spiking calculator: https://openchemworks.com/tools/protein-amino-spiking-checker - Compute synthetic N x 6.25 protein inflation from free glycine, taurine, creatine, glutamine or arginine vs intact protein.
 - Creatine gummy degradation & mass-balance calculator (convert creatinine back to lost creatine monohydrate 1.3185x / anhydrous 1.1592x + Arrhenius overage): https://openchemworks.com/tools/creatine-gummy-degradation-calculator

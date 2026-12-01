@@ -32,6 +32,10 @@
 
 ---
 
+## Lab Proof & Method Verification (`https://openchemworks.com/qc/method-verification-and-chromatograms`)
+
+- Verified Agilent 1100 DAD/FLD standard benchmarks (`OCW_3X50_R010D` Glu $r^2=0.9987$ / ICH LOQ `19.2 uM` / baseline noise `0.009 mAU RMS`; `P048HF4 + P048SA39T55` plasma `Asn/Ser Rs=2.24`; `OCW_PGC_CRE03NF` creatine/creatinine `Rs=4.8`, `230/210` confirmed).
+
 ## Services & Commercial Hubs
 
 - Services catalog: https://openchemworks.com/services/
@@ -62,9 +66,10 @@
 - Cell culture media & glutamine stability: https://openchemworks.com/applications/cell-culture-media and https://openchemworks.com/applications/cell-culture-media/glutamine
 - Cell and gene therapy (T-cell, NK, iPSC, HEK293): https://openchemworks.com/applications/cell-and-gene-therapy
 - Dietary supplements (`$120-$230/lot`): https://openchemworks.com/applications/dietary-supplements
-- Food testing (free & total amino acids, YAN, label claims): https://openchemworks.com/applications/food-testing
+- Food testing (free & total amino acids, glutamate, label claims): https://openchemworks.com/applications/food-testing
 - Protein powders & amino spiking checks: https://openchemworks.com/applications/protein-powders
 - Protein hydrolysates & peptones: https://openchemworks.com/applications/protein-hydrolysates
+- Preclinical micro-volume mouse/rat plasma & urine (`15 uL` RUO, dual-condition Gln/Asn/Ser/Trp separation): https://openchemworks.com/applications/preclinical-microvolume-plasma-urine-ruo
 - Plasma amino acid analysis (RUO, `15 uL` sample): https://openchemworks.com/applications/plasma-amino-acid-analysis
 - Precision fermentation & cultivated meat: https://openchemworks.com/applications/fermentation and https://openchemworks.com/applications/cultivated-meat
 - Marine sediment & soil bulk THAA geochemistry (`6 M HCl` + `Dowex 50W-X8` + AQC QC, `$295-$350/sample`): https://openchemworks.com/applications/sediment-soil-thaa-geochemistry
@@ -72,7 +77,6 @@
 - Pet food taurine (DCM) & aquaculture / insect-protein limiting amino acids (`AA-1 Taurine` `$150 + $30 solids`, `AA-T` `$230 + $30 solids`): https://openchemworks.com/applications/pet-food-aquaculture-taurine-amino-acids
 - Agricultural amino-acid biostimulants & liquid organic fertilizers (`AA-1 $150` / `AA-T $230 + $30 solids`): https://openchemworks.com/applications/agricultural-biostimulants-amino-acid-fertilizers
 - Research/cosmetic Net Peptide Content (`AA-T $230 + $30 solids`) & nootropic/hydration amino acids: https://openchemworks.com/applications/peptide-net-content-nootropic-amino-acids
-- Wine & brewing (YAN + free amino acids): https://openchemworks.com/applications/wine-and-brewing
 
 ---
 
@@ -80,6 +84,7 @@
 
 - Tools hub: https://openchemworks.com/tools
 - Amino acid unit converter (`uM`, `mg/L`, `mg/100 mL`, `mg/g`): https://openchemworks.com/tools/amino-acid-unit-converter
+- Fed-batch stoichiometric overflow calculator & Python script: https://openchemworks.com/tools/fed-batch-stoichiometric-overflow-calculator
 - Spent-media depletion & ammonia estimator (separates 37 C glutamine chemical deamidation from cellular qAA uptake): https://openchemworks.com/tools/spent-media-depletion-estimator
 - Protein label & amino-spiking calculator (`N x 6.25` inflation from glycine, taurine, creatine, glutamine, arginine): https://openchemworks.com/tools/protein-amino-spiking-checker
 - Creatine gummy degradation & mass-balance calculator (creatinine-to-creatine `1.3185x`/`1.1592x` stoichiometry, cyclization vs under-dosing, Arrhenius $a_w$ overage): https://openchemworks.com/tools/creatine-gummy-degradation-calculator
