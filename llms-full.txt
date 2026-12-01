@@ -20,15 +20,15 @@
 | `PACK-10` | Lab Pack 10 | 10 prepaid `AA-1` free amino acid profiles with chromatograms and QC summaries | **$1,250 total** (`$125/sample`) | https://openchemworks.com/pricing#pack-10 |
 | `PACK-25` | Lab Pack 25 | 25 prepaid `AA-1` free amino acid profiles with chromatograms and QC summaries | **$3,125 total** (`$125/sample`) | https://openchemworks.com/pricing#pack-25 |
 | `AA-T` | Total amino acid profile | 16 amino acids after 6 N HCl hydrolysis (`110 C`, `24 h`) in `g/100 g` and `mol%`; includes `PREP-H` (`$80`); Asx/Glx combine Asn+Asp and Gln+Glu; Trp destroyed and Cys not reported | **$230/sample** (`$260` for dry powders/solids incl. `PREP-1`) | https://openchemworks.com/services/total-amino-acid-analysis |
-| `AA-2` | Extended amino acid panel | GABA, ornithine, citrulline, hydroxyproline from the same AQC run | **Quoted after free 30-min call** | https://openchemworks.com/pricing#aa-2 |
-| `AA-3` | Cysteine / cystine | Reduction and alkylation workup | **Quoted after free 30-min call** | https://openchemworks.com/pricing#aa-3 |
+| `AA-2` | Extended amino acid panel | GABA, ornithine, citrulline, hydroxyproline from the same AQC run | **Quoted after email feasibility check** | https://openchemworks.com/pricing#aa-2 |
+| `AA-3` | Cysteine / cystine | Reduction and alkylation workup | **Quoted after email feasibility check** | https://openchemworks.com/pricing#aa-3 |
 | `CR-1` | Creatine + creatinine (powders, capsules, drinks) | Direct PGC HPLC-UV quantitation reported in `% w/w` or `mg/serving` | **$120/sample** (`$180` online min) | https://openchemworks.com/services/creatine-testing |
 | `CR-1G` | Creatine gummies & chews | Creatine + creatinine cyclization check by PGC HPLC-UV; includes extraction & first-formula spike-recovery check (no extra `PREP-2`) | **$180/product** (`+$120` uniformity `CR-1U`; `+$100` taurine `CR-1T`) | https://openchemworks.com/services/creatine-testing |
 | `RUN-1` | Bioreactor run package | Up to 24 time points from one bioreactor run, `AA-1` on each, combined CSV/table and trend chart | **$1,990/run** (`$82.92/sample` at 24 pts) | https://openchemworks.com/services/bioreactor-amino-acid-monitoring |
 | `PLAN-1` | Monthly standing order | `30+` `AA-1` samples/month on a 6-month plan; priority scheduling; invoiced monthly | **$99/sample** (`$2,970/month` at 30) | https://openchemworks.com/pricing#plan-1 |
 | `PREP-1` | Dry solids/powders prep | Analytical weighing, dissolution/extraction, and filtration (`$0` for clear liquids) | **+$30/sample** | https://openchemworks.com/pricing#prep-1 |
 | `PREP-2` | New-matrix qualification | One-time spike-recovery check per non-gummy complex formulation (waived at 20+ samples; included in `CR-1G`) | **$200/assay** | https://openchemworks.com/pricing#prep-2 |
-| `MD-0 / MD-1` | Custom HPLC methods | 30-min feasibility call (free), fixed-price method development (`MD-1`), routine per-sample pricing (`MD-2`) | **Free call; fixed project quote** | https://openchemworks.com/services/method-development |
+| `MD-0 / MD-1` | Custom HPLC methods | Email feasibility check, fixed-price method development (`MD-1`), routine per-sample pricing (`MD-2`) | **Email check; fixed project quote** | https://openchemworks.com/services/method-development |
 
 ---
 
@@ -69,6 +69,9 @@
 - Precision fermentation & cultivated meat: https://openchemworks.com/applications/fermentation and https://openchemworks.com/applications/cultivated-meat
 - Marine sediment & soil bulk THAA geochemistry (`6 M HCl` + `Dowex 50W-X8` + AQC QC, `$295-$350/sample`): https://openchemworks.com/applications/sediment-soil-thaa-geochemistry
 - Collagen, gelatin & bone broth hydroxyproline (`Hyp`) authenticity (`AA-T + Hyp`, `$250-$280/sample`): https://openchemworks.com/applications/collagen-hydroxyproline-authenticity
+- Pet food taurine (DCM) & aquaculture / insect-protein limiting amino acids (`AA-1 Taurine` `$150 + $30 solids`, `AA-T` `$230 + $30 solids`): https://openchemworks.com/applications/pet-food-aquaculture-taurine-amino-acids
+- Agricultural amino-acid biostimulants & liquid organic fertilizers (`AA-1 $150` / `AA-T $230 + $30 solids`): https://openchemworks.com/applications/agricultural-biostimulants-amino-acid-fertilizers
+- Research/cosmetic Net Peptide Content (`AA-T $230 + $30 solids`) & nootropic/hydration amino acids: https://openchemworks.com/applications/peptide-net-content-nootropic-amino-acids
 - Wine & brewing (YAN + free amino acids): https://openchemworks.com/applications/wine-and-brewing
 
 ---
