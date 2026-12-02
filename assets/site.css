@@ -2414,7 +2414,7 @@ table.guide td a { font-weight: 600; }
 .prose h3 { font-size: 1.14rem; margin-top: 1.8rem; scroll-margin-top: calc(var(--hdr) + 20px); }
 .prose p, .prose li { color: var(--text-2); line-height: 1.72; }
 .prose ul, .prose ol { padding-left: 1.3rem; display: grid; gap: .45rem; }
-.prose a { color: var(--blue); }
+.prose a:not(.btn) { color: var(--blue); }
 .prose strong { color: var(--navy); }
 .prose sup.cite { font-size: .72em; line-height: 0; margin-left: 1px; }
 .prose sup.cite a { text-decoration: none; font-weight: 700; color: var(--blue); padding: 0 1px; }
