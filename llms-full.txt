@@ -112,4 +112,7 @@
 - Acid hydrolysis chemistry (`6 N HCl`, `110 C`, `24 h`): https://openchemworks.com/methods/acid-hydrolysis
 - AQC derivatization chemistry: https://openchemworks.com/methods/aqc-derivatization
 - Reading an amino acid profile (`uM`, `mg/L`, `g/100 g`, `mol%`, QC flags): https://openchemworks.com/methods/reading-an-amino-acid-profile
+- Bench Notes Hub (Practical HPLC & Sample-Prep Lessons): https://openchemworks.com/bench-notes/
+- How Pectin & Sugar Matrices Foul HPLC Columns (and Protect Creatine Gummy Data): https://openchemworks.com/bench-notes/pectin-gummy-column-fouling-and-extraction
+- Three Silent Failure Modes in AQC Amino Acid Runs (AMQ Excess, Co-Elution & Fronting): https://openchemworks.com/bench-notes/aqc-reagent-excess-and-coelution-qc-checks
 - Summary index: https://openchemworks.com/llms.txt | XML Sitemap: https://openchemworks.com/sitemap.xml

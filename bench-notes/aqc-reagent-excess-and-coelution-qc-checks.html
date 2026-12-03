@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Three Silent Failure Modes in AQC Amino Acid Runs (AMQ Excess, Co-Elution &amp; Fronting) | OpenChemWorks</title>
+<meta name="description" content="Practical QC diagnostics for AQC amino acid chromatography: auditing >=70% excess AMQ reagent, spotting low-pH serine co-elution via UV ratios, diluting 20% ACN injections, and fluorescence pH traps.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://openchemworks.com/bench-notes/aqc-reagent-excess-and-coelution-qc-checks">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0C2340">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OpenChemWorks">
+<meta property="og:title" content="Three Silent Failure Modes in AQC Amino Acid Runs (AMQ Excess, Co-Elution &amp; Fronting)">
+<meta property="og:description" content="How to spot under-derivatization, low-pH co-elution (+25% serine bias), 20% ACN histidine fronting, and fluorescence quenching in AQC amino acid HPLC data.">
+<meta property="og:url" content="https://openchemworks.com/bench-notes/aqc-reagent-excess-and-coelution-qc-checks">
+<meta property="og:image" content="https://openchemworks.com/img/og/notes-index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AQC amino acid QC diagnostics bench note">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://openchemworks.com/"}, {"@type": "ListItem", "position": 2, "name": "Bench notes", "item": "https://openchemworks.com/bench-notes/"}, {"@type": "ListItem", "position": 3, "name": "AQC reagent excess and co-elution QC checks", "item": "https://openchemworks.com/bench-notes/aqc-reagent-excess-and-coelution-qc-checks"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Three Silent Failure Modes in AQC Amino Acid Runs (AMQ Excess, Co-Elution & Fronting)", "description": "Practical QC checks for AQC pre-column derivatization amino acid HPLC: AMQ excess acceptance (>=70%), multi-wavelength 280/254 co-elution screening, post-quench solvent dilution against histidine fronting, and fluorescence pH traps.", "url": "https://openchemworks.com/bench-notes/aqc-reagent-excess-and-coelution-qc-checks", "mainEntityOfPage": "https://openchemworks.com/bench-notes/aqc-reagent-excess-and-coelution-qc-checks", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Organization", "@id": "https://openchemworks.com/#org", "name": "OpenChemWorks", "url": "https://openchemworks.com/"}, "publisher": {"@type": "Organization", "@id": "https://openchemworks.com/#org", "name": "OpenChemWorks", "url": "https://openchemworks.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can you tell if an AQC amino acid sample ran out of derivatization reagent?", "acceptedAnswer": {"@type": "Answer", "text": "Check the hydrolyzed reagent peak (AMQ) in the sample chromatogram against a reagent blank or low standard. If total amines stayed within capacity (at or below roughly 20 nmol in a 10 uL sample aliquot), AMQ area remains at least 70% of the blank. Dropping far below 70% indicates amine overload or incomplete mixing."}}, {"@type": "Question", "name": "Why is retention-time matching alone risky for plasma serine or asparagine by AQC HPLC?", "acceptedAnswer": {"@type": "Answer", "text": "Complex biological matrices contain endogenous amines and UV-absorbing components that can co-elute tightly with early polar derivatives and inflate apparent concentrations by around 25% on UV or much more on fluorescence. Checking dual-wavelength UV ratios (280/254 nm) and FLD/DAD ratios flags mixed peaks before data release."}}, {"@type": "Question", "name": "Why does neat AQC reaction mixture distort early peaks like histidine?", "acceptedAnswer": {"@type": "Answer", "text": "Standard AQC derivatization ends in roughly 20% acetonitrile, which is much stronger than the initial aqueous gradient composition and causes histidine fronting or split peaks above small injection volumes. Post-reaction aqueous dilution lowers acetonitrile to roughly 4% so larger volumes focus cleanly."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261116a">
+<link rel="alternate" type="application/rss+xml" title="OpenChemWorks: methods, notes and guides" href="/feed.xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-27TQ6F9EE9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  try{var c=localStorage.getItem('ocw-consent');if(c==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
+  gtag('js', new Date());
+  gtag('config', 'G-27TQ6F9EE9');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ubar"><div class="container"><span>HPLC testing laboratory · Davis, California</span><span class="ubar-r"><span>Published prices</span><span>Book online</span><a href="mailto:info@openchemworks.com">info@openchemworks.com</a></span></div></div>
+<header class="topbar" id="topbar">
+  <div class="container">
+    <a class="logo" href="/" aria-label="OpenChemWorks home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0C2340"/><path d="M12 44 H20 C22 44 22.5 41 24 41 C25.5 41 26 44 27.5 44 H31" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44 C33 44 33.6 18 36.5 18 C39.4 18 40 44 42 44" fill="none" stroke="#E8792B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 44 H45.5 C47 44 47.5 36 49.5 36 C51.5 36 52 44 53 44" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="name">Open<em>Chem</em>Works</span><span class="sub">Analytical Laboratory · Davis, California</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span><span class="lbl">Menu</span></button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-services">Services</button><div class="mega" id="m-services"><a href="/services/amino-acid-analysis"><span class="t"><b>Free amino acid analysis</b><span class="d">19 amino acids and ammonia by AQC and HPLC. $150 per sample.</span></span></a><a href="/services/total-amino-acid-analysis"><span class="t"><b>Total amino acids</b><span class="d">Amino acid composition of proteins and powders after acid hydrolysis. $230 per sample.</span></span></a><a href="/services/creatine-testing"><span class="t"><b>Creatine testing</b><span class="d">Powders, capsules &amp; drinks $120; gummies &amp; chews $180 (incl. recovery).</span></span></a><a href="/services/supplement-lot-testing"><span class="t"><b>Supplement lot testing</b><span class="d">Every production or ingredient lot. $125 per sample at 15+ a month.</span></span></a><a href="/services/bioreactor-amino-acid-monitoring"><span class="t"><b>Bioreactor run package</b><span class="d">Up to 24 time points from one run, one trend chart. $1,990 per run.</span></span></a><a href="/services/method-development"><span class="t"><b>Custom HPLC methods</b><span class="d">Other compounds and matrices: email feasibility check first, then a documented method.</span></span></a><a href="/services/contract-manufacturers"><span class="t"><b>For CDMOs and contract labs</b><span class="d">Client projects and overflow work at published prices.</span></span></a><a href="/services/sample-submission"><span class="t"><b>How to send samples</b><span class="d">Volumes, containers, labeling and shipping.</span></span></a><div class="foot"><span>Prices on every page · book online</span><a href="/services/">All services →</a></div></div></div>
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-apps">Applications</button><div class="mega mega-icons" id="m-apps"><a href="/applications/cell-culture-media"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L8.6,28.4 L9.4,21.7 L15.0,12.1 L15.8,27.4 L20.1,27.1 L22.6,23.5 L27.3,23.3 L31.2,28.4 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cell culture media</b><span class="d">Glutamine, ammonia, asparagine and essential amino acids in fresh, fed and spent media.</span></span></a><a href="/applications/cell-and-gene-therapy"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L8.6,28.4 L9.4,21.7 L15.0,12.1 L15.8,27.4 L20.1,27.1 L22.6,23.5 L27.3,23.3 L31.2,28.4 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cell and gene therapy</b><span class="d">Spent-media amino acids and ammonia from T-cell, NK, iPSC and HEK293 vector runs.</span></span></a><a href="/applications/fermentation"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L8.6,28.4 L9.4,21.7 L15.0,12.1 L15.8,27.4 L20.1,27.1 L22.6,23.5 L27.3,23.3 L31.2,28.4 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Precision &amp; microbial fermentation</b><span class="d">Free amino acids and ammonia in yeast, fungal and bacterial broths.</span></span></a><a href="/applications/cultivated-meat"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L8.6,28.4 L9.4,21.7 L15.0,12.1 L15.8,27.4 L20.1,27.1 L22.6,23.5 L27.3,23.3 L31.2,28.4 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cultivated meat</b><span class="d">Spent-media profiles for media cost, recycling and hydrolysate media.</span></span></a><a href="/applications/protein-hydrolysates"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L8.6,28.4 L9.4,21.7 L15.0,12.1 L15.8,27.4 L20.1,27.1 L22.6,23.5 L27.3,23.3 L31.2,28.4 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Protein hydrolysates &amp; peptones</b><span class="d">Free and total amino acids: lot checks and how much is still in peptides.</span></span></a><a href="/applications/preclinical-microvolume-plasma-urine-ruo"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L8.6,28.4 L9.4,21.7 L15.0,12.1 L15.8,27.4 L20.1,27.1 L22.6,23.5 L27.3,23.3 L31.2,28.4 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Preclinical plasma &amp; urine (15 uL)</b><span class="d">Serial mouse/rat micro-bleed plasma and urine RUO amino acid profiling.</span></span></a><a href="/applications/label-claims"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L8.6,28.4 L9.4,21.7 L15.0,12.1 L15.8,27.4 L20.1,27.1 L22.6,23.5 L27.3,23.3 L31.2,28.4 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Supplements, beverages &amp; pet food</b><span class="d">BCAAs, glutamine, arginine and creatine against the label.</span></span></a><div class="foot"><span>One method per question, every sample type</span><a href="/applications/">All applications →</a></div></div></div>
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-res" aria-current="true">Resources</button><div class="mega" id="m-res"><a href="/methods/"><span class="t"><b>Methods library</b><span class="d">How the analysis works: derivatization, hydrolysis, sample prep, QC, reading a profile.</span></span></a><a href="/qc/method-verification-and-chromatograms"><span class="t"><b>Method QC &amp; chromatograms</b><span class="d">Measured Agilent 1100 linearity, resolution (Rs), LOQs and standard traces.</span></span></a><a href="/bench-notes/"><span class="t"><b>Bench notes</b><span class="d">Practical HPLC lessons: matrix fouling, standard stability, and QC checks.</span></span></a><a href="/insights/"><span class="t"><b>Guides</b><span class="d">Costs, label checks, spiking tests, method choice and more.</span></span></a><a href="/jobs/"><span class="t"><b>Testing by task</b><span class="d">Start from what you need to find out.</span></span></a><a href="/notes/"><span class="t"><b>Application notes</b><span class="d">Glutamine and ammonia, hydrolysates, cultivated-meat media costs.</span></span></a><a href="/tools"><span class="t"><b>Tools</b><span class="d">Calculators for unit conversion, spent media, spiking, gummies and plasma QC.</span></span></a><a href="/example-report.pdf"><span class="t"><b>Example report</b><span class="d">What every report includes: results, chromatogram, QC.</span></span></a><div class="foot"><span>Every page cites its sources</span><a href="/insights/">All guides →</a></div></div></div>
+      <a href="/pricing">Prices</a>
+      <a href="/about">About</a>
+      <a class="btn btn-orange ob-cta" href="/pricing#order">Price &amp; book<span class="ob-badge" hidden></span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="phero">
+<canvas aria-hidden="true" class="anim" data-anim="quiet" id="heroAnim"></canvas>
+<div class="container"><div class="inner">
+<nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a><span class="sep">/</span><a href="/bench-notes/">Bench notes</a><span class="sep">/</span><span aria-current="page">AQC QC checks</span></nav>
+<span class="kicker">Amino acid QC · Bench note</span>
+<h1>Three Silent Failure Modes in AQC Amino Acid Runs (AMQ Excess, Co-Elution &amp; Fronting)</h1>
+<div class="meta-row"><span>Published December 3, 2026</span><span>6 min read</span><span>OpenChemWorks Laboratory</span></div>
+</div></div>
+</section>
+<section class="section art-sec"><div class="container art-grid">
+<aside class="art-rail"><nav aria-label="On this page" class="toc2"><b>On this page</b><ol><li><a href="#amq-excess">1. The &gt;=70% AMQ reagent-excess check</a></li><li><a href="#coelution-ratios">2. Spotting co-elution via UV &amp; FLD ratios</a></li><li><a href="#acn-fronting">3. The 20% ACN strong-solvent fronting trap</a></li><li><a href="#fluorescence-traps">4. Buffer pH quenching &amp; Trp wavelength</a></li><li><a href="#diagnostic-table">Diagnostic summary</a></li></ol></nav><div class="rail-cta"><b>AA-1 Profiling ($150)</b><p>19 amino acids + ammonia with AMQ reagent-excess audit, multi-channel peak identity checks, and raw chromatogram.</p><a class="btn btn-orange" href="/pricing?add=AA-1#order">Order AA-1 ($150)</a></div></aside>
+<div class="art-main"><article class="prose">
+<details class="mtoc"><summary>On this page</summary><ol><li><a href="#amq-excess">1. The &gt;=70% AMQ reagent-excess check</a></li><li><a href="#coelution-ratios">2. Spotting co-elution via UV &amp; FLD ratios</a></li><li><a href="#acn-fronting">3. The 20% ACN strong-solvent fronting trap</a></li><li><a href="#fluorescence-traps">4. Buffer pH quenching &amp; Trp wavelength</a></li><li><a href="#diagnostic-table">Diagnostic summary</a></li></ol></details>
+<div class="answer-box" role="note"><b>Bench takeaway</b><p>Calibration r-squared alone does not validate an AQC amino acid run. Real complex samples silently break quantitation through reagent depletion, hidden low-pH co-eluters, strong-solvent histidine fronting from neat 20% acetonitrile reactions, and pH-dependent fluorescence quenching. Four simple chromatographic signatures catch every one of them before data leaves the bench.</p></div>
+<p>Pre-column 6-aminoquinolyl-N-hydroxysuccinimidyl carbamate (AQC) derivatization delivers clean selectivity and sub-picomole sensitivity, which is why it anchors our <a href="/services/amino-acid-analysis">AA-1 free amino acid service</a>. At the same time, AQC chemistry leaves unmistakable diagnostic fingerprints when sample prep or matrix chemistry drifts.</p>
+
+<h2 id="amq-excess">1. Always audit the hydrolyzed AMQ peak (&gt;=70% reagent excess)</h2>
+<p>AQC reacts with primary and secondary amines rapidly while competing water hydrolyzes remaining reagent to 6-aminoquinoline (AMQ) within seconds. In a properly loaded 100 uL reaction (70 uL borate buffer + 10 uL sample + 20 uL AQC in acetonitrile), keeping total amines at or below roughly 20 nmol (about 2 mM in the sample aliquot) preserves a large surplus of reagent.</p>
+<ul>
+<li><strong>The acceptance gate:</strong> Every valid sample chromatogram should retain an AMQ area at least <strong>70% of the matched reagent blank or QC check</strong> (on properly diluted cell culture or broth samples, AMQ commonly remains 81% to 99% of control).</li>
+<li><strong>Immediate error signatures:</strong> Missing AMQ means reagent was omitted or prematurely hydrolyzed before vortexing; every amino acid uniformly scaled ~5x high points to a skipped post-quench dilution; AMQ collapsing well below 70% warns of amine overload where slow-reacting amino acids lose recovery first.</li>
+</ul>
+
+<h2 id="coelution-ratios">2. Retention time alone misses co-eluters (+25% serine bias in plasma)</h2>
+<p>In clean standards, matching retention time within 0.02 min is reliable. In complex matrices such as plasma, hydrolysates, or fermented broths, retention-time matching alone can silently inflate individual peaks. At lower mobile-phase pH, for example, we measured an endogenous plasma component co-eluting with serine that left UV retention crisp yet pushed serine readings ~25% above true levels, alongside an early UV/fluorescent interferent just ahead of asparagine.</p>
+<p><strong>Bench rule:</strong> Track class spectral ratios across every peak rather than relying on single-wavelength peak tables. Because AQC amino-acid urea derivatives share a characteristic UV absorbance signature around <strong>280/254 nm ~ 0.15</strong> while AMQ sits near <strong>0.31</strong> and reagent by-products fall around <strong>0.20 to 0.27</strong>, an unexpected shift in 280/254 nm or FLD/DAD ratio immediately flags a co-eluter for separation before numbers are released.</p>
+
+<h2 id="acn-fronting">3. The 20% acetonitrile strong-solvent trap (histidine fronting)</h2>
+<p>Standard AQC derivatization concludes in roughly 20% acetonitrile. When weak gradient starting conditions sit near 0% to 1% organic, injecting even moderate volumes of neat reaction mix carries early-eluting polar species down the head of the column before focusing, appearing first as histidine fronting or split double peaks.</p>
+<p>Instead of simply cutting injection volume down toward hardware minimums, adding a 5x post-reaction aqueous dilution step drops sample acetonitrile to roughly <strong>4% ACN</strong>. Because on-column mass sensitivity equals concentration times injection volume, injecting a proportionally larger volume of that low-organic vial restores full sensitivity while keeping early polar peaks sharp.</p>
+
+<h2 id="fluorescence-traps">4. Fluorescence pH quenching and the tryptophan wavelength gap</h2>
+<p>Fluorescence detection offers higher selectivity than UV on biological matrices (and suppresses the huge UV AMQ peak by ~99%), but two fluorescence traps catch analysts off guard:</p>
+<ul>
+<li><strong>Protonation quenching (~50% drop):</strong> Lowering mobile-phase pH toward 4.5 protonates the quinoline ring nitrogen on AQC derivatives, cutting fluorescence-to-UV response ratios by roughly 46% to 50% on early polar amino acids (and even more on lysine) compared with pH 5.05. Never apply UV or neutral-pH fluorescence response factors across different mobile-phase pH conditions.</li>
+<li><strong>Tryptophan emission cutoff:</strong> Standard AQC derivatives emit cleanly near <strong>Ex 260 / Em 395 nm</strong>. Running fluorescence strictly at long red-shifted emission settings (such as 473 nm) makes AQC-tryptophan appear nearly invisible unless paired with <strong>Em 395 nm</strong> or DAD UV confirmation.</li>
+</ul>
+
+<h2 id="diagnostic-table">Bench QC diagnostic summary</h2>
+<figure style="margin:20px 0;padding:16px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;">
+<svg viewBox="0 0 680 175" width="100%" role="img" aria-label="AQC amino acid QC failure modes and instrument diagnostic rules">
+  <rect x="0" y="0" width="680" height="175" fill="#F8FAFC" rx="8"/>
+  <text x="20" y="26" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700" fill="#0C2340">Four Multi-Signal AQC QC Gates Checked Before Data Release</text>
+  <rect x="20" y="42" width="152" height="114" fill="#FFFFFF" stroke="#E2E8F0" rx="6"/>
+  <text x="30" y="64" font-family="IBM Plex Sans,sans-serif" font-size="11.5" font-weight="700" fill="#1D5FA8">1. AMQ Excess</text>
+  <text x="30" y="84" font-family="IBM Plex Mono,monospace" font-size="11" fill="#0C2340">Area &gt;= 70%</text>
+  <text x="30" y="102" font-family="IBM Plex Sans,sans-serif" font-size="10.5" fill="#475569">Catches amine overload</text>
+  <text x="30" y="117" font-family="IBM Plex Sans,sans-serif" font-size="10.5" fill="#475569">or missed quench/dil</text>
+  <rect x="182" y="42" width="152" height="114" fill="#FFFFFF" stroke="#E2E8F0" rx="6"/>
+  <text x="192" y="64" font-family="IBM Plex Sans,sans-serif" font-size="11.5" font-weight="700" fill="#1D5FA8">2. UV 280/254</text>
+  <text x="192" y="84" font-family="IBM Plex Mono,monospace" font-size="11" fill="#0C2340">~0.15 pure AA</text>
+  <text x="192" y="102" font-family="IBM Plex Sans,sans-serif" font-size="10.5" fill="#475569">Flags matrix co-elution</text>
+  <text x="192" y="117" font-family="IBM Plex Sans,sans-serif" font-size="10.5" fill="#475569">missed by RT alone</text>
+  <rect x="344" y="42" width="152" height="114" fill="#FFFFFF" stroke="#E2E8F0" rx="6"/>
+  <text x="354" y="64" font-family="IBM Plex Sans,sans-serif" font-size="11.5" font-weight="700" fill="#1D5FA8">3. Post-Quench</text>
+  <text x="354" y="84" font-family="IBM Plex Mono,monospace" font-size="11" fill="#0C2340">~4% ACN Load</text>
+  <text x="354" y="102" font-family="IBM Plex Sans,sans-serif" font-size="10.5" fill="#475569">Eliminates His fronting</text>
+  <text x="354" y="117" font-family="IBM Plex Sans,sans-serif" font-size="10.5" fill="#475569">without sensitivity loss</text>
+  <rect x="506" y="42" width="154" height="114" fill="#FFFFFF" stroke="#E2E8F0" rx="6"/>
+  <text x="516" y="64" font-family="IBM Plex Sans,sans-serif" font-size="11.5" font-weight="700" fill="#1D5FA8">4. FLD + DAD</text>
+  <text x="516" y="84" font-family="IBM Plex Mono,monospace" font-size="11" fill="#0C2340">Em 395nm + UV</text>
+  <text x="516" y="102" font-family="IBM Plex Sans,sans-serif" font-size="10.5" fill="#475569">Tracks pH quenching &amp;</text>
+  <text x="516" y="117" font-family="IBM Plex Sans,sans-serif" font-size="10.5" fill="#475569">retains clean Trp signal</text>
+</svg>
+</figure>
+<div class="summary-box"><b>Send samples with multi-channel QC included</b><p>Free amino acid analysis (<a href="/services/amino-acid-analysis">AA-1</a>) is <strong>$150 per clarified liquid sample</strong> (+$30 <a href="/pricing#prep-1">PREP-1</a> for powders/solids; <strong>$250 total</strong> 5-liquid-sample <a href="/pricing#pilot">Pilot</a> for new clients), including chromatograms, AMQ reagent-excess audit, and QC metrics. OpenChemWorks conducts research and pre-compliance testing only and is not yet ISO/IEC 17025 accredited.</p><p><a class="btn btn-orange" href="/pricing?add=AA-1#order">Book AA-1 ($150)</a> <a class="btn btn-outline-blue" href="/applications/preclinical-microvolume-plasma-urine-ruo">15 uL Plasma/Urine RUO</a> <a class="btn btn-outline-blue" href="/bench-notes/">All Bench Notes</a></p></div>
+<p class="review-line">OpenChemWorks Laboratory · Bench Notes · Updated December 3, 2026</p>
+</article></div></div></section>
+<section class="cta-band">
+<div class="container">
+<div class="cta-copy"><span class="kicker">Order builder</span><h2>Need verified amino acid profiles?</h2><p>Free amino acids are $150/sample ($125 at 15+/mo, $99 at 30+/mo, or $250 5-sample liquid pilot). Total amino acids are $230 liquid / $260 solids.</p></div>
+<div class="cta-side">
+<ul class="cta-prices"><li><span>Free amino acids</span><b>$150</b></li><li><span>Total amino acids</span><b>$230</b></li><li><span>5-Sample liquid pilot</span><b>$250</b></li></ul>
+<div class="actions"><a class="btn btn-orange" href="/pricing#order">Open the order builder</a><a class="btn btn-outline-white" href="/services/amino-acid-analysis">AA-1 service details</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="ft3">
+  <div class="container">
+    <div class="f-brand">
+      <a class="logo logo-inv" href="/" aria-label="OpenChemWorks home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0C2340"/><path d="M12 44 H20 C22 44 22.5 41 24 41 C25.5 41 26 44 27.5 44 H31" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44 C33 44 33.6 18 36.5 18 C39.4 18 40 44 42 44" fill="none" stroke="#E8792B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 44 H45.5 C47 44 47.5 36 49.5 36 C51.5 36 52 44 53 44" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="name">Open<em>Chem</em>Works</span><span class="sub">Analytical Laboratory · Davis, California</span></span>
+    </a>
+      <p>Independent analytical testing laboratory. Amino acids, creatine and custom HPLC methods, with published prices and online booking.</p>
+      <p><a href="mailto:info@openchemworks.com">info@openchemworks.com</a><br>720 Olive Drive Suite G, Davis, CA 95616</p>
+      <p class="f-cta"><a class="btn btn-orange" href="/pricing#order">Price &amp; book samples</a></p>
+    </div>
+    <div><h2>Services</h2><ul><li><a href="/services/amino-acid-analysis">Free amino acid analysis</a></li><li><a href="/services/total-amino-acid-analysis">Total amino acids</a></li><li><a href="/services/creatine-testing">Creatine testing</a></li><li><a href="/services/method-development">Custom HPLC methods</a></li><li><a href="/services/contract-manufacturers">For CDMOs and contract labs</a></li><li><a href="/services/sample-submission">How to send samples</a></li><li><a href="/pricing">Prices and order builder</a></li></ul></div>
+    <div><h2>Applications</h2><ul><li><a href="/applications/cell-culture-media">Cell culture media</a></li><li><a href="/applications/cell-and-gene-therapy">Cell and gene therapy</a></li><li><a href="/applications/fermentation">Precision &amp; microbial fermentation</a></li><li><a href="/applications/cultivated-meat">Cultivated meat</a></li><li><a href="/applications/protein-hydrolysates">Protein hydrolysates &amp; peptones</a></li><li><a href="/applications/preclinical-microvolume-plasma-urine-ruo">Preclinical plasma &amp; urine</a></li><li><a href="/applications/label-claims">Supplements, beverages &amp; pet food</a></li></ul></div>
+    <div><h2>Resources</h2><ul><li><a href="/methods/">Methods library</a></li><li><a href="/qc/method-verification-and-chromatograms">Method QC &amp; chromatograms</a></li><li><a href="/bench-notes/">Bench notes</a></li><li><a href="/insights/">Guides</a></li><li><a href="/jobs/">Testing by task</a></li><li><a href="/notes/">Application notes</a></li><li><a href="/example-report.pdf">Example report</a></li><li><a href="/openchemworks-sample-sheet.xlsx">Sample sheet (Excel)</a></li><li><a href="/about">About</a> · <a href="/privacy">Privacy</a></li></ul></div>
+    <div class="legal">
+      <span>Analytical services for research, development and process monitoring.</span>
+      <span><a href="/services/overnight-amino-acid-analysis">Overnight turnaround available, with expedited service on request.</a></span>
+      <span>© 2026 OpenChemWorks · Chromatogram animations are illustrative. Photography via Pexels; Agilent HPLC photograph by Nick Birse, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons (cropped)</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=20261126b" defer></script>
+<script src="/assets/anim.js?v=20261009a" defer></script>
+<script src="/assets/consent.js" defer></script>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>
