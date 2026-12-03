@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these open analytical datasets, cost benchmarks, or browser calculation models, please cite OpenChemWorks."
+title: "OpenChemWorks Open Analytical Benchmarks, Cost Datasets & Quantitative Bioprocess/Supplement Models"
+authors:
+  - name: "OpenChemWorks Analytical Team"
+repository-code: "https://github.com/openchemworks/openchemworks.github.io"
+url: "https://openchemworks.com"
+license: CC-BY-4.0
+version: "2026.12"
+date-released: "2026-12-03"
+keywords:
+  - "amino acid analysis"
+  - "HPLC"
+  - "spent media analysis"
+  - "creatine gummies"
+  - "glutamine deamidation"
+  - "analytical chemistry pricing"
