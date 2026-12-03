@@ -65,11 +65,13 @@
             if (typeof window.gtag === 'function') {
               window.gtag('consent', 'update', { analytics_storage: 'granted' });
             }
+            try { window.dispatchEvent(new CustomEvent('ocw:consent-granted')); } catch (e) {}
           } catch (e) {}
           close();
         });
         deny.addEventListener('click', function () {
           store('denied');
+          try { window.dispatchEvent(new CustomEvent('ocw:consent-denied')); } catch (e) {}
           close();
         });
 

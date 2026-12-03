@@ -29,8 +29,21 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=20261116a">
 <link rel="alternate" type="application/rss+xml" title="OpenChemWorks: methods, notes and guides" href="/feed.xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-27TQ6F9EE9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  try{var c=localStorage.getItem('ocw-consent');if(c==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
+  gtag('js', new Date());
+
+  try{var _q=location.search;if(_q.indexOf('ocw_internal=1')>-1){localStorage.setItem('ocw-internal','1');}else if(_q.indexOf('ocw_internal=0')>-1){localStorage.removeItem('ocw-internal');}}catch(e){}
+  var _ocwInt=false;try{_ocwInt=localStorage.getItem('ocw-internal')==='1';}catch(e){}
+  if(location.hostname==='openchemworks.com'&&!_ocwInt){gtag('config', 'G-27TQ6F9EE9');}
+</script>
 </head>
-<body>
+<body data-page="404">
 <a class="skip" href="#main">Skip to content</a>
 <div class="ubar"><div class="container"><span>HPLC testing laboratory · Davis, California</span><span class="ubar-r"><span>Published prices</span><span>Book online</span><a href="mailto:info@openchemworks.com">info@openchemworks.com</a></span></div></div>
 <header class="topbar" id="topbar">
@@ -74,6 +87,7 @@
 </footer>
 <script src="/assets/site.js?v=20261126b" defer></script>
 <script src="/assets/anim.js?v=20261009a" defer></script>
+<script src="/assets/consent.js" defer></script>
 <script src="/assets/track.js" defer></script>
 </body>
 </html>

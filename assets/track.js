@@ -2,6 +2,33 @@
   'use strict';
 
   var UTM_KEY = 'ocw-utm';
+  var ENTRY_KEY = 'ocw-entry';
+  var CLARITY_ID = '';
+  var EEA_ZONES = ['Atlantic/Reykjavik', 'Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Faroe'];
+
+  try {
+    var qs = window.location.search || '';
+    if (qs.indexOf('ocw_internal=1') !== -1) {
+      window.localStorage.setItem('ocw-internal', '1');
+    } else if (qs.indexOf('ocw_internal=0') !== -1) {
+      window.localStorage.removeItem('ocw-internal');
+    }
+  } catch (e) {}
+
+  function isProd() {
+    try { return window.location.hostname === 'openchemworks.com'; } catch (e) { return false; }
+  }
+
+  function isInternal() {
+    try { return window.localStorage.getItem('ocw-internal') === '1'; } catch (e) { return false; }
+  }
+
+  function inEeaRegion() {
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return tz.indexOf('Europe/') === 0 || EEA_ZONES.indexOf(tz) !== -1;
+    } catch (e) { return false; }
+  }
 
   function loadUtm() {
     var out = {};
@@ -28,8 +55,6 @@
     return out;
   }
 
-  var utm = loadUtm();
-
   function pageGroup(path) {
     var p = String(path || '').toLowerCase();
     var rules = [
@@ -49,6 +74,7 @@
     return 'other';
   }
 
+  var utm = loadUtm();
   var group = pageGroup(window.location.pathname);
 
   var exp = '';
@@ -57,12 +83,57 @@
     if (expMeta) { exp = String(expMeta.getAttribute('content') || '').slice(0, 40); }
   } catch (e) {}
 
+  function loadEntry() {
+    try {
+      var raw = window.sessionStorage.getItem(ENTRY_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.landing_page) { return parsed; }
+      }
+      var refHost = '';
+      try {
+        if (document.referrer) {
+          refHost = (new URL(document.referrer)).hostname.slice(0, 80);
+        }
+      } catch (e) {}
+      var created = {
+        landing_page: String(window.location.pathname || '/').slice(0, 120),
+        entry_group: group,
+        ref_host: refHost || '(direct)'
+      };
+      try { window.sessionStorage.setItem(ENTRY_KEY, JSON.stringify(created)); } catch (e) {}
+      return created;
+    } catch (e) {
+      return {
+        landing_page: String(window.location.pathname || '/').slice(0, 120),
+        entry_group: group,
+        ref_host: '(direct)'
+      };
+    }
+  }
+
+  var entryInfo = loadEntry();
+  var HIGH_INTENT = {
+    booking_intent: true,
+    booking_submit: true,
+    email_click: true,
+    copy_contact: true,
+    lead_capture_submit: true,
+    quote_click: true,
+    quote_submit: true
+  };
+
   function send(name, params) {
     try {
+      if (!isProd() || isInternal()) { return; }
       if (typeof window.gtag === 'function') {
         params = params || {};
         params.page_group = group;
         if (exp) { params.exp = exp; }
+        if (HIGH_INTENT[name]) {
+          params.landing_page = entryInfo.landing_page;
+          params.entry_group = entryInfo.entry_group;
+        }
         for (var k in utm) {
           if (Object.prototype.hasOwnProperty.call(utm, k)) { params[k] = utm[k]; }
         }
@@ -76,10 +147,37 @@
   };
 
   try {
-    if (typeof window.gtag === 'function') {
+    if (isProd() && !isInternal() && typeof window.gtag === 'function') {
       window.gtag('set', { page_group: group });
     }
   } catch (e) {}
+
+  function bootClarity() {
+    try {
+      if (!CLARITY_ID || !isProd() || isInternal() || window.__ocwClarityLoaded) { return; }
+      var consentVal = null;
+      try { consentVal = window.localStorage.getItem('ocw-consent'); } catch (e) {}
+      if (inEeaRegion() && consentVal !== 'granted') {
+        if (!window.__ocwClarityWait) {
+          window.__ocwClarityWait = true;
+          window.addEventListener('ocw:consent-granted', bootClarity, { once: true });
+        }
+        return;
+      }
+      window.__ocwClarityLoaded = true;
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', CLARITY_ID);
+      if (typeof window.clarity === 'function') {
+        window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+        window.clarity('set', 'page_group', group);
+        if (exp) { window.clarity('set', 'exp', exp); }
+      }
+    } catch (e) {}
+  }
+  bootClarity();
 
   function closestEl(node, selector) {
     try {
@@ -90,69 +188,138 @@
     }
   }
 
+  function ctaSlot(el) {
+    if (!el || !el.closest) { return 'body'; }
+    if (el.closest('header, .ubar')) { return 'header'; }
+    if (el.closest('.hx, .phero')) { return 'hero'; }
+    if (el.closest('.cta-band')) { return 'cta_band'; }
+    if (el.closest('footer')) { return 'footer'; }
+    return 'body';
+  }
+
+  function linkMeta(el) {
+    var txt = (el && el.textContent ? el.textContent : '').trim().replace(/\s+/g, ' ').slice(0, 60);
+    return {
+      page_path: window.location.pathname,
+      link_url: (el && el.getAttribute('href')) || '',
+      cta_slot: ctaSlot(el),
+      link_text: txt
+    };
+  }
+
   document.addEventListener('click', function (ev) {
     try {
       var target = ev.target;
-      var params = { page_path: window.location.pathname };
       var link;
 
-      link = closestEl(target, 'a[href*="/pricing#order"], a[href*="?add="]');
+      link = closestEl(target, 'a[href*="/pricing#order"], a[href*="?add="], a[href="#order"]');
       if (link) {
-        params.link_url = link.getAttribute('href');
-        send('order_samples_click', params);
+        send('order_samples_click', linkMeta(link));
       }
 
       link = closestEl(target, 'a[href^="/quote"]');
       if (link) {
-        params.link_url = link.getAttribute('href');
-        send('quote_click', params);
+        send('quote_click', linkMeta(link));
       }
 
       link = closestEl(target, 'a[href^="mailto:"]');
       if (link) {
-        params.link_url = link.getAttribute('href');
-        send('email_click', params);
+        send('email_click', linkMeta(link));
       }
 
       link = closestEl(target, 'a[href$=".pdf"]');
       if (link) {
-        params.link_url = link.getAttribute('href');
-        send('report_pdf_click', params);
+        send('report_pdf_click', linkMeta(link));
       }
 
       link = closestEl(target, 'a[href$=".csv"], a[href$=".py"]');
       if (link) {
-        params.link_url = link.getAttribute('href');
-        send('dataset_download', params);
+        send('dataset_download', linkMeta(link));
       }
 
       link = closestEl(target, 'a[href$=".xlsx"]');
       if (link) {
-        params.link_url = link.getAttribute('href');
-        send('sample_sheet_download', params);
-      }
-
-      if (closestEl(target, '.ob-go')) {
-        send('booking_intent', { page_path: window.location.pathname });
+        send('sample_sheet_download', linkMeta(link));
       }
     } catch (e) {}
   }, true);
 
-  document.addEventListener('submit', function (ev) {
+  // Scroll depth milestones (25 / 50 / 75%)
+  (function () {
+    var marks = [25, 50, 75];
+    var fired = {};
+    var ticking = false;
+    function checkScroll() {
+      ticking = false;
+      try {
+        var doc = document.documentElement;
+        var body = document.body;
+        var scrollTop = window.pageYOffset || doc.scrollTop || (body && body.scrollTop) || 0;
+        var winH = window.innerHeight || doc.clientHeight || 0;
+        var fullH = Math.max(doc.scrollHeight || 0, (body && body.scrollHeight) || 0);
+        if (!fullH || fullH <= winH) { return; }
+        var pct = Math.min(100, Math.round(((scrollTop + winH) / fullH) * 100));
+        for (var i = 0; i < marks.length; i++) {
+          var m = marks[i];
+          if (pct >= m && !fired[m]) {
+            fired[m] = true;
+            send('scroll_depth', { percent_scrolled: m, page_path: window.location.pathname });
+          }
+        }
+      } catch (e) {}
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(checkScroll);
+      }
+    }, { passive: true });
+  })();
+
+  // FAQ <details> interaction tracking
+  document.addEventListener('toggle', function (ev) {
     try {
-      if (closestEl(ev.target, '#order form') || closestEl(ev.target, '#order') || closestEl(ev.target, '[data-ob] form')) {
-        var purpose = '';
-        try {
-          var sel = ev.target.querySelector('[name="purpose"]');
-          if (sel) { purpose = String(sel.value || '').slice(0, 60); }
-        } catch (e) {}
-        send('booking_submit', { page_path: window.location.pathname, purpose: purpose });
-      } else if (closestEl(ev.target, '.capture-form')) {
-        send('lead_capture_submit', {
-          page_path: window.location.pathname,
-          segment: String(ev.target.getAttribute('data-segment') || '').slice(0, 60)
+      var el = ev.target;
+      if (el && el.tagName === 'DETAILS' && el.open) {
+        var sum = el.querySelector('summary');
+        var q = (sum && sum.textContent ? sum.textContent : '').trim().replace(/\s+/g, ' ').slice(0, 100);
+        if (q) {
+          send('faq_open', { faq_question: q, page_path: window.location.pathname });
+        }
+      }
+    } catch (e) {}
+  }, true);
+
+  // Copy contact email / lab address detection
+  document.addEventListener('copy', function () {
+    try {
+      var sel = window.getSelection ? String(window.getSelection()) : '';
+      var low = sel.toLowerCase();
+      var hasEmail = low.indexOf('openchemworks.com') !== -1;
+      var hasAddr = low.indexOf('720 olive') !== -1;
+      if (hasEmail || hasAddr) {
+        send('copy_contact', {
+          copied_type: hasEmail ? 'email' : 'address',
+          page_path: window.location.pathname
         });
       }
     } catch (e) {}
-  }, true);
+  });
+
+  // 404 broken-link referrer tracking
+  function check404() {
+    try {
+      if (document.body && document.body.getAttribute('data-page') === '404') {
+        send('page_not_found', {
+          broken_path: window.location.pathname,
+          referrer: (document.referrer || '(direct)').slice(0, 160)
+        });
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', check404);
+  } else {
+    check404();
+  }
 })();

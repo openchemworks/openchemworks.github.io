@@ -43,7 +43,9 @@
   try{var c=localStorage.getItem('ocw-consent');if(c==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
   gtag('js', new Date());
 
-  gtag('config', 'G-27TQ6F9EE9');
+  try{var _q=location.search;if(_q.indexOf('ocw_internal=1')>-1){localStorage.setItem('ocw-internal','1');}else if(_q.indexOf('ocw_internal=0')>-1){localStorage.removeItem('ocw-internal');}}catch(e){}
+  var _ocwInt=false;try{_ocwInt=localStorage.getItem('ocw-internal')==='1';}catch(e){}
+  if(location.hostname==='openchemworks.com'&&!_ocwInt){gtag('config', 'G-27TQ6F9EE9');}
 </script>
 </head>
 <body>
@@ -182,9 +184,22 @@
     msg.hidden = true;
     res.hidden = false;
   }
+  var tracked = false;
+  function onUserChange() {
+    update();
+    if (!tracked && num("val") !== null) {
+      tracked = true;
+      var payload = { tool: "amino_acid_unit_converter", page_path: window.location.pathname };
+      if (typeof window.ocwTrack === "function") {
+        window.ocwTrack("calculator_complete", payload);
+      } else if (typeof gtag === "function") {
+        gtag("event", "calculator_complete", payload);
+      }
+    }
+  }
   ["aa", "val", "unit", "df", "mass", "vol"].forEach(function (id) {
-    $(id).addEventListener("input", update);
-    $(id).addEventListener("change", update);
+    $(id).addEventListener("input", onUserChange);
+    $(id).addEventListener("change", onUserChange);
   });
   update();
 })();
