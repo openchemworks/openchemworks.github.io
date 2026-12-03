@@ -84,6 +84,7 @@
 ## Interactive Calculators & Modeling Tools (`/tools`)
 
 - Tools hub: https://openchemworks.com/tools
+- Supplement salt-form, hydration & assay converter (HCl, monohydrate, citrulline malate 1:1/2:1, AAKG, NALT, NAC): https://openchemworks.com/tools/salt-form-amino-acid-converter
 - Amino acid unit converter (`uM`, `mg/L`, `mg/100 mL`, `mg/g`): https://openchemworks.com/tools/amino-acid-unit-converter
 - Fed-batch stoichiometric overflow calculator & Python script: https://openchemworks.com/tools/fed-batch-stoichiometric-overflow-calculator
 - Spent-media depletion & ammonia estimator (separates 37 C glutamine chemical deamidation from cellular qAA uptake): https://openchemworks.com/tools/spent-media-depletion-estimator
@@ -104,6 +105,7 @@
 
 ### Flagship Guides & Technical Notes
 - Choosing an amino acid analysis lab (pricing, ISO 17025 accreditation vs pre-compliance, report checklist): https://openchemworks.com/insights/choosing-an-amino-acid-analysis-laboratory
+- Marine vs. bovine collagen Gly-Pro-Hyp ratios & bone broth glycine spiking: https://openchemworks.com/insights/collagen-species-ratio-and-bone-broth-spiking
 - Supplement testing cost breakdown: https://openchemworks.com/jobs/supplement-testing-cost
 - Creatine gummy testing cost & creatinine cyclization degradation: https://openchemworks.com/insights/creatine-gummy-testing-cost-and-degradation
 - Repligen (908 Devices) REBEL vs send-out spent media analysis: https://openchemworks.com/insights/repligen-rebel-vs-send-out-spent-media-analysis
