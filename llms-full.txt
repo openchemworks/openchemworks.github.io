@@ -117,4 +117,5 @@
 - Bench Notes Hub (Practical HPLC & Sample-Prep Lessons): https://openchemworks.com/bench-notes/
 - How Pectin & Sugar Matrices Foul HPLC Columns (and Protect Creatine Gummy Data): https://openchemworks.com/bench-notes/pectin-gummy-column-fouling-and-extraction
 - Three Silent Failure Modes in AQC Amino Acid Runs (AMQ Excess, Co-Elution & Fronting): https://openchemworks.com/bench-notes/aqc-reagent-excess-and-coelution-qc-checks
+- Why Stopping a C18 Column in 100% Aqueous Buffer Shifts Every Peak Early: https://openchemworks.com/bench-notes/c18-phase-dewetting-early-retention-shift
 - Summary index: https://openchemworks.com/llms.txt | XML Sitemap: https://openchemworks.com/sitemap.xml
