@@ -60,9 +60,9 @@
     var rules = [
       ['qc_proof', /^\/qc/],
       ['bench_notes', /^\/bench-notes/],
-      ['cdmo', /contract-manufacturers|lab-overflow|analyzer-vs-send-out|method-development/],
+      ['cdmo', /contract-manufacturers|lab-overflow|cleanup-overflow|subcontract|analyzer-vs-send-out|method-development/],
       ['bioprocess', /cell-culture|spent-media|fermentation|cell-and-gene|cultivated-meat|cell-free|bioreactor|ammonia-cell|^\/notes|peptones|ammonia-glutamine|depletion-atlas|overflow|\/analytes\/ammonia|bioprocess-ai/],
-      ['supplement_food', /supplement|creatine|sports-nutrition|protein-powders|protein-bars|protein-drink|protein-amino-spiking|verify-bcaa|food|sauces|seasoning|pet-food|animal-feed|plant-based|hydrolysates|label|collagen|homemade|nitrogen-math|medical-nutrition|pre-compliance|biostimulants|peptide-net/],
+      ['supplement_food', /supplement|creatine|protein-content|sports-nutrition|protein-powders|protein-bars|protein-drink|protein-amino-spiking|verify-bcaa|food|sauces|seasoning|pet-food|animal-feed|plant-based|hydrolysates|label|collagen|homemade|nitrogen-math|medical-nutrition|pre-compliance|biostimulants|peptide-net/],
       ['preclinical_geochem', /plasma|urine|sediment-soil-thaa/],
       ['lab_shoppers', /^\/$|^\/index|^\/services\/?$|^\/services\/(amino-acid-analysis|total-amino-acid-analysis|accq-tag|overnight|sample-submission|coa-analytical)|^\/pricing|^\/quote|^\/about|choosing-an-amino-acid-analysis|price-index|amino-acid-analysis-cost|amino-acid-testing-cost|accredited-amino-acid|how-much-sample|^\/(insights|applications|jobs|tools)\/?$/],
       ['method_learners', /^\/methods|choosing-an-amino-acid-method|hydrolysis-losses|reading-a-lab-report|unit-converter/],

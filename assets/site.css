@@ -4257,3 +4257,8 @@ table.guide td a { font-weight: 600; }
   flex:1;
   margin-top:1px;
 }
+
+/* E19 repeat-testing band */
+.rband-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.rband-note { margin-top: 1.1rem; font-size: .95rem; color: var(--text-2); }
+@media (max-width: 700px) { .rband-grid { grid-template-columns: minmax(0, 1fr); } }

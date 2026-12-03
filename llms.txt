@@ -9,6 +9,7 @@ For the complete machine-readable specification, panel pricing table, calculator
 - Home: https://openchemworks.com/ - Tests, published prices and online booking.
 - Amino acid analysis: https://openchemworks.com/services/amino-acid-analysis - Free amino acid profile, 19 amino acids plus ammonia, $150 per sample.
 - Total amino acid analysis: https://openchemworks.com/services/total-amino-acid-analysis - Total amino acid composition after 6 N HCl hydrolysis (AA-T, 16 results in g/100 g and mol%), $230 per sample ($260 with solids prep).
+- Protein content analysis: https://openchemworks.com/services/protein-content-analysis - True protein from its amino acids rather than nitrogen x 6.25 (AA-T), $230 per liquid sample, $260 for solids; nitrogen (Kjeldahl or Dumas) testing is not offered.
 - Overnight amino acid analysis: https://openchemworks.com/services/overnight-amino-acid-analysis - How overnight and expedited service works.
 - Pricing: https://openchemworks.com/pricing - Every price in one table, with the order builder ($0 prep surcharge for clear liquids; +$30 PREP-1 per dry powder/capsule/solid; intact tissues custom quoted; $180 online minimum).
 - Method verification & chromatograms: https://openchemworks.com/qc/method-verification-and-chromatograms - Measured Agilent 1100 standard traces, resolution (Rs), linearity, and LOQs.
