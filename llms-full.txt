@@ -103,8 +103,13 @@
 2. **Bioprocess Spent-Media Economics & TCO Dataset (2026-11):** 42-row TCO and break-even table across `10 to 240` samples/month comparing `RUN-1` (`$82.92/sample`), `PLAN-1` (`$99`), academic core pricing, and at-line CE-MS. Page: https://openchemworks.com/insights/spent-media-economics-dataset | CSV: https://openchemworks.com/datasets/bioprocess-spent-media-tco-2026-11.csv
 3. **Spent-Media Glutamine Deamidation vs Cellular qAA Kinetics (2026-11):** Coupled ODE kinetic tables separating abiotic 37 C thermal deamidation from biological uptake and true `Y_NH3/Gln`. Page: https://openchemworks.com/notes/spent-media-glutamine-deamidation-qaa | CSV: https://openchemworks.com/datasets/spent-media-glutamine-deamidation-kinetics.csv
 4. **2025-2026 Creatine Gummy Analytical Failure-Mode & Kinetic Dataset (2026-12):** 20-row synthesis of NOW Foods (50%) and SuppCo (66.7%) gummy audits, pH/aw Arrhenius half-lives (`Jager 2011`, `Uzzan 2009`, `Ganguly 2003`), `1.3185x`/`1.1592x` stoichiometry, and `OCW_PGC_CRE03NF` specs. Page: https://openchemworks.com/insights/creatine-gummy-failure-mode-report | CSV: https://openchemworks.com/datasets/creatine-gummy-failure-modes-2025-2026.csv
+5. **Pantry Sauce 18-Analyte Free Amino Acid HPLC Dataset (2026-12, CC BY 4.0):** 72-row calibrated AQC-HPLC-UV dataset (`mg/100 mL`, `mM`, `mg/tbsp`, mass %, molar %, taste groups, MSG equivalents) across Regular Soy Sauce (Lee Kum Kee), Dark Soy Sauce, Maggi Liquid Seasoning, and Worcestershire Sauce (`n = 1` retail lot each). Page: https://openchemworks.com/insights/pantry-umami-sauce-amino-acid-dataset | CSV: https://openchemworks.com/datasets/pantry-umami-4sauces-2026-12.csv
 
 ### Flagship Guides & Technical Notes
+- Regular vs. Dark Soy Sauce by HPLC (1.69x total AAs, 2.29x glutamate, 2.25x GABA inversion): https://openchemworks.com/insights/regular-vs-dark-soy-sauce-amino-acids
+- Brewed Soy vs. Hydrolyzed Wheat Protein (HVP) Pro/Lys & Glu/Lys ratios: https://openchemworks.com/insights/fermented-soy-vs-hydrolyzed-wheat-protein-ratios
+- Fermented GABA in soy sauce vs. acid hydrolysis (the 11.5% [Glu+GABA] molar pool): https://openchemworks.com/insights/gaba-in-fermented-soy-sauce-vs-acid-hydrolysis
+- Beyond MSG: Aspartate, Alanine & umami architecture across 4 sauces: https://openchemworks.com/insights/worcestershire-vs-soy-umami-aspartate-glutamate
 - Choosing an amino acid analysis lab (pricing, ISO 17025 accreditation vs pre-compliance, report checklist): https://openchemworks.com/insights/choosing-an-amino-acid-analysis-laboratory
 - Marine vs. bovine collagen Gly-Pro-Hyp ratios & bone broth glycine spiking: https://openchemworks.com/insights/collagen-species-ratio-and-bone-broth-spiking
 - Sediment & soil THAA purification (6 M HCl + Dowex 50W-X8 + AQC QC, GEOCH-THAA $295-$350/sample): https://openchemworks.com/insights/sediment-thaa-dowex-purification-protocol
@@ -120,4 +125,5 @@
 - How Pectin & Sugar Matrices Foul HPLC Columns (and Protect Creatine Gummy Data): https://openchemworks.com/bench-notes/pectin-gummy-column-fouling-and-extraction
 - Three Silent Failure Modes in AQC Amino Acid Runs (AMQ Excess, Co-Elution & Fronting): https://openchemworks.com/bench-notes/aqc-reagent-excess-and-coelution-qc-checks
 - Why Stopping a C18 Column in 100% Aqueous Buffer Shifts Every Peak Early: https://openchemworks.com/bench-notes/c18-phase-dewetting-early-retention-shift
+- Why High-Glutamate Powders Lose Half Their Recovery During Extraction (Solubility vs. Extract pH & Gravimetric Aliquots): https://openchemworks.com/bench-notes/high-glutamate-powder-solubility-extraction-losses
 - Summary index: https://openchemworks.com/llms.txt | XML Sitemap: https://openchemworks.com/sitemap.xml
