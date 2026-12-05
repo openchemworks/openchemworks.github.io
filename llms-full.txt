@@ -126,4 +126,8 @@
 - Three Silent Failure Modes in AQC Amino Acid Runs (AMQ Excess, Co-Elution & Fronting): https://openchemworks.com/bench-notes/aqc-reagent-excess-and-coelution-qc-checks
 - Why Stopping a C18 Column in 100% Aqueous Buffer Shifts Every Peak Early: https://openchemworks.com/bench-notes/c18-phase-dewetting-early-retention-shift
 - Why High-Glutamate Powders Lose Half Their Recovery During Extraction (Solubility vs. Extract pH & Gravimetric Aliquots): https://openchemworks.com/bench-notes/high-glutamate-powder-solubility-extraction-losses
+- Melatonin gummy dose uniformity by HPLC (panel opening Q1 2027; CR-1G/CR-1U gummy tests live today): https://openchemworks.com/insights/melatonin-gummy-dose-uniformity-hplc
+- Matcha &amp; energy drink L-theanine vs caffeine ratios (L-theanine requestable via AA-1 today; dual caffeine panel Q1 2027): https://openchemworks.com/insights/matcha-energy-drink-l-theanine-caffeine-ratio
+- Pre-workout multi-analyte HPLC (Creatine &amp; amino acids live today; Beta-Alanine &amp; Caffeine opening Q1 2027): https://openchemworks.com/insights/pre-workout-multi-analyte-hplc-beta-alanine-caffeine-creatine
+- Quick links hub &amp; opt-in COA verification: https://openchemworks.com/go | https://openchemworks.com/verify/ | https://openchemworks.com/v/example-lot
 - Summary index: https://openchemworks.com/llms.txt | XML Sitemap: https://openchemworks.com/sitemap.xml
