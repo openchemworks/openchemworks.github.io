@@ -3,7 +3,7 @@
 
   var UTM_KEY = 'ocw-utm';
   var ENTRY_KEY = 'ocw-entry';
-  var CLARITY_ID = '';
+  var CLARITY_ID = 'zo55j91n23';
   var EEA_ZONES = ['Atlantic/Reykjavik', 'Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Faroe'];
 
   try {
