@@ -84,6 +84,7 @@
 ## Interactive Calculators & Modeling Tools (`/tools`)
 
 - Tools hub: https://openchemworks.com/tools
+- Net Peptide Content (NPC) & TFA counter-ion mass-balance calculator (free-base MW, stoichiometric TFA/acetate ceiling, AAA anchoring): https://openchemworks.com/tools/net-peptide-content-tfa-calculator
 - Collagen hydroxyproline (Hyp) authenticity & glycine-spiking calculator (bovine vs marine ratios, whey/soy dilution): https://openchemworks.com/tools/collagen-hydroxyproline-authenticity-checker
 - Supplement salt-form, hydration & assay converter (HCl, monohydrate, citrulline malate 1:1/2:1, AAKG, NALT, NAC): https://openchemworks.com/tools/salt-form-amino-acid-converter
 - Amino acid unit converter (`uM`, `mg/L`, `mg/100 mL`, `mg/g`): https://openchemworks.com/tools/amino-acid-unit-converter
@@ -112,6 +113,7 @@
 - Beyond MSG: Aspartate, Alanine & umami architecture across 4 sauces: https://openchemworks.com/insights/worcestershire-vs-soy-umami-aspartate-glutamate
 - Choosing an amino acid analysis lab (pricing, ISO 17025 accreditation vs pre-compliance, report checklist): https://openchemworks.com/insights/choosing-an-amino-acid-analysis-laboratory
 - Marine vs. bovine collagen Gly-Pro-Hyp ratios & bone broth glycine spiking: https://openchemworks.com/insights/collagen-species-ratio-and-bone-broth-spiking
+- Aquaculture, BSF insect meal & pet food taurine testing (chitin N x 6.25 distortion, aqueous AA-1 taurine $180 solids, AA-T $260 solids): https://openchemworks.com/insights/aquaculture-bsf-insect-meal-and-pet-taurine-testing
 - Sediment & soil THAA purification (6 M HCl + Dowex 50W-X8 + AQC QC, GEOCH-THAA $295-$350/sample): https://openchemworks.com/insights/sediment-thaa-dowex-purification-protocol
 - Supplement testing cost breakdown: https://openchemworks.com/jobs/supplement-testing-cost
 - Creatine gummy testing cost & creatinine cyclization degradation: https://openchemworks.com/insights/creatine-gummy-testing-cost-and-degradation

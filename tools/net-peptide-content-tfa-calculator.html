@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Net Peptide Content (NPC) &amp; TFA Counter-Ion Calculator | OpenChemWorks</title>
+<meta name="description" content="Free calculator: compute free-base peptide molecular weight, stoichiometric TFA or acetate counter-ion mass ceiling, moisture/salt gap, and sequence-anchored Net Peptide Content (% w/w) from amino acid analysis.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://openchemworks.com/tools/net-peptide-content-tfa-calculator">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0C2340">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenChemWorks">
+<meta property="og:title" content="Net Peptide Content (NPC) &amp; TFA Counter-Ion Calculator">
+<meta property="og:description" content="Convert peptide sequence, counter-ion stoichiometry (TFA/acetate/HCl), and AAA hydrolysis data into true Net Peptide Content (% w/w) and dose correction factors.">
+<meta property="og:url" content="https://openchemworks.com/tools/net-peptide-content-tfa-calculator">
+<meta property="og:image" content="https://openchemworks.com/img/og/pricing.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Net Peptide Content and TFA Counter-Ion Mass-Balance Calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Net Peptide Content (NPC) &amp; TFA Counter-Ion Calculator">
+<meta name="twitter:description" content="Calculate free-base peptide MW, TFA counter-ion mass % ceiling, and Net Peptide Content (% w/w) from AAA results.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://openchemworks.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://openchemworks.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Net Peptide Content & TFA calculator"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Net Peptide Content and TFA Counter-Ion Mass-Balance Calculator", "applicationCategory": "ScienceApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://openchemworks.com/tools/net-peptide-content-tfa-calculator", "description": "Free browser calculator computing free-base peptide molecular weight, stoichiometric TFA/acetate/HCl counter-ion mass ceiling, moisture/salt gap, sequence-stable Net Peptide Content (% w/w) from AAA data, and free-residue correction.", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "@id": "https://openchemworks.com/#org", "name": "OpenChemWorks", "url": "https://openchemworks.com/", "logo": "https://openchemworks.com/apple-touch-icon.png", "email": "info@openchemworks.com", "address": {"@type": "PostalAddress", "addressLocality": "Davis", "addressRegion": "CA", "addressCountry": "US"}}, "provider": {"@type": "Organization", "@id": "https://openchemworks.com/#org", "name": "OpenChemWorks", "url": "https://openchemworks.com/", "logo": "https://openchemworks.com/apple-touch-icon.png", "email": "info@openchemworks.com", "address": {"@type": "PostalAddress", "addressLocality": "Davis", "addressRegion": "CA", "addressCountry": "US"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does a peptide COA showing 98% HPLC purity still give 65 to 75% Net Peptide Content?", "acceptedAnswer": {"@type": "Answer", "text": "Reversed-phase HPLC at 214 nm only integrates UV-absorbing organic peaks and ignores trifluoroacetate (TFA) or acetate counter-ions, hygroscopic bound water, and inorganic salts. For example, Angiotensin II (DRVYIHPF) binds up to 3 TFA anions (~24.6% of dry mass) plus ~6% moisture, yielding ~69.1% Net Peptide Content even at high UV purity."}}, {"@type": "Question", "name": "Which amino acids should anchor Net Peptide Content after 6 M HCl hydrolysis?", "acceptedAnswer": {"@type": "Answer", "text": "Anchor on hydrolysis-stable, sterically unhindered residues present in the peptide sequence such as Ala, Gly, Arg, Lys, Phe, Pro, Asx (Asp+Asn), Glx (Glu+Gln), or unhindered Leu. Avoid Ser and Thr (5 to 10% acid loss at 24 h), Trp (destroyed), and hindered Val-Val or Ile-Ile diads."}}, {"@type": "Question", "name": "Why subtract unhydrolyzed free amino acid (AA-1) concentrations before calculating NPC?", "acceptedAnswer": {"@type": "Answer", "text": "Incomplete SPPS cleavage, excess coupling monomer carryover, or intentional amino acid cutting adds free unbound amino acids that inflate total hydrolyzed AAA yields. Subtracting AA-1 free residue concentration ensures NPC reflects only intact peptide-bound mass."}}, {"@type": "Question", "name": "What does OpenChemWorks charge for peptide COA audits or amino acid testing?", "acceptedAnswer": {"@type": "Answer", "text": "A zero-shipping 24-hour PhD COA Mass-Balance Audit costs $195 (includes a $75 lab testing credit). Physical unhydrolyzed free-residue checks (AA-1) run $150 + $30 PREP-1 ($180 solids), and total hydrolyzed AA-T runs $230 + $30 PREP-1 ($260 solids) in RUO / R&D scope (non-ISO 17025)."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261203a">
+<link rel="alternate" type="application/rss+xml" title="OpenChemWorks: methods, notes and insights" href="/feed.xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-27TQ6F9EE9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  try{var c=localStorage.getItem('ocw-consent');if(c==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
+  gtag('js', new Date());
+  try{var _q=location.search;if(_q.indexOf('ocw_internal=1')>-1){localStorage.setItem('ocw-internal','1');}else if(_q.indexOf('ocw_internal=0')>-1){localStorage.removeItem('ocw-internal');}}catch(e){}
+  var _ocwInt=false;try{_ocwInt=localStorage.getItem('ocw-internal')==='1';}catch(e){}
+  if(location.hostname==='openchemworks.com'&&!_ocwInt){gtag('config', 'G-27TQ6F9EE9');}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ubar"><div class="container"><span>HPLC testing laboratory · Davis, California</span><span class="ubar-r"><span>Published prices</span><span>Book online</span><a href="mailto:info@openchemworks.com">info@openchemworks.com</a></span></div></div>
+<header class="topbar" id="topbar">
+  <div class="container">
+    <a class="logo" href="/" aria-label="OpenChemWorks home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0C2340"/><path d="M12 44 H20 C22 44 22.5 41 24 41 C25.5 41 26 44 27.5 44 H31" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44 C33 44 33.6 18 36.5 18 C39.4 18 40 44 42 44" fill="none" stroke="#E8792B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 44 H45.5 C47 44 47.5 36 49.5 36 C51.5 36 52 44 53 44" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="name">Open<em>Chem</em>Works</span><span class="sub">Analytical Laboratory · Davis, California</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span><span class="lbl">Menu</span></button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-services">Services</button><div class="mega" id="m-services"><a href="/services/amino-acid-analysis"><span class="t"><b>Free amino acid analysis</b><span class="d">19 amino acids and ammonia by AQC and HPLC. $150 per sample.</span></span></a><a href="/services/total-amino-acid-analysis"><span class="t"><b>Total amino acids</b><span class="d">Amino acid composition of proteins and powders after acid hydrolysis. $230 per sample.</span></span></a><a href="/services/creatine-testing"><span class="t"><b>Creatine testing</b><span class="d">Powders, capsules &amp; drinks $120; gummies &amp; chews $180 (incl. recovery).</span></span></a><a href="/services/supplement-lot-testing"><span class="t"><b>Supplement lot testing</b><span class="d">Every production or ingredient lot. $125 per sample at 15+ a month.</span></span></a><a href="/services/bioreactor-amino-acid-monitoring"><span class="t"><b>Bioreactor run package</b><span class="d">Up to 24 time points from one run, one trend chart. $1,990 per run.</span></span></a><a href="/services/method-development"><span class="t"><b>Custom HPLC methods</b><span class="d">Other compounds and matrices: email feasibility check first, then a documented method.</span></span></a><a href="/services/contract-manufacturers"><span class="t"><b>For CDMOs and contract labs</b><span class="d">Client projects and overflow work at published prices.</span></span></a><a href="/services/sample-submission"><span class="t"><b>How to send samples</b><span class="d">Volumes, containers, labeling and shipping.</span></span></a><div class="foot"><span>Prices on every page · book online</span><a href="/services/">All services →</a></div></div></div>
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-apps">Applications</button><div class="mega mega-icons" id="m-apps"><a href="/applications/cell-culture-media"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L15.0,12.1 L19.7,15.8 L27.3,23.3 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cell culture media</b><span class="d">Glutamine, ammonia, asparagine and essential amino acids in fresh, fed and spent media.</span></span></a><a href="/applications/cell-and-gene-therapy"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L15.0,12.1 L19.7,15.8 L27.3,23.3 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cell and gene therapy</b><span class="d">Spent-media amino acids and ammonia from T-cell, NK, iPSC and HEK293 vector runs.</span></span></a><a href="/applications/fermentation"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L15.0,12.1 L22.6,22.7 L34.6,22.3 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Precision &amp; microbial fermentation</b><span class="d">Free amino acids and ammonia in yeast, fungal and bacterial broths.</span></span></a><a href="/applications/cultivated-meat"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L12.4,10.2 L16.7,18.4 L27.3,19.0 L34.6,18.4 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cultivated meat</b><span class="d">Spent-media profiles for media cost, recycling and hydrolysate media.</span></span></a><a href="/applications/protein-hydrolysates"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L9.4,8.5 L22.6,10.8 L34.6,7.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Protein hydrolysates &amp; peptones</b><span class="d">Free and total amino acids: lot checks and how much is still in peptides.</span></span></a><a href="/applications/preclinical-microvolume-plasma-urine-ruo"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L8.6,28.4 L9.4,21.7 L15.0,12.1 L15.8,27.4 L20.1,27.1 L22.6,23.5 L27.3,23.3 L31.2,28.4 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Preclinical plasma &amp; urine (15 uL)</b><span class="d">Serial mouse/rat micro-bleed plasma and urine RUO amino acid profiling.</span></span></a><a href="/applications/label-claims"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L8.6,11.6 L16.7,22.5 L34.6,20.7 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Supplements, beverages &amp; pet food</b><span class="d">BCAAs, glutamine, arginine and creatine against the label.</span></span></a><div class="foot"><span>One method per question, every sample type</span><a href="/applications/">All applications →</a></div></div></div>
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-res" aria-current="true">Resources</button><div class="mega" id="m-res"><a href="/methods/"><span class="t"><b>Methods library</b><span class="d">How the analysis works: derivatization, hydrolysis, sample prep, QC, reading a profile.</span></span></a><a href="/qc/method-verification-and-chromatograms"><span class="t"><b>Method QC &amp; chromatograms</b><span class="d">Measured Agilent 1100 linearity, resolution (Rs), LOQs and standard traces.</span></span></a><a href="/bench-notes/"><span class="t"><b>Bench notes</b><span class="d">Practical HPLC lessons: matrix fouling, standard stability, and QC checks.</span></span></a><a href="/insights/"><span class="t"><b>Guides</b><span class="d">Costs, label checks, spiking tests, method choice and more.</span></span></a><a href="/jobs/"><span class="t"><b>Testing by task</b><span class="d">Start from what you need to find out.</span></span></a><a href="/notes/"><span class="t"><b>Application notes</b><span class="d">Glutamine and ammonia, hydrolysates, cultivated-meat media costs.</span></span></a><a href="/tools"><span class="t"><b>Tools</b><span class="d">Ten calculators: peptide NPC, collagen Hyp, salt-form converter, unit converter, spent-media, overflow, spiking, gummy, plasma QC and cost.</span></span></a><a href="/example-report.pdf"><span class="t"><b>Example report</b><span class="d">What every report includes: results, chromatogram, QC.</span></span></a><div class="foot"><span>Methods pages cite their sources</span><a href="/insights/">All guides →</a></div></div></div>
+      <a href="/pricing">Prices</a>
+      <a href="/about">About</a>
+      <a class="btn btn-orange ob-cta" href="/pricing#order">Price &amp; book<span class="ob-badge" hidden></span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="phero"><canvas aria-hidden="true" class="anim" data-anim="quiet" id="heroAnim"></canvas><div class="container"><div class="inner">
+<nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a><span class="sep">/</span><a href="/tools">Tools</a><span class="sep">/</span><span aria-current="page">Net Peptide Content &amp; TFA calculator</span></nav><span class="kicker">Free tool · Cosmetic &amp; research peptide QC (RUO)</span><h1>Net Peptide Content (NPC) &amp; TFA counter-ion calculator</h1>
+<p class="lead">Compute free-base peptide molecular weight, maximum stoichiometric TFA or acetate counter-ion dilution, and sequence-anchored Net Peptide Content (% w/w) from amino acid analysis (AAA) data.</p>
+<div class="meta-row"><span>Published December 5, 2026</span><span>Free tool</span></div></div></div></section>
+<style>
+.tool-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:1.1rem 1.2rem}
+.tool-form label{display:grid;gap:.3rem;font-size:.9rem;font-weight:600;color:var(--navy)}
+.tool-form label small{font-weight:400;color:var(--muted);font-size:.8rem;line-height:1.35}
+.tool-form input,.tool-form select{font:inherit;font-weight:400;padding:.55rem .65rem;border:1px solid var(--line-2,#C5CEDA);border-radius:6px;background:#fff;color:var(--text);width:100%;box-sizing:border-box}
+.tool-form input:focus,.tool-form select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.tool-out{padding:0 1.2rem 1.2rem;display:grid;gap:.8rem}
+.tool-out .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.tool-out .calc-out span:first-child{font-size:.85rem;color:var(--text-2)}
+.tool-msg{padding:.75rem .95rem;border-radius:6px;background:var(--band);color:var(--text);font-size:.95rem;line-height:1.55}
+.tool-presets{display:flex;flex-wrap:wrap;gap:.5rem;padding:0 1.2rem .4rem;align-items:center}
+.tool-presets span{font-size:.82rem;color:var(--muted);font-weight:600}
+.preset-btn{font:inherit;font-size:.8rem;padding:.35rem .65rem;border:1px solid var(--line-2,#C5CEDA);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer}
+.preset-btn:hover{border-color:var(--blue);color:var(--blue)}
+.rec-box{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:6px;padding:.85rem 1rem;background:#fff;font-size:.92rem;line-height:1.55}
+.rec-box strong{color:var(--navy)}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+@media(max-width:760px){.tool-form,.tool-out .row{grid-template-columns:1fr}}
+</style>
+<section class="section"><div class="container"><div class="prose">
+<div class="answer-box" role="note"><b>Short answer</b><p>A peptide Certificate of Analysis showing <strong>98%+ RP-HPLC purity</strong> measures only UV peak area at 214 nm, leaving trifluoroacetate (TFA) counter-ions, bound water, and salts invisible. On NRC Canada's Angiotensin II reference material (<code>DRVYIHPF</code>), 3 basic sites bound ~24.6% TFA + ~6.3% bound water, delivering <strong>69.1% Net Peptide Content</strong> (Melanson et al., 2018). Enter your sequence and AAA hydrolysis numbers below to check TFA mass dilution and dose correction.</p></div>
+<div class="calc" id="calc">
+<div class="calc-hd"><b>Peptide counter-ion stoichiometry &amp; NPC mass-balance checker</b><span>Runs in your browser. Nothing is sent anywhere.</span></div>
+<div class="tool-presets">
+<span>Quick examples:</span>
+<button class="preset-btn" type="button" data-preset="ang2">Angiotensin II (DRVYIHPF · 3 TFA)</button>
+<button class="preset-btn" type="button" data-preset="ghk">Cosmetic Tripeptide (GHK · 2 Acetate)</button>
+<button class="preset-btn" type="button" data-preset="argireline">Capped Hexapeptide (Ac-EEMQRR-NH2)</button>
+<button class="preset-btn" type="button" data-preset="enk">Leu-Enkephalin (YGGFL · 1 TFA)</button>
+</div>
+<div class="tool-form">
+<label>1-letter peptide sequence<small>20 standard residues (e.g. DRVYIHPF).</small><input id="seq" type="text" value="DRVYIHPF" autocomplete="off" spellcheck="false"></label>
+<label>N- &amp; C-terminal capping<small>Free N-terminus adds +1 basic salt-binding site.</small><select id="capMode">
+<option value="free_free">Free N-term (H-) &amp; Free Acid (-OH)</option>
+<option value="free_am">Free N-term (H-) &amp; Amidated (-NH2)</option>
+<option value="ac_free">Acetylated (Ac-) &amp; Free Acid (-OH)</option>
+<option value="ac_am">Acetylated (Ac-) &amp; Amidated (-NH2)</option>
+</select></label>
+<label>Counter-ion salt form<small>From SPPS cleavage/HPLC purification.</small><select id="saltType">
+<option value="tfa">Trifluoroacetate (TFA, 114.02 g/mol)</option>
+<option value="acetate">Acetate (HOAc, 60.05 g/mol)</option>
+<option value="hcl">Hydrochloride (HCl, 36.46 g/mol)</option>
+<option value="none">Free Base / Salt-Free (0 g/mol)</option>
+</select></label>
+<label>Reported RP-HPLC UV purity (%)<small>From supplier COA (214 or 220 nm).</small><input id="uvPurity" type="number" min="0" max="100" step="any" inputmode="decimal" value="98.5"></label>
+<label>Gross weighed peptide (mg)<small>Powder mass weighed into hydrolysis vial.</small><input id="grossMg" type="number" min="0.001" step="any" inputmode="decimal" value="10.0"></label>
+<label>Hydrolysate final volume (mL)<small>Dilution volume for AAA injection.</small><input id="volMl" type="number" min="0.01" step="any" inputmode="decimal" value="10.0"></label>
+<label>Stable AAA anchor residue count (nu_i)<small>Copies in sequence (e.g. Phe=1 in DRVYIHPF).</small><input id="nuCount" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
+<label>Total AAA concentration (mM)<small>From 6 M HCl AA-T of stable anchor residue.</small><input id="cTotal" type="number" min="0" step="any" inputmode="decimal" value="0.6605"></label>
+<label>Free uncoupled residue AA-1 (mM)<small>Optional unbound monomer subtraction (0 if none).</small><input id="cFree" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+</div>
+<div class="tool-out">
+<div class="tool-msg" id="msg" hidden>Enter a valid 1-letter amino acid sequence and positive sample mass/volume.</div>
+<div class="row" id="res">
+<div class="calc-out"><span>Free-base peptide MW</span><strong id="o-mw">-</strong><span id="o-mw-sub">-</span></div>
+<div class="calc-out"><span>Stoichiometric salt ceiling</span><strong id="o-tfa">-</strong><span id="o-tfa-sub">-</span></div>
+<div class="calc-out"><span>True Net Peptide Content</span><strong id="o-npc">-</strong><span id="o-npc-sub">-</span></div>
+<div class="calc-out"><span>Dose multiplier vs. gross</span><strong id="o-mult">-</strong><span id="o-mult-sub">-</span></div>
+</div>
+<div class="tool-msg" id="diag"></div>
+<div class="rec-box" id="rec"></div>
+<div class="tool-actions">
+<button class="btn btn-outline-blue" type="button" id="dlCsv">Download NPC mass-balance CSV</button>
+<a class="btn btn-orange" data-cta-slot="tool_npc_coa_audit" href="/services/coa-analytical-data-audit">Order 24h COA Audit ($195 · $75 credit)</a>
+<a class="btn btn-outline-blue" data-cta-slot="tool_npc_aa1_solid" href="/pricing?add=AA-1#order">Order AA-1 Free Residue Check ($180 solids)</a>
+</div>
+</div>
+</div>
+
+<h2>Why sequence-anchored AAA beats UV purity and blind residue averaging</h2>
+<div class="table-wrap" style="min-width:0;max-width:100%"><table><thead><tr><th>Hydrolysis Factor</th><th>Effect on 6 M HCl (110 C, 24 h) Yield</th><th>Calculator / Lab Rule</th></tr></thead><tbody>
+<tr><td><strong>TFA / Acetate Counter-Ions</strong></td><td>Invisible at 214 nm UV; adds 10 to 30% non-peptide mass</td><td>Compute dry ceiling from <code>N_basic</code> sites (N-term + Lys + Arg + His)</td></tr>
+<tr><td><strong>Serine (S) &amp; Threonine (T)</strong></td><td>Lose ~5 to 10% via acid dehydration at 24 h</td><td>Exclude S/T from primary NPC averaging; use stable residues</td></tr>
+<tr><td><strong>Val-Val, Ile-Ile, Val-Ile</strong></td><td>Steric hindrance causes 5 to 15% under-cleavage at 24 h</td><td>Flag consecutive V/I diads; anchor on Ala, Gly, Arg, Lys, Phe, Pro</td></tr>
+<tr><td><strong>Tryptophan (W) &amp; Cysteine (C)</strong></td><td>Trp destroyed by acid; Cys requires oxidation workup</td><td>Do not anchor NPC on W or C under standard <code>AA-T</code></td></tr>
+<tr><td><strong>Free Uncoupled Monomer (AA-1)</strong></td><td>Uncoupled synthesis carryover or filler inflates <code>AA-T</code></td><td>Subtract unhydrolyzed <code>AA-1</code> ($150 + $30 solids) first</td></tr>
+</tbody></table></div>
+<p>Companion service pages: <a href="/applications/peptide-net-content-nootropic-amino-acids">Net Peptide Content (NPC) &amp; Nootropic Amino Acid Testing</a>, <a href="/services/total-amino-acid-analysis">Total Amino Acid Analysis (AA-T $230)</a>, and <a href="/services/coa-analytical-data-audit">24h Second-Opinion COA Audit ($195)</a>. Strictly Research Use Only (RUO, non-ISO 17025 / non-GMP).</p>
+</div></div></section>
+<script>
+(function(){
+  "use strict";
+  var AA_RES = {
+    A:71.0788, R:156.1875, N:114.1038, D:115.0886, C:103.1388,
+    E:129.1155, Q:128.1307, G:57.0519, H:137.1411, I:113.1594,
+    L:113.1594, K:128.1741, M:131.1926, F:147.1766, P:97.1167,
+    S:87.0782, T:101.1051, W:186.2132, Y:163.1760, V:99.1326
+  };
+  var SALTS = {
+    tfa: { label: "TFA", mw: 114.023 },
+    acetate: { label: "Acetate", mw: 60.052 },
+    hcl: { label: "HCl", mw: 36.461 },
+    none: { label: "Free base", mw: 0 }
+  };
+  var PRESETS = {
+    ang2: { seq: "DRVYIHPF", capMode: "free_free", saltType: "tfa", uvPurity: 98.5, grossMg: 10.0, volMl: 10.0, nuCount: 1, cTotal: 0.6605, cFree: 0 },
+    ghk: { seq: "GHK", capMode: "free_free", saltType: "acetate", uvPurity: 99.0, grossMg: 10.0, volMl: 10.0, nuCount: 1, cTotal: 2.38, cFree: 0 },
+    argireline: { seq: "EEMQRR", capMode: "ac_am", saltType: "acetate", uvPurity: 98.2, grossMg: 10.0, volMl: 10.0, nuCount: 2, cTotal: 1.72, cFree: 0 },
+    enk: { seq: "YGGFL", capMode: "free_free", saltType: "tfa", uvPurity: 97.5, grossMg: 10.0, volMl: 10.0, nuCount: 1, cTotal: 1.40, cFree: 0.05 }
+  };
+
+  function $(id){ return document.getElementById(id); }
+  var tracked = false;
+  var lastSummary = null;
+
+  function num(id, dflt){
+    var v = parseFloat($(id).value);
+    return isFinite(v) && v >= 0 ? v : dflt;
+  }
+
+  function update(){
+    var rawSeq = ($("seq").value || "").toUpperCase().replace(/[^A-Z]/g, "");
+    var capMode = $("capMode").value;
+    var saltKey = $("saltType").value;
+    var salt = SALTS[saltKey] || SALTS.tfa;
+    var uvPurity = num("uvPurity", 98.0);
+    var grossMg = parseFloat($("grossMg").value);
+    var volMl = parseFloat($("volMl").value);
+    var nu = Math.max(1, Math.round(num("nuCount", 1)));
+    var cTot = num("cTotal", NaN);
+    var cFree = num("cFree", 0);
+
+    var validSeq = rawSeq.length > 0;
+    var unknownChars = [];
+    var resMass = 0;
+    var basicRes = 0;
+    for (var i = 0; i < rawSeq.length; i++) {
+      var ch = rawSeq.charAt(i);
+      if (!AA_RES[ch]) {
+        unknownChars.push(ch);
+      } else {
+        resMass += AA_RES[ch];
+        if (ch === "K" || ch === "R" || ch === "H") basicRes += 1;
+      }
+    }
+
+    if (!validSeq || unknownChars.length > 0 || !isFinite(grossMg) || grossMg <= 0 || !isFinite(volMl) || volMl <= 0 || !isFinite(cTot)) {
+      $("msg").hidden = false;
+      $("msg").textContent = unknownChars.length > 0 ? ("Unsupported letter(s) in sequence: " + unknownChars.join(", ") + ". Use standard 20 1-letter codes.") : "Enter a valid 1-letter amino acid sequence and positive mass/volume.";
+      $("res").hidden = true;
+      $("diag").hidden = true;
+      $("rec").hidden = true;
+      return;
+    }
+    $("msg").hidden = true;
+    $("res").hidden = false;
+    $("diag").hidden = false;
+    $("rec").hidden = false;
+
+    var freeN = (capMode === "free_free" || capMode === "free_am");
+    var amidC = (capMode === "free_am" || capMode === "ac_am");
+    var mwFree = resMass + 18.01528 + (freeN ? 0 : 42.0367) + (amidC ? -0.9847 : 0);
+    var nBasic = (freeN ? 1 : 0) + basicRes;
+    var saltMassPerMol = nBasic * salt.mw;
+    var saltMaxPct = (saltMassPerMol > 0) ? (100 * saltMassPerMol / (mwFree + saltMassPerMol)) : 0;
+    var dryMaxNpc = 100 - saltMaxPct;
+
+    var netConcMm = Math.max(0, cTot - cFree);
+    var pepMmol = (netConcMm / nu) * (volMl / 1000.0);
+    var pepMg = pepMmol * mwFree;
+    var npcPct = Math.min(105, Math.max(0, 100 * pepMg / grossMg));
+    var uvGap = Math.max(0, uvPurity - npcPct);
+    var waterSaltPct = Math.max(0, 100 - npcPct);
+    var doseMult = npcPct > 1 ? (100 / npcPct) : 0;
+
+    $("o-mw").textContent = mwFree.toFixed(2) + " g/mol";
+    $("o-mw-sub").textContent = rawSeq.length + " residues · " + nBasic + " basic site(s)";
+    $("o-tfa").textContent = saltMaxPct.toFixed(1) + "% w/w";
+    $("o-tfa-sub").textContent = "Max dry " + salt.label + " (ceiling " + dryMaxNpc.toFixed(1) + "% pep)";
+    $("o-npc").textContent = npcPct.toFixed(1) + "% w/w";
+    $("o-npc-sub").textContent = pepMg.toFixed(2) + " mg active in " + grossMg.toFixed(2) + " mg gross";
+    $("o-mult").textContent = doseMult > 0 ? (doseMult.toFixed(2) + "x") : "N/A";
+    $("o-mult-sub").textContent = "Gap vs " + uvPurity.toFixed(1) + "% UV purity: -" + uvGap.toFixed(1) + " pp";
+
+    var alerts = [];
+    alerts.push("Total non-peptide mass (counter-ions + bound water + inorganic salts) accounts for " + waterSaltPct.toFixed(1) + "% w/w.");
+    if (saltMaxPct >= 15) {
+      alerts.push("High basic-site count (" + nBasic + ") allows up to " + saltMaxPct.toFixed(1) + "% w/w " + salt.label + " counter-ion weight on a dry basis alone.");
+    }
+    if (cFree > 0) {
+      var freeShare = cTot > 0 ? (Math.min(cFree, cTot) / cTot * 100) : 0;
+      alerts.push("Subtracted " + cFree.toFixed(3) + " mM uncoupled free amino acid (" + freeShare.toFixed(1) + "% of total residue signal) from AA-1.");
+    }
+    if (/[ST]/.test(rawSeq)) {
+      alerts.push("Sequence contains Ser/Thr: avoid anchoring NPC on S or T alone due to 5-10% 6 M HCl loss.");
+    }
+    if (/(VV|II|VI|IV)/.test(rawSeq)) {
+      alerts.push("Sequence contains hindered branched-chain diad (VV/II/VI/IV): anchor NPC on unhindered residues or use extended hydrolysis.");
+    }
+    if (/[WC]/.test(rawSeq)) {
+      alerts.push("Sequence contains Trp or Cys: standard 6 M HCl destroys Trp and omits Cys without separate oxidation.");
+    }
+    $("diag").innerHTML = "<strong>Mass-balance diagnosis:</strong> " + alerts.join(" ");
+
+    $("rec").innerHTML = "<strong>Next step for your COA or peptide lot:</strong> Already have vendor RP-HPLC + AAA numbers? Order a <a href=\"/services/coa-analytical-data-audit\">24h PhD COA Mass-Balance Audit ($195, includes $75 lab credit)</a> with zero shipping. Need physical bench verification of uncoupled free amino acids? Book <a href=\"/pricing?add=AA-1#order\">AA-1 ($150 + $30 PREP-1 solids = $180)</a>, or request an <code>AA-T</code> hydrolysis check ($230 + $30 solids) in RUO scope.";
+
+    lastSummary = {
+      sequence: rawSeq,
+      cap_mode: capMode,
+      salt_form: salt.label,
+      basic_sites: nBasic,
+      free_base_mw_g_mol: mwFree.toFixed(2),
+      max_stoich_salt_pct: saltMaxPct.toFixed(2),
+      uv_purity_pct: uvPurity.toFixed(2),
+      measured_npc_pct: npcPct.toFixed(2),
+      uv_vs_npc_gap_pp: uvGap.toFixed(2),
+      dose_correction_mult: doseMult.toFixed(3)
+    };
+
+    if (!tracked) {
+      tracked = true;
+      if (typeof window.ocwTrack === "function") {
+        window.ocwTrack("calculator_complete", { tool: "net_peptide_content_tfa_calculator", page_path: window.location.pathname });
+      } else if (typeof window.gtag === "function") {
+        window.gtag("event", "calculator_complete", { tool: "net_peptide_content_tfa_calculator", page_path: window.location.pathname });
+      }
+    }
+  }
+
+  ["seq", "capMode", "saltType", "uvPurity", "grossMg", "volMl", "nuCount", "cTotal", "cFree"].forEach(function(id){
+    $(id).addEventListener("input", update);
+    $(id).addEventListener("change", update);
+  });
+
+  document.querySelectorAll(".preset-btn[data-preset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var p = PRESETS[btn.getAttribute("data-preset")];
+      if (!p) return;
+      Object.keys(p).forEach(function(k){ $(k).value = p[k]; });
+      update();
+    });
+  });
+
+  $("dlCsv").addEventListener("click", function(){
+    if (!lastSummary) return;
+    var keys = Object.keys(lastSummary);
+    var csv = keys.join(",") + "\n" + keys.map(function(k){ return lastSummary[k]; }).join(",") + "\n";
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "net-peptide-content-mass-balance.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+
+  update();
+})();
+</script>
+<section class="section band" id="faq"><div class="container">
+<div class="sec-hd"><span class="kicker">FAQ</span><h2>Frequently asked questions</h2></div>
+<div class="faq-list"><details><summary>Why does a peptide COA showing 98% HPLC purity still give 65 to 75% Net Peptide Content?</summary><p>Reversed-phase HPLC at 214 nm only integrates UV-absorbing organic peaks and ignores trifluoroacetate (TFA) or acetate counter-ions, hygroscopic bound water, and inorganic salts. For example, Angiotensin II (DRVYIHPF) binds up to 3 TFA anions (~24.6% of dry mass) plus ~6% moisture, yielding ~69.1% Net Peptide Content even at high UV purity.</p></details><details><summary>Which amino acids should anchor Net Peptide Content after 6 M HCl hydrolysis?</summary><p>Anchor on hydrolysis-stable, sterically unhindered residues present in the peptide sequence such as Ala, Gly, Arg, Lys, Phe, Pro, Asx (Asp+Asn), Glx (Glu+Gln), or unhindered Leu. Avoid Ser and Thr (5 to 10% acid loss at 24 h), Trp (destroyed), and hindered Val-Val or Ile-Ile diads.</p></details><details><summary>Why subtract unhydrolyzed free amino acid (AA-1) concentrations before calculating NPC?</summary><p>Incomplete SPPS cleavage, excess coupling monomer carryover, or intentional amino acid cutting adds free unbound amino acids that inflate total hydrolyzed AAA yields. Subtracting AA-1 free residue concentration ensures NPC reflects only intact peptide-bound mass.</p></details><details><summary>What does OpenChemWorks charge for peptide COA audits or amino acid testing?</summary><p>A zero-shipping 24-hour PhD COA Mass-Balance Audit costs $195 (includes a $75 lab testing credit). Physical unhydrolyzed free-residue checks (AA-1) run $150 + $30 PREP-1 ($180 solids), and total hydrolyzed AA-T runs $230 + $30 PREP-1 ($260 solids) in RUO / R&amp;D scope (non-ISO 17025).</p></details></div>
+</div></section>
+<section class="cta-band">
+<div class="container">
+<div class="cta-copy"><span class="kicker">Published pricing · Davis, CA</span><h2>Need a 24h COA mass-balance audit or peptide solids check?</h2><p>Email your vendor COA PDF and sequence for a $195 audit ($75 credited toward lab testing), or verify free amino acid carryover ($180 solids).</p></div>
+<div class="cta-side">
+<ul class="cta-prices"><li><span>24h COA Audit (no ship)</span><b>$195</b></li><li><span>Free AA-1 (solids)</span><b>$180</b></li><li><span>Total AA-T (solids)</span><b>$260</b></li></ul>
+<div class="actions"><a class="btn btn-orange" data-cta-slot="cta_band_npc_audit" href="/services/coa-analytical-data-audit">Order 24h COA Audit</a><a class="btn btn-outline-white" href="/applications/peptide-net-content-nootropic-amino-acids">Peptide NPC service</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="ft3">
+  <div class="container">
+    <div class="f-brand">
+      <a class="logo logo-inv" href="/" aria-label="OpenChemWorks home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0C2340"/><path d="M12 44 H20 C22 44 22.5 41 24 41 C25.5 41 26 44 27.5 44 H31" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44 C33 44 33.6 18 36.5 18 C39.4 18 40 44 42 44" fill="none" stroke="#E8792B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 44 H45.5 C47 44 47.5 36 49.5 36 C51.5 36 52 44 53 44" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="name">Open<em>Chem</em>Works</span><span class="sub">Analytical Laboratory · Davis, California</span></span>
+    </a>
+      <p>Independent analytical testing laboratory. Amino acids, creatine and custom HPLC methods, with published prices and online booking.</p>
+      <p><a href="mailto:info@openchemworks.com">info@openchemworks.com</a><br>720 Olive Drive Suite G, Davis, CA 95616</p>
+      <p class="f-cta"><a class="btn btn-orange" href="/pricing#order">Price &amp; book samples</a></p>
+    </div>
+    <div><h2>Services</h2><ul><li><a href="/services/amino-acid-analysis">Free amino acid analysis</a></li><li><a href="/services/total-amino-acid-analysis">Total amino acids</a></li><li><a href="/services/creatine-testing">Creatine testing</a></li><li><a href="/services/method-development">Custom HPLC methods</a></li><li><a href="/services/contract-manufacturers">For CDMOs and contract labs</a></li><li><a href="/services/sample-submission">How to send samples</a></li><li><a href="/pricing">Prices and order builder</a></li></ul></div>
+    <div><h2>Applications</h2><ul><li><a href="/applications/cell-culture-media">Cell culture media</a></li><li><a href="/applications/cell-and-gene-therapy">Cell and gene therapy</a></li><li><a href="/applications/fermentation">Precision &amp; microbial fermentation</a></li><li><a href="/applications/cultivated-meat">Cultivated meat</a></li><li><a href="/applications/protein-hydrolysates">Protein hydrolysates &amp; peptones</a></li><li><a href="/applications/preclinical-microvolume-plasma-urine-ruo">Preclinical plasma &amp; urine</a></li><li><a href="/applications/label-claims">Supplements, beverages &amp; pet food</a></li></ul></div>
+    <div><h2>Resources</h2><ul><li><a href="/methods/">Methods library</a></li><li><a href="/qc/method-verification-and-chromatograms">Method QC &amp; chromatograms</a></li><li><a href="/analytes/">Analytes reference</a></li><li><a href="/insights/">Guides</a></li><li><a href="/jobs/">Testing by task</a></li><li><a href="/notes/">Application notes</a></li><li><a href="/example-report.pdf">Example report</a></li><li><a href="/openchemworks-sample-sheet.xlsx">Sample sheet (Excel)</a></li><li><a href="/about">About</a> · <a href="/privacy">Privacy</a></li></ul></div>
+    <div class="legal">
+      <span>Analytical services for research, development and process monitoring.</span>
+      <span><a href="/services/overnight-amino-acid-analysis">Overnight turnaround available, with expedited service on request.</a></span>
+      <span>© 2026 OpenChemWorks · Chromatogram animations are illustrative. Photography via Pexels; Agilent HPLC photograph by Nick Birse, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons (cropped)</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=20261203a" defer></script>
+<script src="/assets/anim.js?v=20261009a" defer></script>
+<script src="/assets/consent.js" defer></script>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>
