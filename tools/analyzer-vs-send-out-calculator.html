@@ -207,7 +207,14 @@
     run1.textContent = "For a 24 time point bioreactor run, in-house at your volume is about " + money(runIn) + " against $1,990.00 for RUN-1 (AA-1 on up to 24 time points).";
     run1.hidden = false;
     msg.hidden = true; res.hidden = false;
-    if (!calcTracked && typeof window.gtag === "function") { calcTracked = true; window.(typeof window.ocwTrack === "function" ? window.ocwTrack("calculator_complete", { tool: "analyzer_vs_send_out", page_path: window.location.pathname }) : (typeof gtag === "function" && gtag("event", "calculator_complete", { tool: "analyzer_vs_send_out", page_path: window.location.pathname }))); }
+    if (!calcTracked && (typeof window.ocwTrack === "function" || typeof window.gtag === "function")) {
+      calcTracked = true;
+      if (typeof window.ocwTrack === "function") {
+        window.ocwTrack("calculator_complete", { tool: "analyzer_vs_send_out", page_path: window.location.pathname });
+      } else if (typeof window.gtag === "function") {
+        window.gtag("event", "calculator_complete", { tool: "analyzer_vs_send_out", page_path: window.location.pathname });
+      }
+    }
   }
   ids.forEach(function (id) {
     $(id).addEventListener("input", update);

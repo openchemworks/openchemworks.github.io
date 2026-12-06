@@ -279,9 +279,13 @@
     var recHtml = "<strong>Recommended verification plan:</strong> Run <strong>RUN-1 ($1,990, up to 24 time points at ~$83/sample)</strong> covering your matched fresh baseline plus daily pre-feed and post-feed samples to measure true depletion curves and ammonia together. Single time points run <strong>AA-1 ($150/sample)</strong> with $0 prep fee on clarified liquid media. <a href=\"/pricing?add=RUN-1#order\">Add RUN-1 online →</a>";
     $("rec").innerHTML = recHtml;
 
-    if (!tracked && typeof window.gtag === "function") {
+    if (!tracked && (typeof window.ocwTrack === "function" || typeof window.gtag === "function")) {
       tracked = true;
-      window.(typeof window.ocwTrack === "function" ? window.ocwTrack("calculator_complete", { tool: "spent_media_depletion", page_path: window.location.pathname }) : (typeof gtag === "function" && gtag("event", "calculator_complete", { tool: "spent_media_depletion", page_path: window.location.pathname })));
+      if (typeof window.ocwTrack === "function") {
+        window.ocwTrack("calculator_complete", { tool: "spent_media_depletion", page_path: window.location.pathname });
+      } else if (typeof window.gtag === "function") {
+        window.gtag("event", "calculator_complete", { tool: "spent_media_depletion", page_path: window.location.pathname });
+      }
     }
   }
 

@@ -73,7 +73,7 @@
 <section class="phero"><canvas aria-hidden="true" class="anim" data-anim="quiet" id="heroAnim"></canvas><div class="container"><div class="inner">
 <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a><span class="sep">/</span><a href="/tools">Tools</a><span class="sep">/</span><span aria-current="page">Creatine gummy degradation calculator</span></nav><span class="kicker">Free tool · Creatine &amp; creatinine stoichiometry</span><h1>Creatine gummy degradation &amp; mass-balance calculator</h1>
 <p class="lead">Convert measured creatinine (MW 113.12) back into degraded creatine monohydrate (1.3185x) or anhydrous (1.1592x), separate heat/pH cyclization from mixer under-dosing, and project Arrhenius shelf-life overage.</p>
-<div class="meta-row"><span>Updated November 30, 2026</span><span>Free tool</span></div></div></div></section>
+<div class="meta-row"><span>Updated December 6, 2026</span><span>Free tool</span></div></div></div></section>
 <style>
 .tool-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:1.1rem 1.2rem}
 .tool-form label{display:grid;gap:.3rem;font-size:.9rem;font-weight:600;color:var(--navy)}
@@ -115,10 +115,11 @@
 <label>Label claim per gummy (mg)<small>Target creatine form mass per piece.</small><input id="claim" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1000"></label>
 <label>Reported creatine basis<small>Match lab CoA &amp; label basis.</small><select id="basis"><option value="1.31851043">Creatine monohydrate (MW 149.15, 1.3185x)</option><option value="1.15921146">Creatine anhydrous / free base (MW 131.13, 1.1592x)</option></select></label>
 <label>Measured creatine (mg/gummy)<small>Intact creatine reported by HPLC.</small><input id="measCr" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 620"></label>
-<label>Measured creatinine (mg/gummy)<small>Cyclization degradant (MW 113.12).</small><input id="measCrn" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 290"></label>
+<label>Measured creatinine (mg/gummy)<small>Total cyclization degradant (MW 113.12).</small><input id="measCrn" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 290"></label>
+<label>T=0 post-cook creatinine (mg/gummy)<small>Optional Day-0 release Crn to separate cook loss from shelf decay.</small><input id="crnT0" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
 <label>Piece-to-piece RSD% (optional)<small>From 5-gummy uniformity check (CR-1U).</small><input id="rsd" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="e.g. 4.5"></label>
 <label>Water-activity tier (Arrhenius Ea)<small>Uzzan et al. (2009) pH 4.0 kinetic split.</small><select id="awTier"><option value="23">aw &lt; 0.68 (low-moisture gummy, Ea = 23 kcal/mol)</option><option value="20">aw &gt;= 0.68 (high-moisture gel/chew, Ea = 20 kcal/mol)</option></select></label>
-<label>Stability model source<small>Use empirical batch age or Uzzan 2009 benchmark.</small><select id="kinMode"><option value="empirical">Empirical batch loss (from sample age below)</option><option value="uzzan_low">Uzzan 2009 benchmark: aw 0.31, pH 4.0 (t1/2 = 182 d @ 23 C)</option><option value="uzzan_high">Uzzan 2009 benchmark: aw 0.983, pH 4.0 (t1/2 = 43 d @ 23 C)</option></select></label>
+<label>Stability model source<small>Separate cook Crn or view dissolved-phase solution bounds.</small><select id="kinMode"><option value="empirical">Empirical shelf decay (separates T=0 cook Crn from post-cure loss)</option><option value="uzzan_low">Uzzan 2009 dissolved-phase upper bound: aw 0.31, pH 4.0 solution (t1/2 = 182 d @ 23 C)</option><option value="uzzan_high">Uzzan 2009 dissolved-phase upper bound: aw 0.983, pH 4.0 solution (t1/2 = 43 d @ 23 C)</option></select></label>
 <label>Sample age at test (days)<small>Used in empirical mode (at test temp below).</small><input id="ageDays" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 90"></label>
 <label>Current storage temp (C)<small>Ambient warehouse ~23 C; accelerated 35-40 C.</small><input id="tCurr" type="number" min="-20" max="80" step="any" inputmode="decimal" placeholder="23"></label>
 <label>Target shelf temp (C)<small>Retail / warehouse storage projection.</small><input id="tTarget" type="number" min="-20" max="80" step="any" inputmode="decimal" placeholder="25"></label>
@@ -142,18 +143,19 @@
 <button class="preset-btn" type="button" id="dlCsv">Download batch mass-balance CSV</button>
 </div>
 </div>
-<p class="calc-foot">Stoichiometry uses IUPAC molar masses: Creatinine = 113.12 g/mol, Creatine anhydrous = 131.13 g/mol (1.1592x), Creatine monohydrate = 149.15 g/mol (1.3185x). Arrhenius scaling uses R = 1.9872 cal/(mol*K) and Ea = 20 or 23 kcal/mol (Uzzan et al., 2009, PMID 19635041). Real gummy pH, cook duration, and water activity shift rates; verify release and stability checkpoints analytically.</p>
+<p class="calc-foot">Stoichiometry uses IUPAC molar masses: Creatinine = 113.12 g/mol, Creatine anhydrous = 131.13 g/mol (1.1592x), Creatine monohydrate = 149.15 g/mol (1.3185x). Arrhenius scaling uses R = 1.9872 cal/(mol*K) and Ea = 20 or 23 kcal/mol (Uzzan et al., 2009, PMID 19635041, dissolved pH 4.0 glycerol-water solutions). Inside cured gummies (~14 mg/mL saturation limit at 20 C per Jäger et al., 2011, PMC3080578), most creatine sits as suspended solid crystals, so dissolved-phase solution benchmarks act as upper bounds and Day-0 post-cook Crn separates cook loss from ambient shelf decay.</p>
 </div>
 
 <h2>Published stoichiometry &amp; kinetic anchors</h2>
 <div class="table-wrap"><table><thead><tr><th>Parameter / Benchmark</th><th>Published Value</th><th>Practical Gummy Interpretation</th><th>Primary Reference</th></tr></thead><tbody>
 <tr><td>Creatinine -> Creatine monohydrate factor</td><td>1.3185x (149.15 / 113.12)</td><td>Each 100 mg creatinine equals 131.85 mg degraded monohydrate</td><td>Cannan &amp; Shore (1928)</td></tr>
 <tr><td>Creatinine -> Creatine anhydrous factor</td><td>1.1592x (131.13 / 113.12)</td><td>Each 100 mg creatinine equals 115.92 mg degraded free creatine</td><td>IUPAC / Dash &amp; Sawhney (2002)</td></tr>
-<tr><td>Dry powder stability (40 C &amp; 60 C)</td><td>&lt;67 ppm @ 40 C (3+ yr); 106 ppm @ 60 C (44 mo)</td><td>Dry monohydrate powder rarely degrades before cooking</td><td>Jäger et al. (2011, PMC3080578)</td></tr>
-<tr><td>Hydrated pH gradient (25 C, 3 days)</td><td>4% loss (pH 5.5), 12% (pH 4.5), 21% (pH 3.5)</td><td>Fruit-acid gummy slurries cyclize rapidly unless buffered</td><td>Jäger et al. (2011, PMC3080578)</td></tr>
-<tr><td>pH 4.0, aw 0.983 half-life across temp</td><td>368 d (4 C) -> 43 d (23 C) -> 12 d (35 C)</td><td>Ea = 20 kcal/mol; ~3x faster loss per +10 C increase</td><td>Uzzan et al. (2009, PMID 19635041)</td></tr>
-<tr><td>pH 4.0, aw 0.31 half-life at 23 C</td><td>182 days (Ea = 23 kcal/mol)</td><td>Cutting water activity 0.98 -> 0.31 extends t1/2 &gt;4x</td><td>Uzzan et al. (2009, PMID 19635041)</td></tr>
-<tr><td>Unbuffered acidic salt (pH ~3.6, 45 d)</td><td>~90% loss (25 C); ~80% loss (4 C)</td><td>Refrigeration alone does not halt acid-catalyzed cyclization</td><td>Ganguly et al. (2003, PMC2750587)</td></tr>
+<tr><td>Aqueous solubility limit (20 C vs 60 C)</td><td>14 g/L (20 C) -> 45 g/L (60 C)</td><td>&gt;98% of creatine in a cured gummy sits as suspended solid crystals at 20 C; hot-kettle cooking dissolves far more into acidic slurry</td><td>Jäger et al. (2011, PMC3080578)</td></tr>
+<tr><td>Dry powder stability (40 C &amp; 60 C)</td><td>&lt;67 ppm @ 40 C (3+ yr); 106 ppm @ 60 C (44 mo)</td><td>Dry monohydrate powder and undissolved crystals rarely degrade at ambient temp</td><td>Jäger et al. (2011, PMC3080578)</td></tr>
+<tr><td>Hydrated pH gradient (25 C, 3 days)</td><td>4% loss (pH 5.5), 12% (pH 4.5), 21% (pH 3.5)</td><td>Dissolved fruit-acid slurries cyclize rapidly unless buffered</td><td>Jäger et al. (2011, PMC3080578)</td></tr>
+<tr><td>Dissolved pH 4.0, aw 0.983 solution half-life</td><td>368 d (4 C) -> 43 d (23 C) -> 12 d (35 C)</td><td>Dissolved-phase upper bound (Ea = 20 kcal/mol; ~360x faster at 85 C kettle cook vs 23 C)</td><td>Uzzan et al. (2009, PMID 19635041)</td></tr>
+<tr><td>Dissolved pH 4.0, aw 0.31 solution half-life</td><td>182 days at 23 C (Ea = 23 kcal/mol)</td><td>Dissolved-phase low-aw bound; solid-crystal cured gummies hold longer once cooled</td><td>Uzzan et al. (2009, PMID 19635041)</td></tr>
+<tr><td>Unbuffered acidic salt (pH ~3.6, 45 d)</td><td>~90% loss (25 C); ~80% loss (4 C)</td><td>Refrigeration alone does not halt acid-catalyzed cyclization in solution</td><td>Ganguly et al. (2003, PMC2750587)</td></tr>
 </tbody></table></div>
 
 <h2>Why simultaneous creatine + creatinine HPLC settles root cause</h2>
@@ -171,10 +173,10 @@
   var $ = function (id) { return document.getElementById(id); };
   var R_CAL = 1.9872;
   var presets = {
-    cyclized: { claim: 1000, basis: "1.31851043", measCr: 620, measCrn: 290, rsd: 3.8, awTier: "23", kinMode: "empirical", ageDays: 90, tCurr: 23, tTarget: 25, months: 18 },
-    underdose: { claim: 1000, basis: "1.31851043", measCr: 450, measCrn: 25, rsd: 16.5, awTier: "23", kinMode: "empirical", ageDays: 30, tCurr: 23, tTarget: 25, months: 18 },
-    mixed: { claim: 1000, basis: "1.31851043", measCr: 500, measCrn: 180, rsd: 9.2, awTier: "20", kinMode: "empirical", ageDays: 60, tCurr: 25, tTarget: 25, months: 12 },
-    clear: { claim: "", basis: "1.31851043", measCr: "", measCrn: "", rsd: "", awTier: "23", kinMode: "empirical", ageDays: "", tCurr: 23, tTarget: 25, months: 18 }
+    cyclized: { claim: 1000, basis: "1.31851043", measCr: 620, measCrn: 290, crnT0: 260, rsd: 3.8, awTier: "23", kinMode: "empirical", ageDays: 90, tCurr: 23, tTarget: 25, months: 18 },
+    underdose: { claim: 1000, basis: "1.31851043", measCr: 450, measCrn: 25, crnT0: 20, rsd: 16.5, awTier: "23", kinMode: "empirical", ageDays: 30, tCurr: 23, tTarget: 25, months: 18 },
+    mixed: { claim: 1000, basis: "1.31851043", measCr: 500, measCrn: 180, crnT0: 150, rsd: 9.2, awTier: "20", kinMode: "empirical", ageDays: 60, tCurr: 25, tTarget: 25, months: 12 },
+    clear: { claim: "", basis: "1.31851043", measCr: "", measCrn: "", crnT0: "", rsd: "", awTier: "23", kinMode: "empirical", ageDays: "", tCurr: 23, tTarget: 25, months: 18 }
   };
   var calcTracked = false;
   var lastCsvRow = null;
@@ -194,6 +196,7 @@
     var factor = parseFloat($("basis").value) || 1.31851043;
     var measCr = Math.max(0, num("measCr", -1));
     var measCrn = Math.max(0, num("measCrn", 0));
+    var crnT0 = Math.max(0, num("crnT0", 0));
     var rsd = num("rsd", -1);
     var eaKcal = parseFloat($("awTier").value) || 23;
     var kinMode = $("kinMode").value;
@@ -208,7 +211,12 @@
       return;
     }
 
+    var cookCrn = Math.min(crnT0, measCrn);
+    var shelfCrn = Math.max(0, measCrn - cookCrn);
+    var cookDegEq = cookCrn * factor;
+    var shelfDegEq = shelfCrn * factor;
     var degEq = measCrn * factor;
+    var postCureCr = measCr + shelfDegEq;
     var initRec = measCr + degEq;
     var recPct = (initRec / claim) * 100;
     var retainedPct = (measCr / claim) * 100;
@@ -223,25 +231,31 @@
 
     var kTargetDay = 0;
     var kinNote = "";
+    var shelfDays = months * 30.4375;
+    var projFrac = NaN;
     if (kinMode === "uzzan_low") {
       var k23Low = Math.LN2 / 182.0;
       kTargetDay = arrheniusScale(k23Low, 23, 23, tTarget);
-      kinNote = "Uzzan 2009 aw 0.31 pH 4.0 (t1/2=" + (Math.LN2 / kTargetDay).toFixed(0) + " d @ " + tTarget.toFixed(0) + " C)";
+      projFrac = Math.exp(-kTargetDay * shelfDays);
+      kinNote = "Uzzan 2009 dissolved-phase liquid upper bound: aw 0.31 pH 4.0 (t1/2=" + (Math.LN2 / kTargetDay).toFixed(0) + " d @ " + tTarget.toFixed(0) + " C)";
     } else if (kinMode === "uzzan_high") {
       var k23High = Math.LN2 / 43.0;
       kTargetDay = arrheniusScale(k23High, 20, 23, tTarget);
-      kinNote = "Uzzan 2009 aw 0.983 pH 4.0 (t1/2=" + (Math.LN2 / kTargetDay).toFixed(0) + " d @ " + tTarget.toFixed(0) + " C)";
-    } else if (ageDays > 0 && initRec > measCr && measCr > 0) {
-      var kObsDay = -Math.log(measCr / initRec) / ageDays;
+      projFrac = Math.exp(-kTargetDay * shelfDays);
+      kinNote = "Uzzan 2009 dissolved-phase liquid upper bound: aw 0.983 pH 4.0 (t1/2=" + (Math.LN2 / kTargetDay).toFixed(0) + " d @ " + tTarget.toFixed(0) + " C)";
+    } else if (ageDays > 0 && shelfDegEq > 0 && measCr > 0) {
+      var kObsDay = -Math.log(measCr / postCureCr) / ageDays;
       kTargetDay = arrheniusScale(kObsDay, eaKcal, tCurr, tTarget);
-      kinNote = "from observed loss over " + ageDays.toFixed(0) + " d (t1/2=" + (Math.LN2 / kTargetDay).toFixed(0) + " d @ " + tTarget.toFixed(0) + " C)";
+      projFrac = Math.exp(-kTargetDay * shelfDays);
+      kinNote = "post-cure shelf loss over " + ageDays.toFixed(0) + " d (t1/2=" + (Math.LN2 / kTargetDay).toFixed(0) + " d @ " + tTarget.toFixed(0) + " C)";
+    } else if (ageDays > 0 && cookCrn > 0 && shelfCrn === 0) {
+      projFrac = 1.0;
+      kinNote = "Minimal post-cure shelf loss (measured Crn accounted for at T=0 cook release)";
     } else {
-      kinNote = "enter sample age > 0 d (or select Uzzan benchmark)";
+      kinNote = "enter sample age > 0 d (or select Uzzan dissolved-phase bound)";
     }
 
-    var shelfDays = months * 30.4375;
-    var projFrac = kTargetDay > 0 ? Math.exp(-kTargetDay * shelfDays) : NaN;
-    var reqOveragePct = (!isNaN(projFrac) && projFrac > 0.05) ? ((1 / projFrac) - 1) * 100 : NaN;
+    var reqOveragePct = (!isNaN(projFrac) && projFrac > 0.01) ? ((1 / projFrac) - 1) * 100 : NaN;
 
     $("o-deg").textContent = degEq.toFixed(1) + " mg";
     $("o-deg-note").textContent = measCrn.toFixed(1) + " mg Crn x " + factor.toFixed(4) + " (" + cycPctOfClaim.toFixed(1) + "% of claim)";
@@ -252,7 +266,13 @@
 
     if (!isNaN(projFrac)) {
       $("o-ret").textContent = (projFrac * 100).toFixed(1) + "%";
-      $("o-ret-note").textContent = "at " + months.toFixed(0) + " mo / " + tTarget.toFixed(0) + " C (" + (reqOveragePct <= 100 ? ("+" + reqOveragePct.toFixed(0) + "% overage req.") : ">100% loss") + ")";
+      if (projFrac >= 0.9995) {
+        $("o-ret-note").textContent = "at " + months.toFixed(0) + " mo / " + tTarget.toFixed(0) + " C (minimal post-cure loss)";
+      } else if (!isNaN(reqOveragePct) && reqOveragePct <= 100) {
+        $("o-ret-note").textContent = "at " + months.toFixed(0) + " mo / " + tTarget.toFixed(0) + " C (+" + reqOveragePct.toFixed(0) + "% overage req.)";
+      } else {
+        $("o-ret-note").textContent = "at " + months.toFixed(0) + " mo / " + tTarget.toFixed(0) + " C (>100% overage req.; >50% loss)";
+      }
     } else {
       $("o-ret").textContent = "n/a";
       $("o-ret-note").textContent = kinNote;
@@ -280,6 +300,16 @@
       diagTitle = "Primary Diagnosis: Mixed Cyclization + Dosing / Recovery Shortfall";
       diagDetail = "Batch shows both " + degEq.toFixed(1) + " mg cyclization loss (" + cycPctOfClaim.toFixed(1) + "% of claim) and " + missingMg.toFixed(1) + " mg unaccounted shortfall (" + missingPctOfClaim.toFixed(1) + "% of claim).";
     }
+    if (crnT0 > measCrn && measCrn >= 0) {
+      diagDetail += " Note: T=0 Crn (" + crnT0.toFixed(1) + " mg) exceeds current measured Crn (" + measCrn.toFixed(1) + " mg); clamped post-cure shelf Crn to 0 mg.";
+    } else if (cookCrn > 0) {
+      diagDetail += " Cook vs shelf split: " + cookDegEq.toFixed(1) + " mg lost during hot-kettle cook (T=0 Crn) vs " + shelfDegEq.toFixed(1) + " mg lost on the shelf over " + (ageDays > 0 ? ageDays.toFixed(0) : "0") + " days.";
+    } else if (kinMode === "empirical" && measCrn > 0) {
+      diagDetail += " Note: Empirical shelf projection assumes 0 mg creatinine at T=0; if creatinine formed during hot-kettle cooking (where higher solubility speeds dissolved cyclization), cured solid-crystal shelf retention will be substantially higher.";
+    }
+    if (kinMode === "uzzan_low" || kinMode === "uzzan_high") {
+      diagDetail += " Note: Uzzan 2009 reflects fully dissolved pH 4.0 aqueous solution (worst-case upper bound); in cured gummies (>98% suspended solid crystals below ~14 mg/mL at 20 C), ambient shelf loss is typically much slower.";
+    }
     if (rsd >= 10) {
       diagDetail += " Elevated piece RSD (" + rsd.toFixed(1) + "%) also points to depositor or slurry homogeneity drift.";
     }
@@ -302,6 +332,7 @@
       stoich_factor: factor.toFixed(6),
       measured_creatine_mg: measCr.toFixed(2),
       measured_creatinine_mg: measCrn.toFixed(2),
+      cook_creatinine_t0_mg: cookCrn.toFixed(2),
       degraded_creatine_eq_mg: degEq.toFixed(2),
       reconstructed_initial_mg: initRec.toFixed(2),
       reconstructed_pct_label: recPct.toFixed(2),
@@ -313,13 +344,17 @@
     };
 
     msg.hidden = true; res.hidden = false; stack.hidden = false; verdict.hidden = false; rec.hidden = false; actions.hidden = false;
-    if (!calcTracked && typeof window.gtag === "function") {
+    if (!calcTracked && (typeof window.ocwTrack === "function" || typeof window.gtag === "function")) {
       calcTracked = true;
-      window.(typeof window.ocwTrack === "function" ? window.ocwTrack("calculator_complete", { tool: "creatine_gummy_degradation", page_path: window.location.pathname }) : (typeof gtag === "function" && gtag("event", "calculator_complete", { tool: "creatine_gummy_degradation", page_path: window.location.pathname })));
+      if (typeof window.ocwTrack === "function") {
+        window.ocwTrack("calculator_complete", { tool: "creatine_gummy_degradation", page_path: window.location.pathname });
+      } else if (typeof window.gtag === "function") {
+        window.gtag("event", "calculator_complete", { tool: "creatine_gummy_degradation", page_path: window.location.pathname });
+      }
     }
   }
 
-  ["claim", "basis", "measCr", "measCrn", "rsd", "awTier", "kinMode", "ageDays", "tCurr", "tTarget", "months"].forEach(function (id) {
+  ["claim", "basis", "measCr", "measCrn", "crnT0", "rsd", "awTier", "kinMode", "ageDays", "tCurr", "tTarget", "months"].forEach(function (id) {
     $(id).addEventListener("input", update);
     $(id).addEventListener("change", update);
   });

@@ -255,9 +255,13 @@
     rec.innerHTML = "<strong>Recommended HPLC verification panel (~$" + estTotal + " per liquid sample; +$30 PREP-1 per dry powder/solid; gummies use CR-1G $180):</strong> " + recParts.join(" + ") + ". <a href=\"/pricing?add=AA-1#order\">Build order online →</a>";
 
     msg.hidden = true; res.hidden = false; stack.hidden = false; verdict.hidden = false; rec.hidden = false;
-    if (!calcTracked && typeof window.gtag === "function") {
+    if (!calcTracked && (typeof window.ocwTrack === "function" || typeof window.gtag === "function")) {
       calcTracked = true;
-      window.(typeof window.ocwTrack === "function" ? window.ocwTrack("calculator_complete", { tool: "protein_amino_spiking_checker", page_path: window.location.pathname }) : (typeof gtag === "function" && gtag("event", "calculator_complete", { tool: "protein_amino_spiking_checker", page_path: window.location.pathname })));
+      if (typeof window.ocwTrack === "function") {
+        window.ocwTrack("calculator_complete", { tool: "protein_amino_spiking_checker", page_path: window.location.pathname });
+      } else if (typeof window.gtag === "function") {
+        window.gtag("event", "calculator_complete", { tool: "protein_amino_spiking_checker", page_path: window.location.pathname });
+      }
     }
   }
 

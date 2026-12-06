@@ -189,9 +189,13 @@ Cohort_B_Treated_04,545,49,155,46,84,78,82,62,88,30</textarea>
       msgEl.className = "tool-msg";
       msgEl.textContent = "No gross ex vivo Glu/Gln handling flag detected (Glu " + r.glu.toFixed(0) + " uM, Glu/Gln " + m.glugln.toFixed(3) + "). Fischer's Ratio = " + m.fischer.toFixed(2) + ", GABR = " + m.gabr.toFixed(2) + ", Phe/Tyr = " + m.phetyr.toFixed(2) + ".";
     }
-    if (!tracked && typeof window.gtag === "function") {
+    if (!tracked && (typeof window.ocwTrack === "function" || typeof window.gtag === "function")) {
       tracked = true;
-      window.(typeof window.ocwTrack === "function" ? window.ocwTrack("calculator_complete", { tool: "plasma_amino_acid_ratio_qc", page_path: window.location.pathname }) : (typeof gtag === "function" && gtag("event", "calculator_complete", { tool: "plasma_amino_acid_ratio_qc", page_path: window.location.pathname })));
+      if (typeof window.ocwTrack === "function") {
+        window.ocwTrack("calculator_complete", { tool: "plasma_amino_acid_ratio_qc", page_path: window.location.pathname });
+      } else if (typeof window.gtag === "function") {
+        window.gtag("event", "calculator_complete", { tool: "plasma_amino_acid_ratio_qc", page_path: window.location.pathname });
+      }
     }
   }
   function renderCsv() {
