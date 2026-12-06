@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Biostimulant Free vs. Total Amino Acids &amp; NH3 Drift (Dataset) | OpenChemWorks</title>
+<meta name="description" content="Why Kjeldahl %N x 6.25 overstates biostimulant amino acids (only 27-68.5% of total N), how cold storage drives 97% Gln -> NH3 loss, and Hyp feedstock benchmarks + CSV.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://openchemworks.com/insights/biostimulant-free-vs-total-amino-acids-nh3-drift">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0C2340">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OpenChemWorks">
+<meta property="og:title" content="Biostimulant Free vs. Total Amino Acids, NH3 Drift &amp; Hyp Source Fingerprinting">
+<meta property="og:description" content="Literature-verified dataset and HPLC guide separating true free amino acids (AA-1 $150), total hydrolyzed AAs (AA-T $230), ammonia drift, and Hyp collagen markers.">
+<meta property="og:url" content="https://openchemworks.com/insights/biostimulant-free-vs-total-amino-acids-nh3-drift">
+<meta property="og:image" content="https://openchemworks.com/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biostimulant Free vs Total Amino Acids and Ammonia Drift Benchmarks">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://openchemworks.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://openchemworks.com/insights/"}, {"@type": "ListItem", "position": 3, "name": "Biostimulant Free vs. Total Amino Acids & NH3 Drift"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Agricultural Biostimulants & Liquid Hydrolysates: Free vs. Total Amino Acids, NH3 Drift & Hyp Fingerprinting", "description": "Peer-reviewed synthesis and HPLC mass-balance benchmarks showing why amino acids account for only 27% to 68.5% of total %N in hydrolysate biostimulants, how storage drives Gln-to-NH3 drift, and how AA-1 + AA-T + Hyp separate fish, collagen, keratin, and plant inputs.", "url": "https://openchemworks.com/insights/biostimulant-free-vs-total-amino-acids-nh3-drift", "mainEntityOfPage": "https://openchemworks.com/insights/biostimulant-free-vs-total-amino-acids-nh3-drift", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "en-US", "image": "https://openchemworks.com/img/og-card.jpg", "author": {"@type": "Organization", "@id": "https://openchemworks.com/#org", "name": "OpenChemWorks", "url": "https://openchemworks.com/", "logo": {"@type": "ImageObject", "url": "https://openchemworks.com/icon-512.png"}}, "publisher": {"@type": "Organization", "@id": "https://openchemworks.com/#org", "name": "OpenChemWorks", "url": "https://openchemworks.com/", "logo": {"@type": "ImageObject", "url": "https://openchemworks.com/icon-512.png"}}, "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Protein Hydrolysate Biostimulant Amino Acid, Ammonia & Hydroxyproline Benchmarks (CC BY 4.0)", "description": "15-row peer-reviewed benchmark dataset compiling Total %N vs. Total Amino Acid mass % (27-68.5% N share), NH3-N drift during cold fish-viscera storage (+69% raw TVB-N, +36% hydrolysate TVB-N, 97% acid Gln loss), and Hyp/Gly/Pro feedstock fingerprints across collagen vs. keratin hydrolysates.", "url": "https://openchemworks.com/insights/biostimulant-free-vs-total-amino-acids-nh3-drift", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "datePublished": "2026-12-06", "creator": {"@type": "Organization", "@id": "https://openchemworks.com/#org", "name": "OpenChemWorks", "url": "https://openchemworks.com/"}, "variableMeasured": ["Total Nitrogen (%)", "Ammonia Nitrogen (%)", "Total Amino Acids (%)", "Free Amino Acids (%)", "Amino Acid Share of Total Nitrogen (%)", "Hydroxyproline Share of Amino Acids (%)"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://openchemworks.com/datasets/biostimulant-protein-hydrolysate-aa-benchmarks.csv"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much of guaranteed-analysis %N in a protein hydrolysate biostimulant is actually amino acids?", "acceptedAnswer": {"@type": "Answer", "text": "Across published commercial animal and plant protein hydrolysate benchmarks (Lardos et al. 2023; Perez-Aguilar et al. 2026), true amino acids represent only 27% to 68.5% of total Kjeldahl or Dumas nitrogen. The remaining nitrogen comes from ammonium salts, nitrate, urea, non-protein amines, or free synthetic glycine (18.66% N)."}}, {"@type": "Question", "name": "Why does cold-stored or acid-silaged fish hydrolysate lose free glutamine while ammonia and glutamate rise?", "acceptedAnswer": {"@type": "Answer", "text": "In Meidell et al. (2024), holding raw saithe viscera at 4 C for 3 days before pH 3.8 silaging raised hydrolysate TVB-N +36% (131.1 to 178.6 mg/100 g) via ammonia accumulation while TMA stayed flat. Under pH < 4 silaging, up to 97% of free glutamine deamidates into free glutamate plus ammonia (NH3)."}}, {"@type": "Question", "name": "Why can 6 M HCl total amino acid analysis (AA-T) not measure free glutamine or asparagine on its own?", "acceptedAnswer": {"@type": "Answer", "text": "Standard 6 M HCl hydrolysis (110 C, 24 h) quantitatively converts glutamine to glutamate + NH3 and asparagine to aspartate + NH3, and destroys tryptophan. Pairing an unhydrolyzed AA-1 free amino acid run ($150 liquid) with AA-T ($230 liquid) separates intact free Gln, Asn, Trp, and free NH3 from bound total residues."}}, {"@type": "Question", "name": "How does hydroxyproline (Hyp) distinguish fish/collagen hydrolysates from feather keratin or soy inputs?", "acceptedAnswer": {"@type": "Answer", "text": "In Cristea et al. (2024), collagen-derived hydrolysates carry 8.04% to 9.48% Hyp, 20.31% to 24.85% Gly, and 14.84% to 15.23% Pro, whereas keratin hydrolysate contains 0.00% Hyp alongside 7.11% Gly, 7.55% Pro, and elevated Cys/Glu/Leu. Plant soy and kelp hydrolysates likewise lack Hyp."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261203a">
+<style>.art-main,.prose{min-width:0}.prose .table-wrap th,.prose .table-wrap td{white-space:normal}</style>
+<link rel="alternate" type="application/rss+xml" title="OpenChemWorks: methods, notes and guides" href="/feed.xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-27TQ6F9EE9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  try{var c=localStorage.getItem('ocw-consent');if(c==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
+  gtag('js', new Date());
+  try{var _q=location.search;if(_q.indexOf('ocw_internal=1')>-1){localStorage.setItem('ocw-internal','1');}else if(_q.indexOf('ocw_internal=0')>-1){localStorage.removeItem('ocw-internal');}}catch(e){}
+  var _ocwInt=false;try{_ocwInt=localStorage.getItem('ocw-internal')==='1';}catch(e){}
+  if(location.hostname==='openchemworks.com'&&!_ocwInt){gtag('config', 'G-27TQ6F9EE9');}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ubar"><div class="container"><span>HPLC testing laboratory · Davis, California</span><span class="ubar-r"><span>Published prices</span><span>Book online</span><a href="mailto:info@openchemworks.com">info@openchemworks.com</a></span></div></div>
+<header class="topbar" id="topbar">
+  <div class="container">
+    <a class="logo" href="/" aria-label="OpenChemWorks home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0C2340"/><path d="M12 44 H20 C22 44 22.5 41 24 41 C25.5 41 26 44 27.5 44 H31" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44 C33 44 33.6 18 36.5 18 C39.4 18 40 44 42 44" fill="none" stroke="#E8792B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 44 H45.5 C47 44 47.5 36 49.5 36 C51.5 36 52 44 53 44" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="name">Open<em>Chem</em>Works</span><span class="sub">Analytical Laboratory · Davis, California</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span><span class="lbl">Menu</span></button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-services">Services</button><div class="mega" id="m-services"><a href="/services/amino-acid-analysis"><span class="t"><b>Free amino acid analysis</b><span class="d">19 amino acids and ammonia by AQC and HPLC. $150 per sample.</span></span></a><a href="/services/total-amino-acid-analysis"><span class="t"><b>Total amino acids</b><span class="d">Amino acid composition of proteins and powders after acid hydrolysis. $230 per sample.</span></span></a><a href="/services/creatine-testing"><span class="t"><b>Creatine testing</b><span class="d">Powders, capsules &amp; drinks $120; gummies &amp; chews $180 (incl. recovery).</span></span></a><a href="/services/supplement-lot-testing"><span class="t"><b>Supplement lot testing</b><span class="d">Every production or ingredient lot. $125 per sample at 15+ a month.</span></span></a><a href="/services/bioreactor-amino-acid-monitoring"><span class="t"><b>Bioreactor run package</b><span class="d">Up to 24 time points from one run, one trend chart. $1,990 per run.</span></span></a><a href="/services/method-development"><span class="t"><b>Custom HPLC methods</b><span class="d">Other compounds and matrices: email feasibility check first, then a documented method.</span></span></a><a href="/services/contract-manufacturers"><span class="t"><b>For CDMOs and contract labs</b><span class="d">Client projects and overflow work at published prices.</span></span></a><a href="/services/sample-submission"><span class="t"><b>How to send samples</b><span class="d">Volumes, containers, labeling and shipping.</span></span></a><div class="foot"><span>Prices on every page · book online</span><a href="/services/">All services →</a></div></div></div>
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-apps">Applications</button><div class="mega mega-icons" id="m-apps"><a href="/applications/cell-culture-media"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L15.0,12.1 L19.7,15.8 L27.3,23.3 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cell culture media</b><span class="d">Glutamine, ammonia, asparagine and essential amino acids in fresh, fed and spent media.</span></span></a><a href="/applications/cell-and-gene-therapy"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L15.0,12.1 L19.7,15.8 L27.3,23.3 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cell and gene therapy</b><span class="d">Spent-media amino acids and ammonia from T-cell, NK, iPSC and HEK293 vector runs.</span></span></a><a href="/applications/fermentation"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L15.0,12.1 L22.6,22.7 L34.6,22.3 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Precision &amp; microbial fermentation</b><span class="d">Free amino acids and ammonia in yeast, fungal and bacterial broths.</span></span></a><a href="/applications/cultivated-meat"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L12.4,10.2 L16.7,18.4 L27.3,19.0 L34.6,18.4 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Cultivated meat</b><span class="d">Spent-media profiles for media cost, recycling and hydrolysate media.</span></span></a><a href="/applications/protein-hydrolysates"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L9.4,8.5 L22.6,10.8 L34.6,7.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Protein hydrolysates &amp; peptones</b><span class="d">Free and total amino acids: lot checks and how much is still in peptides.</span></span></a><a href="/applications/preclinical-microvolume-plasma-urine-ruo"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L8.6,28.4 L9.4,21.7 L15.0,12.1 L15.8,27.4 L20.1,27.1 L22.6,23.5 L27.3,23.3 L31.2,28.4 L34.6,23.2 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Preclinical plasma &amp; urine (15 uL)</b><span class="d">Serial mouse/rat micro-bleed plasma and urine RUO amino acid profiling.</span></span></a><a href="/applications/label-claims"><span class="mini" aria-hidden="true"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M3.0,29.0 L8.6,11.6 L16.7,22.5 L34.6,20.7 L41.0,29.0" fill="none" stroke="#F6B27A" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="t"><b>Supplements, beverages &amp; pet food</b><span class="d">BCAAs, glutamine, arginine and creatine against the label.</span></span></a><div class="foot"><span>One method per question, every sample type</span><a href="/applications/">All applications →</a></div></div></div>
+      <div class="has-drop"><button class="drop-btn" type="button" aria-expanded="false" aria-controls="m-res" aria-current="true">Resources</button><div class="mega" id="m-res"><a href="/methods/"><span class="t"><b>Methods library</b><span class="d">How the analysis works: derivatization, hydrolysis, sample prep, QC, reading a profile.</span></span></a><a href="/qc/method-verification-and-chromatograms"><span class="t"><b>Method QC &amp; chromatograms</b><span class="d">Measured Agilent 1100 linearity, resolution (Rs), LOQs and standard traces.</span></span></a><a href="/bench-notes/"><span class="t"><b>Bench notes</b><span class="d">Practical HPLC lessons: matrix fouling, standard stability, and QC checks.</span></span></a><a href="/insights/"><span class="t"><b>Guides</b><span class="d">Costs, label checks, spiking tests, method choice and more.</span></span></a><a href="/jobs/"><span class="t"><b>Testing by task</b><span class="d">Start from what you need to find out.</span></span></a><a href="/notes/"><span class="t"><b>Application notes</b><span class="d">Glutamine and ammonia, hydrolysates, cultivated-meat media costs.</span></span></a><a href="/tools"><span class="t"><b>Tools</b><span class="d">Ten calculators: peptide NPC, collagen Hyp, salt-form converter, unit converter, spent-media, overflow, spiking, gummy, plasma QC and cost.</span></span></a><a href="/example-report.pdf"><span class="t"><b>Example report</b><span class="d">What every report includes: results, chromatogram, QC.</span></span></a><div class="foot"><span>Methods pages cite their sources</span><a href="/insights/">All guides →</a></div></div></div>
+      <a href="/pricing">Prices</a>
+      <a href="/about">About</a>
+      <a class="btn btn-orange ob-cta" href="/pricing#order">Price &amp; book<span class="ob-badge" hidden></span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="phero">
+<canvas aria-hidden="true" class="anim" data-anim="quiet" id="heroAnim"></canvas>
+<div class="container">
+<div class="inner">
+<nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a><span class="sep">/</span><a href="/insights/">Guides</a><span class="sep">/</span><span aria-current="page">Biostimulant Free vs. Total AAs &amp; NH3 Drift</span></nav>
+<span class="kicker">Insights · Ag Biostimulants &amp; Hydrolysate Dataset (CC BY 4.0)</span>
+<h1>Biostimulant Free vs. Total Amino Acids, Ammonia Drift &amp; Source Fingerprinting</h1>
+<div class="meta-row"><span>Published December 6, 2026</span><span>Literature Dataset + CSV</span><span>OpenChemWorks Laboratory</span></div>
+</div>
+</div>
+</section>
+<section class="section art-sec"><div class="container art-grid">
+<aside class="art-rail"><nav aria-label="On this page" class="toc2"><b>On this page</b><ol><li><a href="#short-answer">The short answer</a></li><li><a href="#n-gap">Why %N overstates amino acids</a></li><li><a href="#nh3-drift">Fish hydrolysate NH3 &amp; Gln drift</a></li><li><a href="#hyp-source">Hyp, Gly &amp; Pro source markers</a></li><li><a href="#hplc-workflow">HPLC workflow &amp; scope limits</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#methods-sources">Methods and sources</a></li></ol></nav><div class="rail-cta"><b>Biostimulant Lot QC ($150 / $230)</b><p>Free AA + NH3 (AA-1 $150 liquid, +$30 solids) or Total AA-T ($230 liquid). 24h COA Audit $195.</p><a class="btn btn-orange" data-cta-slot="rail_biostim_service" href="/applications/agricultural-biostimulants-amino-acid-fertilizers">View biostimulant service</a></div></aside>
+<div class="art-main"><article class="prose">
+<details class="mtoc"><summary>On this page</summary><ol><li><a href="#short-answer">The short answer</a></li><li><a href="#n-gap">Why %N overstates amino acids</a></li><li><a href="#nh3-drift">Fish hydrolysate NH3 &amp; Gln drift</a></li><li><a href="#hyp-source">Hyp, Gly &amp; Pro source markers</a></li><li><a href="#hplc-workflow">HPLC workflow &amp; scope limits</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#methods-sources">Methods and sources</a></li></ol></details>
+<p class="updated"><strong>Published December 6, 2026. Grounded in peer-reviewed agronomic and food-chemistry literature (Lardos et al. 2023; Perez-Aguilar et al. 2026; Meidell et al. 2024; Cristea et al. 2024; Colla et al. 2017) and OpenChemWorks AQC-HPLC specifications.</strong></p>
+
+<div class="summary-box" id="short-answer"><h2>The short answer</h2>
+<ul>
+<li><strong>Guaranteed-analysis %N x 6.25 misses non-amino nitrogen:</strong> Across commercial animal and plant protein hydrolysate biostimulants, true amino acids account for only <strong>27% to 68.5% of total nitrogen</strong>. The balance sits in ammonium salts, nitrate, urea, non-protein amines, or synthetic free glycine (18.66% N, inflating apparent protein by +16.6% per unit N).</li>
+<li><strong>Acid-silaged &amp; cold-stored fish hydrolysates drift into ammonia:</strong> Holding raw fish viscera at 4 C for 3 days before acid silaging raises hydrolysate TVB-N by <strong>+36%</strong> (131.1 to 178.6 mg/100 g), while acidic pH &lt; 4 processing strips up to <strong>97% of free glutamine</strong> into free glutamate plus free NH3.</li>
+<li><strong>6 M HCl hydrolysis alone blinds you to intact free Gln and Asn:</strong> Because total hydrolysis (<code>AA-T</code>, $230 liquid) converts Gln to Glu and Asn to Asp while destroying Trp, pairing unhydrolyzed <code>AA-1</code> ($150 liquid, +$30 solids) with <code>AA-T</code> isolates unbound L-amino acids, free NH3, and total peptide-bound reserves.</li>
+<li><strong>Hydroxyproline (Hyp) separates fish/collagen from keratin and soy:</strong> Collagen-rich hydrolysates carry 8.04% to 9.48% Hyp and 20.31% to 24.85% Gly, compared with 0.00% Hyp in feather keratin or plant soy/kelp blends.</li>
+</ul>
+<p><a class="btn btn-orange" data-cta-slot="biostim_guide_csv" href="/datasets/biostimulant-protein-hydrolysate-aa-benchmarks.csv">Download 15-Row Benchmark CSV</a> <a class="btn btn-outline-blue" data-cta-slot="biostim_guide_coa" href="/services/coa-analytical-data-audit">24h Supplier COA Audit ($195)</a> <a class="btn btn-outline-blue" data-cta-slot="biostim_guide_quote" href="/applications/agricultural-biostimulants-amino-acid-fertilizers">Ag Biostimulant Testing</a></p>
+</div>
+
+<h2 id="n-gap">1. Why %N x 6.25 overstates amino acids in liquid fertilizers</h2>
+<p>Specialty-crop formulators, California Organic Input Material (OIM) registrants, and liquid hydrolysate buyers frequently evaluate bulk lots from Kjeldahl or Dumas Total Nitrogen (<code>%N</code>) multiplied by 6.25. Two peer-reviewed benchmarks show how sharply direct amino acid chromatography diverges from crude nitrogen:</p>
+<ul>
+<li><strong>27% to 68.5% AA share of total nitrogen (Lardos et al. 2023):</strong> Synthesizing commercial animal- and plant-derived protein hydrolysates, true amino acids account for 27% to 68.5% of total N, with individual amino acids spanning 2% to 18% of product mass. Inorganic ammonium, nitrate, urea, and free synthetic glycine (18.66% N vs. ~16% assumed by 6.25) fill the gap.</li>
+<li><strong>RD 1009/2019 quantitative regulatory split (Perez-Aguilar et al. 2026):</strong> Profiling two enzymatic biostimulants by standardized AA chromatography showed a mixed keratin/non-collagenous lot at 6.12% Total N, 0.52% Ammonia N (8.5% of total N), <strong>34.82% Total AAs</strong>, and <strong>11.42% Free AAs</strong> (32.8% free fraction), versus a collagen-rich stream at 7.29% Total N, 0.56% Ammonia N (7.7% of total N), <strong>52.39% Total AAs</strong>, and <strong>16.97% Free AAs</strong> (32.4% free fraction).</li>
+</ul>
+
+<div class="table-wrap" style="min-width:0;max-width:100%"><table><thead><tr><th>Hydrolysate / Benchmark Stream</th><th>Total %N</th><th>Ammonia N (%)</th><th>Total AA (%)</th><th>Free AA (%)</th><th>Primary Source</th></tr></thead><tbody>
+<tr><td>Commercial Protein Hydrolysates (cross-study)</td><td>Varies</td><td>Variable NPN</td><td>27.0% to 68.5% of Total N</td><td>Varies</td><td>Lardos et al. (2023)</td></tr>
+<tr><td>Mixed Keratin / Non-Collagenous Enzymatic Lot</td><td>6.12 +/- 0.24%</td><td>0.52 +/- 0.04%</td><td>34.82 +/- 1.95%</td><td>11.42 +/- 1.03% (32.8%)</td><td>Perez-Aguilar et al. (2026)</td></tr>
+<tr><td>Collagen-Rich Enzymatic Lot</td><td>7.29 +/- 0.24%</td><td>0.56 +/- 0.06%</td><td>52.39 +/- 2.11%</td><td>16.97 +/- 0.98% (32.4%)</td><td>Perez-Aguilar et al. (2026)</td></tr>
+<tr><td>Fish Viscera Hydrolysate VL-S (Day 0 -> Day 3, 4 C)</td><td>79.8% -> 74.7% (N x 6.25)</td><td>TVB-N 131.1 -> 178.6 mg/100 g</td><td>Hydrolysate matrix</td><td>137.5 -> 177.7 mg/g</td><td>Meidell et al. (2024)</td></tr>
+</tbody></table></div>
+
+<figure class="viz">
+<p class="viz-title">Where label nitrogen sits: Total Amino Acids vs. non-amino nitrogen &amp; feedstock marker share</p>
+<p class="viz-sub">Published enzymatic biostimulant mass composition (Perez-Aguilar et al. 2026) and amino-acid share of total nitrogen (Lardos et al. 2023).</p>
+<div class="vbars">
+<div class="vb-row"><div class="vb-head"><span class="vb-name">AA Share of Total N across Commercial Hydrolysates (range)</span><span class="vb-val">27.0% to 68.5%</span></div><div class="vb-track"><div class="vb-fill hl" style="--w:68.5%;transition-delay:0ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">Collagen Enzymatic Stream: Total AA vs. Free AA (% w/w)</span><span class="vb-val">52.4% total / 17.0% free</span></div><div class="vb-track"><div class="vb-fill hl" style="--w:52.4%;transition-delay:80ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">Mixed Keratin Stream: Total AA vs. Free AA (% w/w)</span><span class="vb-val">34.8% total / 11.4% free</span></div><div class="vb-track"><div class="vb-fill" style="--w:34.8%;transition-delay:160ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">Collagen Hydrolysates Hydroxyproline (Hyp % of total AAs)</span><span class="vb-val">8.04% to 9.48%</span></div><div class="vb-track"><div class="vb-fill hl" style="--w:24.0%;transition-delay:240ms"></div></div></div>
+<div class="vb-row"><div class="vb-head"><span class="vb-name">Feather Keratin Hydrolysate Hydroxyproline (Hyp % of total AAs)</span><span class="vb-val">0.00% Hyp (8.20% Cys)</span></div><div class="vb-track"><div class="vb-fill" style="--w:1.5%;transition-delay:320ms"></div></div></div>
+<div class="vb-axis"><span>0%</span><span>35%</span><span>70%+</span></div>
+</div>
+<figcaption>Figure 1: Crude nitrogen cannot distinguish active free or peptide-bound amino acids from ammonium salts or synthetic glycine, nor can it separate collagen from keratin or soy. Cross-check supplier claims with our <a href="/tools/protein-amino-spiking-checker">Nitrogen Inflation Calculator</a>.</figcaption>
+</figure>
+
+<h2 id="nh3-drift">2. Cold-fermented fish hydrolysate drift: free Gln loss vs. NH3 spike</h2>
+<p>Liquid marine fish hydrolysates and cold-fermented fish brews face a specific storage and acidity trap quantified by Meidell et al. (2024) on saithe (<em>Pollachius virens</em>) viscera held at 4 C for 0 to 3 days before pH 3.8 formic-acid silaging:</p>
+<ul>
+<li><strong>Ammonia rises while trimethylamine stays flat:</strong> Raw viscera Total Volatile Basic Nitrogen (TVB-N) jumped +69% from 49.2 to 83.2 mg/100 g over 3 days at 4 C, and dried hydrolysates climbed +36% from 131.1 to 178.6 mg/100 g. Because TMA stayed flat, the volatile nitrogen surge came from <strong>ammonia (NH3)</strong> released by amide deamidation, including up to <strong>97% loss of free glutamine</strong> under acidic silaging (pH &lt; 4).</li>
+<li><strong>Why free Gln vs. Glu matters for plant performance:</strong> In Lardos et al. (2023) sole-N bioassays, 5 mM L-glutamine matched nitrate growth, whereas L-glutamate or L-alanine alone reduced leaf area by 52%. Because <code>6 M HCl</code> total hydrolysis converts all Gln to Glu + NH3 and Asn to Asp + NH3, running <code>AA-T</code> alone erases the distinction between intact free Gln/Asn and acid-degraded hydrolysate.</li>
+<li><strong>High-salt phytotoxicity risk:</strong> Harsh mineral-acid hydrolysis (HCl or H2SO4 above 121 C; Colla et al. 2017) destroys Trp, Cys, Ser, and Thr, racemizes L-isomers to D-amino acids, and leaves residual salts. Cristea et al. (2024) found concentrated hydrolysate gels (3% to 10%) collapsed pepper relative root growth to 19.52% and 2.68% compared with 149.46% stimulation at 1% dilution.</li>
+</ul>
+
+<h2 id="hyp-source">3. Hydroxyproline (Hyp) &amp; Gly/Pro ratios verify feedstock identity</h2>
+<p>California Food and Agricultural Code (FAC Sections 14513, 14555.5, 14681) and CDFA Organic Input Material (OIM) guidelines require accurate source derivation statements on biostimulant labels (for example, fish protein hydrolysate vs. soy protein hydrolysate). Cristea et al. (2024) provide clean amino acid benchmarks separating connective-tissue/fish streams from feather keratin and plant proteins:</p>
+
+<div class="table-wrap" style="min-width:0;max-width:100%"><table><thead><tr><th>Feedstock Marker (% of Total AAs)</th><th>Collagen / Fish Connective Hydrolysates</th><th>Keratin / Feather Hydrolysate</th><th>Diagnostic HPLC Signal</th></tr></thead><tbody>
+<tr><td><strong>Hydroxyproline (Hyp)</strong></td><td><strong>8.04% to 9.48%</strong></td><td><strong>0.00%</strong></td><td><code>AA-T + Hyp</code> ($250-$280 + $30 solids) confirms animal connective/fish presence</td></tr>
+<tr><td><strong>Glycine (Gly)</strong></td><td>20.31% to 24.85%</td><td>7.11%</td><td>Paired <code>AA-1</code> ($150) flags synthetic free glycine spiking vs. peptide-bound Gly</td></tr>
+<tr><td><strong>Proline (Pro)</strong></td><td>14.84% to 15.23%</td><td>7.55%</td><td>AQC derivatizes secondary imino rings (Pro and Hyp), unlike OPA-only methods</td></tr>
+<tr><td><strong>Glutamate + Glutamine (Glx) &amp; Cys</strong></td><td>10.08% to 10.70% Glx</td><td>16.95% Glx; 8.20% Cys</td><td>Elevated Glx + Cys with zero Hyp points to keratin or plant blends</td></tr>
+</tbody></table></div>
+
+<h2 id="hplc-workflow">4. How OpenChemWorks HPLC resolves biostimulant lots &amp; scope limits</h2>
+<p>OpenChemWorks operates an automated AQC pre-column derivatization HPLC workflow in Davis, CA supporting R&amp;D, supplier qualification, and pre-registration QC (<strong>non-ISO 17025 / non-GLP / non-CDFA registration sign-off</strong>):</p>
+<ul>
+<li><strong><code>AA-1</code> Free Amino Acids + Free NH3 ($150 liquid; +$30 PREP-1 dry soluble powders; Pack 10 $1,250; Standing 15 $125/sample):</strong> Quantifies 19 free amino acids plus baseline-separated free ammonia (<code>NH3</code>) without acid hydrolysis, preserving labile free Gln, Asn, and Trp. Concentrated high-salt liquid fertilizers are serially diluted into the linear AQC regime (&lt;= 2 mM total amines) and gated on &gt;= 70% unreacted AMQ reagent-excess verification so salts do not suppress recovery.</li>
+<li><strong><code>AA-T</code> Total Hydrolyzed Amino Acids ($230 liquid; +$30 PREP-1 solids; once 6 M HCl validation completes):</strong> Measures 16 acid-stable residues after 6 M HCl hydrolysis (110 C, 24 h) to compute the true <strong>Free-to-Total AA Ratio (AA-1 / AA-T)</strong> and amino acid mass vs. label %N. Honest caveats: 6 M HCl destroys tryptophan, converts Asn/Gln to Asp/Glu, requires separate <code>AA-3</code> oxidation for cysteine/cystine, and standard AQC reports total L+D chemical peaks rather than chiral D/L separation.</li>
+<li><strong><code>AA-T + Hyp</code> Feedstock Authenticity ($250-$280 + $30 PREP-1 solids; Hyp standard on hand, pending 1-injection mapping):</strong> Adds hydroxyproline to separate fish/collagen inputs from soy, kelp, or feather keratin.</li>
+<li><strong><code>P1C-2</code> 24h COA Analytical Data Audit ($195 single COA; $75 credited toward HPLC testing within 14 days):</strong> Zero-shipping stoichiometric audit checking vendor COAs for %N x 6.25 inflation, free glycine spiking, and ammonium-salt over-reporting before purchasing bulk drums.</li>
+</ul>
+
+<h2 id="faq">Frequently asked questions</h2>
+<details><summary>How much of guaranteed-analysis %N in a protein hydrolysate biostimulant is actually amino acids?</summary><p>Across published commercial animal and plant protein hydrolysate benchmarks (Lardos et al. 2023; Perez-Aguilar et al. 2026), true amino acids represent only 27% to 68.5% of total Kjeldahl or Dumas nitrogen. The remaining nitrogen comes from ammonium salts, nitrate, urea, non-protein amines, or free synthetic glycine (18.66% N).</p></details>
+<details><summary>Why does cold-stored or acid-silaged fish hydrolysate lose free glutamine while ammonia and glutamate rise?</summary><p>In Meidell et al. (2024), holding raw saithe viscera at 4 C for 3 days before pH 3.8 silaging raised hydrolysate TVB-N +36% (131.1 to 178.6 mg/100 g) via ammonia accumulation while TMA stayed flat. Under pH &lt; 4 silaging, up to 97% of free glutamine deamidates into free glutamate plus ammonia (NH3).</p></details>
+<details><summary>Why can 6 M HCl total amino acid analysis (AA-T) not measure free glutamine or asparagine on its own?</summary><p>Standard 6 M HCl hydrolysis (110 C, 24 h) quantitatively converts glutamine to glutamate + NH3 and asparagine to aspartate + NH3, and destroys tryptophan. Pairing an unhydrolyzed AA-1 free amino acid run ($150 liquid) with AA-T ($230 liquid) separates intact free Gln, Asn, Trp, and free NH3 from bound total residues.</p></details>
+<details><summary>How does hydroxyproline (Hyp) distinguish fish/collagen hydrolysates from feather keratin or soy inputs?</summary><p>In Cristea et al. (2024), collagen-derived hydrolysates carry 8.04% to 9.48% Hyp, 20.31% to 24.85% Gly, and 14.84% to 15.23% Pro, whereas keratin hydrolysate contains 0.00% Hyp alongside 7.11% Gly, 7.55% Pro, and elevated Cys/Glu/Leu. Plant soy and kelp hydrolysates likewise lack Hyp.</p></details>
+
+<h2 id="methods-sources">Methods and sources</h2>
+<ul>
+<li>OpenChemWorks <a href="/applications/agricultural-biostimulants-amino-acid-fertilizers">Agricultural Biostimulants &amp; Liquid Organic Fertilizer Testing</a>, <a href="/applications/protein-hydrolysates">Protein Hydrolysates &amp; Peptones</a>, and <a href="/qc/method-verification-and-chromatograms">Method QC &amp; Chromatograms</a>.</li>
+<li>Lardos M, et al. (2023), <em>Frontiers in Plant Science</em> 14:1281495 (<a href="https://doi.org/10.3389/fpls.2023.1281495" rel="noopener" target="_blank">DOI 10.3389/fpls.2023.1281495</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10839965/" rel="noopener" target="_blank">PMC10839965</a>).</li>
+<li>Perez-Aguilar H, et al. (2026), <em>Molecules</em> 31(18):3213 (<a href="https://doi.org/10.3390/molecules31183213" rel="noopener" target="_blank">DOI 10.3390/molecules31183213</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13609197/" rel="noopener" target="_blank">PMC13609197</a>).</li>
+<li>Meidell LS, et al. (2024), <em>Foods</em> 13(13):2133 (<a href="https://doi.org/10.3390/foods13132133" rel="noopener" target="_blank">DOI 10.3390/foods13132133</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11241758/" rel="noopener" target="_blank">PMC11241758</a>).</li>
+<li>Cristea S, et al. (2024), <em>Gels</em> 10(1):75 (<a href="https://doi.org/10.3390/gels10010075" rel="noopener" target="_blank">DOI 10.3390/gels10010075</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10815242/" rel="noopener" target="_blank">PMC10815242</a>).</li>
+<li>Colla G, et al. (2017), <em>Frontiers in Plant Science</em> 8:2202 (<a href="https://doi.org/10.3389/fpls.2017.02202" rel="noopener" target="_blank">DOI 10.3389/fpls.2017.02202</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5744479/" rel="noopener" target="_blank">PMC5744479</a>).</li>
+</ul>
+
+<p class="review-line">OpenChemWorks Laboratory &middot; Reviewed by the OpenChemWorks laboratory &middot; Published December 6, 2026</p>
+</article></div></div></section>
+<section class="section band tight">
+<div class="container">
+<div class="section-title" style="margin-bottom:1.6rem"><h2>Related tools and testing services</h2></div>
+<div class="tiles">
+<a class="tile plain" href="/applications/agricultural-biostimulants-amino-acid-fertilizers"><span class="body"><span class="eyebrow">AA-1 &amp; AA-T</span><h3>Ag Biostimulant Testing</h3><p>Free vs. total amino acids &amp; NH3 ($150/$230 + $30 solids) for fish, soy, kelp &amp; feather lots.</p><span class="go">Explore &rarr;</span></span></a>
+<a class="tile plain" href="/tools/protein-amino-spiking-checker"><span class="body"><span class="eyebrow">Calculator</span><h3>%N x 6.25 Spiking Checker</h3><p>Audit how ammonium salts or free glycine distort guaranteed-analysis nitrogen claims.</p><span class="go">Calculate &rarr;</span></span></a>
+<a class="tile plain" href="/insights/collagen-species-ratio-and-bone-broth-spiking"><span class="body"><span class="eyebrow">Hyp Marker</span><h3>Collagen Hyp &amp; Gly/Pro Ratios</h3><p>Separate marine/fish vs. bovine connective ratios and expose free-glycine spiking.</p><span class="go">Read &rarr;</span></span></a>
+<a class="tile plain" href="/services/coa-analytical-data-audit"><span class="body"><span class="eyebrow">Zero Shipping · 24h</span><h3>24h COA Analytical Audit ($195)</h3><p>Audit supplier hydrolysate COAs before ordering drums ($75 credited toward HPLC testing).</p><span class="go">Audit &rarr;</span></span></a>
+</div>
+</div>
+</section>
+<section class="cta-band">
+<div class="container">
+<div class="cta-copy"><span class="kicker">Biostimulant &amp; Hydrolysate QC · Davis, CA</span><h2>Separate true amino acids from ammonia drift in 3 to 5 business days</h2><p>Send liquid fish, soy, or kelp hydrolysates ($0 prep) or soluble powders (+$30 PREP-1) for raw chromatograms, free NH3, and g/100 g composition.</p></div>
+<div class="cta-side">
+<ul class="cta-prices"><li><span>AA-1 Free AAs + NH3</span><b>$150</b></li><li><span>AA-T Total AAs</span><b>$230</b></li><li><span>24h COA Audit (no ship)</span><b>$195</b></li></ul>
+<div class="actions"><a class="btn btn-orange" data-cta-slot="cta_band_biostim_quote" href="mailto:info@openchemworks.com?subject=Ag%20Biostimulant%20Amino%20Acid%20Testing%20Quote">Email biostimulant sample list</a><a class="btn btn-outline-white" href="/pricing">Full price list</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="ft3">
+  <div class="container">
+    <div class="f-brand">
+      <a class="logo logo-inv" href="/" aria-label="OpenChemWorks home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0C2340"/><path d="M12 44 H20 C22 44 22.5 41 24 41 C25.5 41 26 44 27.5 44 H31" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44 C33 44 33.6 18 36.5 18 C39.4 18 40 44 42 44" fill="none" stroke="#E8792B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 44 H45.5 C47 44 47.5 36 49.5 36 C51.5 36 52 44 53 44" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="name">Open<em>Chem</em>Works</span><span class="sub">Analytical Laboratory · Davis, California</span></span>
+    </a>
+      <p>Independent analytical testing laboratory. Amino acids, creatine and custom HPLC methods, with published prices and online booking.</p>
+      <p><a href="mailto:info@openchemworks.com">info@openchemworks.com</a><br>720 Olive Drive Suite G, Davis, CA 95616</p>
+      <p class="f-cta"><a class="btn btn-orange" href="/pricing#order">Price &amp; book samples</a></p>
+    </div>
+    <div><h2>Services</h2><ul><li><a href="/services/amino-acid-analysis">Free amino acid analysis</a></li><li><a href="/services/total-amino-acid-analysis">Total amino acids</a></li><li><a href="/services/creatine-testing">Creatine testing</a></li><li><a href="/services/method-development">Custom HPLC methods</a></li><li><a href="/services/contract-manufacturers">For CDMOs and contract labs</a></li><li><a href="/services/sample-submission">How to send samples</a></li><li><a href="/pricing">Prices and order builder</a></li></ul></div>
+    <div><h2>Applications</h2><ul><li><a href="/applications/cell-culture-media">Cell culture media</a></li><li><a href="/applications/cell-and-gene-therapy">Cell and gene therapy</a></li><li><a href="/applications/fermentation">Precision &amp; microbial fermentation</a></li><li><a href="/applications/cultivated-meat">Cultivated meat</a></li><li><a href="/applications/protein-hydrolysates">Protein hydrolysates &amp; peptones</a></li><li><a href="/applications/agricultural-biostimulants-amino-acid-fertilizers">Ag biostimulants &amp; fertilizers</a></li><li><a href="/applications/label-claims">Supplements, beverages &amp; pet food</a></li></ul></div>
+    <div><h2>Resources</h2><ul><li><a href="/methods/">Methods library</a></li><li><a href="/qc/method-verification-and-chromatograms">Method QC &amp; chromatograms</a></li><li><a href="/analytes/">Analytes reference</a></li><li><a href="/insights/">Guides</a></li><li><a href="/jobs/">Testing by task</a></li><li><a href="/notes/">Application notes</a></li><li><a href="/example-report.pdf">Example report</a></li><li><a href="/openchemworks-sample-sheet.xlsx">Sample sheet (Excel)</a></li><li><a href="/about">About</a> · <a href="/privacy">Privacy</a></li></ul></div>
+    <div class="legal">
+      <span>Analytical services for research, development and process monitoring.</span>
+      <span><a href="/services/overnight-amino-acid-analysis">Overnight turnaround available, with expedited service on request.</a></span>
+      <span>© 2026 OpenChemWorks · Chromatogram animations are illustrative. Photography via Pexels; Agilent HPLC photograph by Nick Birse, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons (cropped)</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=20261203a" defer></script>
+<script src="/assets/anim.js?v=20261009a" defer></script>
+<script src="/assets/consent.js" defer></script>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>
