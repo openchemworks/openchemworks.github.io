@@ -191,6 +191,8 @@
   function ctaSlot(el) {
     if (!el || !el.closest) { return 'body'; }
     if (el.closest('header, .ubar')) { return 'header'; }
+    if (el.closest('.run-strip')) { return 'run_strip'; }
+    if (el.closest('.calc-cta')) { return 'calculator'; }
     if (el.closest('.hx, .phero')) { return 'hero'; }
     if (el.closest('.cta-band')) { return 'cta_band'; }
     if (el.closest('footer')) { return 'footer'; }

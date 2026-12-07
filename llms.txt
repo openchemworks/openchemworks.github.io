@@ -58,6 +58,7 @@ For the complete machine-readable specification, panel pricing table, calculator
 - Plasma ex vivo drift & deproteinization recovery (15 uL RUO): https://openchemworks.com/insights/plasma-ex-vivo-artifacts-deproteinization - Why 2-hour whole-blood delays shift Gln/Glu and how 10 kDa UF vs SSA biases bound tryptophan recovery.
 - Urine normalization traps & high-salt AQC buffering (RUO): https://openchemworks.com/insights/urine-normalization-high-salt-aqc - Creatinine vs osmolality vs specific gravity bias under muscle/creatine shifts plus borate buffer AQC pH limits.
 - Tools hub: https://openchemworks.com/tools
+- Supplement testing cost calculator (cost per lot and per year at published prices, and what standing rates save): https://openchemworks.com/tools/supplement-testing-cost-calculator
 - Net Peptide Content (NPC) & TFA counter-ion mass-balance calculator (free-base MW, stoichiometric TFA/acetate ceiling, AAA anchoring): https://openchemworks.com/tools/net-peptide-content-tfa-calculator
 - Collagen hydroxyproline (Hyp) authenticity & glycine-spiking calculator (bovine vs marine ratios, whey/soy dilution): https://openchemworks.com/tools/collagen-hydroxyproline-authenticity-checker
 - Supplement salt-form, hydration & assay converter (HCl, monohydrate, citrulline malate 1:1/2:1, AAKG, NALT, NAC): https://openchemworks.com/tools/salt-form-amino-acid-converter
