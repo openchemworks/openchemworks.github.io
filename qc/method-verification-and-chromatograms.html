@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://openchemworks.com/"}, {"@type": "ListItem", "position": 2, "name": "Methods", "item": "https://openchemworks.com/methods/"}, {"@type": "ListItem", "position": 3, "name": "Method verification & chromatograms"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Method Verification, Reference Chromatograms and Agilent 1100 QC Benchmarks", "url": "https://openchemworks.com/qc/method-verification-and-chromatograms", "description": "Measured chromatographic resolution (Rs), calibration linearity (r^2), limits of quantitation (LOQ), and reference standard traces from OpenChemWorks Davis, CA Agilent 1100 DAD/FLD systems.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Organization", "@id": "https://openchemworks.com/#org", "name": "OpenChemWorks", "url": "https://openchemworks.com/"}, "publisher": {"@type": "Organization", "@id": "https://openchemworks.com/#org", "name": "OpenChemWorks", "url": "https://openchemworks.com/", "logo": "https://openchemworks.com/apple-touch-icon.png"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are the chromatograms shown on this page from real instrument runs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every chromatogram, retention time, resolution figure, calibration curve, and noise value on this page is measured directly from reference standard injections on OpenChemWorks' Agilent 1100 DAD/FLD hardware in Davis, California. Customer sample data is never published."}}, {"@type": "Question", "name": "How do you separate asparagine and serine in plasma or spent media?", "acceptedAnswer": {"@type": "Answer", "text": "On our neutral-buffer method (OCW_3X50_P048HF4), critical pairs resolve at Rs ≥ 1.55 (Gly/Gln 1.59, Gln/His 1.55) while Ser and Asn co-elute. A paired second injection from the exact same derivatized vial under low-pH formic conditions (OCW_3X50_P048SA39T55) separates Asn (5.41 min) from Ser (5.71 min) at Rs = 2.24."}}, {"@type": "Question", "name": "How do you verify creatine vs. creatinine identity in degraded supplements?", "acceptedAnswer": {"@type": "Answer", "text": "On Hypercarb PGC (OCW_PGC_CRE03NF), creatine (~1.09 min) and creatinine (~1.85 min) separate at Rs = 4.8 (α = 2.56) with dual-wavelength UV confirmation: the 230/210 nm absorbance ratio is 0.03 for creatine versus 0.59 for creatinine."}}, {"@type": "Question", "name": "Is OpenChemWorks ISO/IEC 17025 accredited?", "acceptedAnswer": {"@type": "Answer", "text": "No. OpenChemWorks is not yet ISO/IEC 17025, GLP, or GMP accredited. All services support R&D, bioprocess monitoring, and pre-compliance screening, and every customer report ships with full batch calibration, check standards, blanks, and sample chromatograms."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are the chromatograms shown on this page from real instrument runs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every chromatogram, retention time, resolution figure, calibration curve, and noise value on this page is measured directly from reference standard injections on OpenChemWorks' Agilent 1100 DAD/FLD hardware in Davis, California. Customer sample data is never published."}}, {"@type": "Question", "name": "How do you separate asparagine and serine in plasma or spent media?", "acceptedAnswer": {"@type": "Answer", "text": "On our neutral-buffer AQC gradient, critical pairs resolve at Rs ≥ 1.55 (Gly/Gln 1.59, Gln/His 1.55) while Ser and Asn co-elute. A paired second injection from the exact same derivatized vial under our low-pH gradient condition separates Asn (5.41 min) from Ser (5.71 min) at Rs = 2.24."}}, {"@type": "Question", "name": "How do you verify creatine vs. creatinine identity in degraded supplements?", "acceptedAnswer": {"@type": "Answer", "text": "On porous graphitic carbon (PGC HPLC-UV), creatine and creatinine separate at Rs = 4.8 (α = 2.56) with dual-wavelength UV confirmation: the 230/210 nm absorbance ratio is 0.03 for creatine versus 0.59 for creatinine."}}, {"@type": "Question", "name": "Is OpenChemWorks ISO/IEC 17025 accredited?", "acceptedAnswer": {"@type": "Answer", "text": "No. OpenChemWorks is not yet ISO/IEC 17025, GLP, or GMP accredited. All services support R&D, bioprocess monitoring, and pre-compliance screening, and every customer report ships with full batch calibration, check standards, blanks, and sample chromatograms."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -92,54 +92,54 @@
 <details class="mtoc"><summary>On this page</summary><ol><li><a href="#overview">Measured benchmarks</a></li><li><a href="#aqc-panel">AQC 18-analyte separation</a></li><li><a href="#plasma-dual">20-AA dual-condition plasma</a></li><li><a href="#pgc-creatine">PGC creatine &amp; creatinine</a></li><li><a href="#hardware-qc">Hardware &amp; batch QC</a></li><li><a href="#limits">Scope &amp; honest gaps</a></li><li><a href="#faq">FAQ</a></li></ol></details>
 
 <div class="summary-box" id="overview"><b>Verification summary (measured instrument data)</b>
-<p>Every sample report from OpenChemWorks includes sample chromatograms, batch calibration, reagent blanks, and internal or spike-recovery QC. Below are the exact measured verification figures from our in-house Agilent 1100 DAD/FLD methods (<code>OCW_3X50_R010D</code>, <code>R013DF05</code>, <code>P048HF4 + SA39T55</code>, and <code>OCW_PGC_CRE03NF</code>).</p></div>
+<p>Every sample report from OpenChemWorks includes sample chromatograms, batch calibration, reagent blanks, and internal or spike-recovery QC. Below are verified chromatographic performance benchmarks from our in-house Agilent 1100 DAD/FLD methods (<code>AA-1</code> AQC panel, dual-condition 20-AA plasma, and <code>CR-1G</code> PGC creatine/creatinine).</p></div>
 
 <div class="qc-kpis">
-<div class="qc-kpi"><b>r&sup2; &ge; 0.9987</b><span>L-Glu 5-level calibration (9.77–156 uM; OCWS030 fit 0.9998, ICH LOQ 19.2 uM)</span></div>
+<div class="qc-kpi"><b>r&sup2; &ge; 0.9987</b><span>L-Glu 5-level calibration (9.77–156 uM; r&sup2; 0.9998 on QC check, ICH LOQ 19.2 uM)</span></div>
 <div class="qc-kpi accent"><b>Rs = 4.80</b><span>Creatine vs. creatinine on PGC (&alpha; = 2.56; 230/210 nm verified)</span></div>
-<div class="qc-kpi"><b>Rs = 2.24</b><span>Plasma Asn (5.41) / Ser (5.71 min) on P048SA39T55</span></div>
+<div class="qc-kpi"><b>Rs = 2.24</b><span>Plasma Asn (5.41) / Ser (5.71 min) under paired low-pH gradient</span></div>
 <div class="qc-kpi"><b>0.009 mAU</b><span>Baseline RMS noise (UV 254/4 nm; S/N LOQ 4.4 uM)</span></div>
 </div>
 
-<h2 id="aqc-panel">1. AQC Amino Acid Separation (<code>OCW_3X50_R010D</code> &amp; <code>R013DF05</code>)</h2>
-<p>Amino acids are derivatized pre-column with 6-aminoquinolyl-N-hydroxysuccinimidyl carbamate (AQC) in borate buffer (pH 8.8, 10 min at 55 C), diluted 5x with water (50x total dilution across reaction + water quench), and separated on a 3.0 x 50 mm 2.7 um superficially porous C18 column (Poroshell 120 EC-C18) at 55 C.</p>
+<h2 id="aqc-panel">1. AQC Amino Acid Separation (Standard &amp; Full-Profile Modes)</h2>
+<p>Amino acids are derivatized pre-column with 6-aminoquinolyl-N-hydroxysuccinimidyl carbamate (AQC) in alkaline borate buffer and separated by reversed-phase superficially porous C18 UHPLC/HPLC.</p>
 
 <figure class="qc-fig">
-<img src="/img/qc/aqc-pierce-18aa-standard.png" alt="Agilent 1100 DAD 254 nm reference chromatogram of 78 uM Pierce H amino acid standard by OCW_3X50_R010D" width="2070" height="1224">
-<figcaption><strong>Figure 1.</strong> Real Agilent 1100 UV 254 nm chromatogram of 78 uM Pierce Amino Acid Standard H (5 uL injection) on <code>OCW_3X50_R010D</code> (14.8 min cycle). Every peak is cleanly resolved except partial Gly/His (valley 0.62) and Val/Met (valley 0.53), which drop to 0.39 and 0.34 under our full-profile gradient <code>OCW_3X50_R013DF05</code>.</figcaption>
+<img src="/img/qc/aqc-pierce-18aa-standard.png" alt="Agilent 1100 DAD 254 nm reference chromatogram of 78 uM Pierce H amino acid standard" width="2070" height="1224">
+<figcaption><strong>Figure 1.</strong> Real Agilent 1100 UV 254 nm chromatogram of 78 uM Pierce Amino Acid Standard H. Key adjacent pairs (Gly/His valley 0.62 -> 0.39; Val/Met valley 0.53 -> 0.34) sharpen further under our full-profile AQC gradient.</figcaption>
 </figure>
 
 <figure class="qc-fig">
 <img src="/img/qc/method-verification-summary.png" alt="L-Glutamate calibration curve and critical-pair chromatographic resolution chart" width="2070" height="828">
-<figcaption><strong>Figure 2.</strong> (A) Measured L-glutamate 5-level calibration across 9.77 to 156 uM (Pierce H standard series, <code>OCWS030</code>, DAD 254 nm, ICH residual LOQ 19.2 uM, S/N LOQ 4.4 uM). (B) Measured baseline resolution (Rs) across key critical pairs on <code>R010D</code>, <code>R010DF05</code>, dual-condition plasma <code>HF4+SA39</code>, and Hypercarb PGC.</figcaption>
+<figcaption><strong>Figure 2.</strong> (A) Measured L-glutamate 5-level calibration across 9.77 to 156 uM (Pierce H standard series, DAD 254 nm, ICH residual LOQ 19.2 uM, S/N LOQ 4.4 uM). (B) Measured baseline resolution (Rs) across key critical pairs across our validated AQC, dual-condition plasma, and PGC creatine protocols.</figcaption>
 </figure>
 
-<h3>Measured retention times (<code>OCW_3X50_R010D</code>, 55 C, 0.8 mL/min)</h3>
+<h3>Measured retention times (Standard AQC Gradient)</h3>
 <div class="table-wrap"><table><thead><tr><th>Elution #</th><th>Analyte</th><th>tR (min)</th><th>Key Adjacent Resolution / Valley</th></tr></thead><tbody>
 <tr><td>1</td><td>Aspartic acid (Asp)</td><td>3.76</td><td>Baseline (Rs &gt; 2.5 to Ser)</td></tr>
 <tr><td>2</td><td>Serine (Ser)</td><td>4.16</td><td>Ser / Glu Rs = 1.85 to 1.89</td></tr>
 <tr><td>3</td><td>Glutamic acid (Glu)</td><td>4.32</td><td>Glu / Gly gap 0.30 min; ICH LOQ 19.2 uM</td></tr>
-<tr><td>4 / 5 / 6</td><td>Glycine / Histidine / Ammonia</td><td>4.63 / 4.70 / 4.83</td><td>Gly/His valley 0.62 (0.39 on R013DF05); His/NH3 valley 0.09</td></tr>
+<tr><td>4 / 5 / 6</td><td>Glycine / Histidine / Ammonia</td><td>4.63 / 4.70 / 4.83</td><td>Gly/His valley 0.62 (0.39 full-profile); His/NH3 valley 0.09</td></tr>
 <tr><td>7 / 8 / 9 / 10</td><td>Arg / Thr / Ala / Pro</td><td>5.50 / 5.89 / 6.14 / 6.76</td><td>Thr/reagent Rs 1.85; Reagent/Ala Rs 1.1 to 1.4; Pro baseline</td></tr>
-<tr><td>11 / 12</td><td>Cystine (Cys2) / Tyrosine</td><td>7.34 / 7.45</td><td>Cys2 / Tyr Rs = 2.34 to 2.42 (2.95 on R010DF05)</td></tr>
-<tr><td>13 / 14</td><td>Valine / Methionine</td><td>7.69 / 7.73</td><td>Val/Met valley 0.53 (0.33 on R010DF05 / 0.34 R013DF05)</td></tr>
+<tr><td>11 / 12</td><td>Cystine (Cys2) / Tyrosine</td><td>7.34 / 7.45</td><td>Cys2 / Tyr Rs = 2.34 to 2.42 (2.95 full-profile)</td></tr>
+<tr><td>13 / 14</td><td>Valine / Methionine</td><td>7.69 / 7.73</td><td>Val/Met valley 0.53 (0.33–0.34 full-profile)</td></tr>
 <tr><td>15 / 16 / 17 / 18</td><td>Lys / Ile / Leu / Phe</td><td>8.23 / 8.36 / 8.44 / 8.54</td><td>Lys/Ile Rs 2.50; Ile/Leu Rs 1.72; Leu/Phe Rs 1.96</td></tr>
 </tbody></table></div>
 
-<h2 id="plasma-dual">2. Dual-Condition 20-AA Separation (<code>P048HF4</code> + <code>P048SA39T55</code>)</h2>
+<h2 id="plasma-dual">2. Dual-Condition 20-AA Separation (Plasma &amp; Spent Media)</h2>
 <p>In spent media and research plasma (<a href="/applications/preclinical-microvolume-plasma-urine-ruo">15 uL RUO plasma &amp; urine profiling</a>), neutral gradients commonly co-elute serine with asparagine or glycine with glutamine, while single low-pH gradients suffer an unknown plasma interference directly under low-pH serine.</p>
 <ul>
-<li><strong>Injection 1 (<code>OCW_3X50_P048HF4</code>, ~16 min):</strong> Resolves every critical physiological pair at <strong>Rs &ge; 1.55</strong> (Gly/Gln Rs 1.59; Gln/His Rs 1.55; Ile/Leu/Phe/Trp all &ge; 1.56), while reporting <code>(Ser + Asn)</code> cleanly together.</li>
-<li><strong>Injection 2 (<code>OCW_3X50_P048SA39T55</code>, pH ~3.96 segment, ~18 min):</strong> Injected from the exact same derivatized vial. Separates <strong>Asn (5.41 min) cleanly from Ser (5.71 min) at Rs = 2.24</strong> so true Asn and true Ser <code>= HF4(Ser+Asn) - Asn</code> are both bias-free.</li>
-<li><strong>Protein hydrolysates (<code>AA-T</code>, 6 M HCl):</strong> Acid hydrolysis converts Asn to Asp and Gln to Glu, eliminating the only merged pair on <code>HF4</code>.</li>
+<li><strong>Injection 1 (Neutral-buffer AQC condition):</strong> Resolves every critical physiological pair at <strong>Rs &ge; 1.55</strong> (Gly/Gln Rs 1.59; Gln/His Rs 1.55; Ile/Leu/Phe/Trp all &ge; 1.56), while reporting <code>(Ser + Asn)</code> cleanly together.</li>
+<li><strong>Injection 2 (Paired low-pH AQC condition):</strong> Injected from the exact same derivatized vial. Separates <strong>Asn (5.41 min) cleanly from Ser (5.71 min) at Rs = 2.24</strong> so true Asn and true Ser are both bias-free.</li>
+<li><strong>Protein hydrolysates (<code>AA-T</code>, 6 M HCl):</strong> Acid hydrolysis converts Asn to Asp and Gln to Glu, eliminating the only merged pair.</li>
 </ul>
 
-<h2 id="pgc-creatine">3. PGC Creatine &amp; Creatinine Verification (<code>OCW_PGC_CRE03NF</code>)</h2>
-<p>For dietary supplements, RTDs, and <a href="/services/creatine-testing">creatine gummies (CR-1G, $180)</a>, neutral aqueous extraction prevents in-prep acid cyclization, and porous graphitic carbon (Hypercarb PGC 50 x 2.1 mm, 3% ACN + 0.05% TFA, 0.3 mL/min, 30 C) separates polar creatine from its cyclized degradant creatinine in 5 minutes.</p>
+<h2 id="pgc-creatine">3. PGC Creatine &amp; Creatinine Verification (<code>CR-1G</code> / <code>CR-1</code>)</h2>
+<p>For dietary supplements, RTDs, and <a href="/services/creatine-testing">creatine gummies (CR-1G, $180)</a>, neutral aqueous extraction prevents in-prep acid cyclization, and calibrated porous graphitic carbon (PGC) chromatography separates polar creatine from its cyclized degradant creatinine in ~5 minutes.</p>
 
 <figure class="qc-fig">
 <img src="/img/qc/pgc-creatine-creatinine-standard.png" alt="Agilent 1100 PGC HPLC dual-wavelength chromatogram separating creatine and creatinine at Rs 4.8" width="1890" height="1044">
-<figcaption><strong>Figure 3.</strong> Real Agilent 1100 DAD dual-wavelength trace of heated creatine standard on <code>OCW_PGC_CRE03NF</code>. Creatine (1.09 min, 230/210 ratio 0.03) and creatinine (1.85 min, 230/210 ratio 0.59) achieve Rs = 4.8 (&alpha; = 2.56, precision 2.2% RSD).</figcaption>
+<figcaption><strong>Figure 3.</strong> Real Agilent 1100 DAD dual-wavelength trace of heated creatine standard on our validated PGC protocol. Creatine (230/210 ratio 0.03) and creatinine (230/210 ratio 0.59) achieve Rs = 4.8 (&alpha; = 2.56, precision 2.2% RSD).</figcaption>
 </figure>
 
 <ul>
@@ -158,15 +158,15 @@
 
 <h2 id="limits">5. Scope, Method Caveats &amp; Honest Limits</h2>
 <ul>
-<li><strong>Norleucine internal standard boundary:</strong> On <code>OCW_3X50_R010D</code>, norleucine (8.522 min) co-elutes with phenylalanine (8.535 min); Nle is used as an internal standard only in Phe-free matrices (such as free glutamate/MSG checks), while full-panel runs rely on bracketed external calibration and matrix spikes.</li>
+<li><strong>Norleucine internal standard boundary:</strong> In our standard AQC run, norleucine co-elutes with phenylalanine; Nle is used as an internal standard only in Phe-free matrices (such as free glutamate/MSG checks), while full-panel runs rely on bracketed external calibration and matrix spikes.</li>
 <li><strong>Hydrolysis caveats (<code>AA-T</code>):</strong> Standard 6 M HCl hydrolysis destroys tryptophan and alters cysteine/cystine; asparagine and glutamine convert to aspartate and glutamate (<code>Asx</code>/<code>Glx</code>).</li>
 <li><strong>Accreditation status:</strong> OpenChemWorks is an independent R&amp;D, bioprocess, and pre-compliance screening laboratory (<strong>not yet ISO/IEC 17025, GLP, GMP, or CLIA accredited</strong>).</li>
 </ul>
 
 <h2 id="faq">FAQ</h2>
 <details><summary>Are the chromatograms shown on this page from real instrument runs?</summary><p>Yes. Every chromatogram, retention time, resolution figure, calibration curve, and noise value on this page is measured directly from reference standard injections on OpenChemWorks' Agilent 1100 DAD/FLD hardware in Davis, California. Customer sample data is never published.</p></details>
-<details><summary>How do you separate asparagine and serine in plasma or spent media?</summary><p>On our neutral-buffer method (<code>OCW_3X50_P048HF4</code>), critical pairs resolve at Rs &ge; 1.55 (Gly/Gln 1.59, Gln/His 1.55) while Ser and Asn co-elute. A paired second injection from the exact same derivatized vial under low-pH formic conditions (<code>OCW_3X50_P048SA39T55</code>) separates Asn (5.41 min) from Ser (5.71 min) at Rs = 2.24.</p></details>
-<details><summary>How do you verify creatine vs. creatinine identity in degraded supplements?</summary><p>On Hypercarb PGC (<code>OCW_PGC_CRE03NF</code>), creatine (~1.09 min) and creatinine (~1.85 min) separate at Rs = 4.8 (&alpha; = 2.56) with dual-wavelength UV confirmation: the 230/210 nm absorbance ratio is 0.03 for creatine versus 0.59 for creatinine.</p></details>
+<details><summary>How do you separate asparagine and serine in plasma or spent media?</summary><p>On our neutral-buffer AQC gradient, critical pairs resolve at Rs &ge; 1.55 (Gly/Gln 1.59, Gln/His 1.55) while Ser and Asn co-elute. A paired second injection from the exact same derivatized vial under our low-pH gradient condition separates Asn (5.41 min) from Ser (5.71 min) at Rs = 2.24.</p></details>
+<details><summary>How do you verify creatine vs. creatinine identity in degraded supplements?</summary><p>On porous graphitic carbon (PGC HPLC-UV), creatine and creatinine separate at Rs = 4.8 (&alpha; = 2.56) with dual-wavelength UV confirmation: the 230/210 nm absorbance ratio is 0.03 for creatine versus 0.59 for creatinine.</p></details>
 <details><summary>Is OpenChemWorks ISO/IEC 17025 accredited?</summary><p>No. OpenChemWorks is not yet ISO/IEC 17025, GLP, or GMP accredited. All services support R&amp;D, bioprocess monitoring, and pre-compliance screening, and every customer report ships with full batch calibration, check standards, blanks, and sample chromatograms.</p></details>
 <p class="review-line">OpenChemWorks Laboratory · Measured Agilent 1100 reference QC data · Updated December 1, 2026</p>
 </article></div></div></section>

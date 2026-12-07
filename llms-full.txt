@@ -34,7 +34,7 @@
 
 ## Lab Proof & Method Verification (`https://openchemworks.com/qc/method-verification-and-chromatograms`)
 
-- Verified Agilent 1100 DAD/FLD standard benchmarks (`OCW_3X50_R010D` Glu $r^2=0.9987$ / ICH LOQ `19.2 uM` / baseline noise `0.009 mAU RMS`; `P048HF4 + P048SA39T55` plasma `Asn/Ser Rs=2.24`; `OCW_PGC_CRE03NF` creatine/creatinine `Rs=4.8`, `230/210` confirmed).
+- Verified Agilent 1100 DAD/FLD standard benchmarks (AQC L-Glu calibration $r^2=0.9987$ / ICH LOQ `19.2 uM` / baseline noise `0.009 mAU RMS`; dual-condition plasma `Asn/Ser Rs=2.24`; PGC creatine/creatinine `Rs=4.8`, `230/210` confirmed).
 
 ## Services & Commercial Hubs
 
