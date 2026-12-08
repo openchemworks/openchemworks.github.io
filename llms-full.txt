@@ -31,6 +31,7 @@
 | `SLEEP-PANEL` | Early-Access Sleep & Calm 4-Active Panel | Melatonin, L-Theanine, GABA, 5-HTP in gummies, capsules, powders & drops (Early-Access Onboarding: Reserve First Batch) | **$260 panel** (`$180` gummy / `$150` powder) | https://openchemworks.com/services/sleep-calm-gummy-testing |
 | `ENERGY-PANEL` | Early-Access Energy & Pre-Workout Multiplex | Caffeine, Taurine, Beta-Alanine, L-Theanine, Vitamin B3, Vitamin B6 (Early-Access Onboarding: Reserve First Batch) | **$260 multiplex** (`$150` powder-RTD / `$180` gummy) | https://openchemworks.com/services/energy-preworkout-testing |
 | `ALA-5 / PROPYL-GALLATE` | Early-Access 5-ALA & Propyl Gallate | 5-Aminolevulinic Acid (`5-ALA`) or Propyl Gallate quantitation by HPLC (Early-Access Onboarding: Reserve First Batch) | **$180/sample** | https://openchemworks.com/services/5-ala-specialty-actives-testing |
+| `CRO-COHORT-RUO` | Nutrition Trial & Study CRO Bioanalysis + CTM | Exploratory `15 uL` RUO human & animal plasma/urine cohorts (`20+` AA, creatine/creatinine, taurine; `5-10d` batch CSV) + CTM potency/stability (`15%-25%` tiers; non-CLIA, non-GLP, non-ISO 17025) | **$99/sample** (`100+`) · **$125/sample** (`30-99`) · **$180/$480** CTM | https://openchemworks.com/services/nutrition-clinical-trial-cro-testing |
 | `MD-0 / MD-1` | Custom HPLC methods | Email feasibility check, fixed-price method development (`MD-1`), routine per-sample pricing (`MD-2`) | **Email check; fixed project quote** | https://openchemworks.com/services/method-development |
 
 ---
