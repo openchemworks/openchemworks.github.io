@@ -1,6 +1,6 @@
 # OpenChemWorks - Full Analytical Laboratory Reference
 
-> Independent HPLC analytical testing laboratory in Davis, California (`720 Olive Drive Suite G, Davis, CA 95616`, email `info@openchemworks.com`, URL `https://openchemworks.com/`). Specializes in free and total amino acid analysis by AQC derivatization HPLC, creatine and creatinine quantitation by PGC HPLC-UV, bioreactor spent-media profiling, supplement label-claim verification, and custom HPLC method development.
+> Fast, independent small-molecule HPLC laboratory in Davis, California (`720 Olive Drive Suite G, Davis, CA 95616`, email `info@openchemworks.com`, URL `https://openchemworks.com/`). Covers five pillars: Supplements & Gummies (Creatine & Creatinine live, plus Early-Access Sleep & Calm and Energy/Pre-Workout panels), Amino Acids & Collagen (free AA, protein spiking, 6 M HCl total AA + hydroxyproline), Blood / Plasma & Urine (`15 uL` RUO), Bioprocess Spent Media (`20+` AA timecourses & modeling), and Specialty Small Molecules & Lab Overflow (Early-Access `5-ALA` & Propyl Gallate, plus `6 M HCl` overflow). No intake forms required; same-day box arrival photo included.
 
 **Core Operating Facts:**
 - **Published Prices & Online Booking:** Every routine panel has a published per-sample price at `https://openchemworks.com/pricing`. Online minimum order is `$180` (`$250-$300` for custom quoted orders).
@@ -28,6 +28,9 @@
 | `PLAN-1` | Monthly standing order | `30+` `AA-1` samples/month on a 6-month plan; priority scheduling; invoiced monthly | **$99/sample** (`$2,970/month` at 30) | https://openchemworks.com/pricing#plan-1 |
 | `PREP-1` | Dry solids/powders prep | Analytical weighing, dissolution/extraction, and filtration (`$0` for clear liquids) | **+$30/sample** | https://openchemworks.com/pricing#prep-1 |
 | `PREP-2` | New-matrix qualification | One-time spike-recovery check per non-gummy complex formulation (waived at 20+ samples; included in `CR-1G`) | **$200/assay** | https://openchemworks.com/pricing#prep-2 |
+| `SLEEP-PANEL` | Early-Access Sleep & Calm 4-Active Panel | Melatonin, L-Theanine, GABA, 5-HTP in gummies, capsules, powders & drops (Early-Access Onboarding: Reserve First Batch) | **$260 panel** (`$180` gummy / `$150` powder) | https://openchemworks.com/services/sleep-calm-gummy-testing |
+| `ENERGY-PANEL` | Early-Access Energy & Pre-Workout Multiplex | Caffeine, Taurine, Beta-Alanine, L-Theanine, Vitamin B3, Vitamin B6 (Early-Access Onboarding: Reserve First Batch) | **$260 multiplex** (`$150` powder-RTD / `$180` gummy) | https://openchemworks.com/services/energy-preworkout-testing |
+| `ALA-5 / PROPYL-GALLATE` | Early-Access 5-ALA & Propyl Gallate | 5-Aminolevulinic Acid (`5-ALA`) or Propyl Gallate quantitation by HPLC (Early-Access Onboarding: Reserve First Batch) | **$180/sample** | https://openchemworks.com/services/5-ala-specialty-actives-testing |
 | `MD-0 / MD-1` | Custom HPLC methods | Email feasibility check, fixed-price method development (`MD-1`), routine per-sample pricing (`MD-2`) | **Email check; fixed project quote** | https://openchemworks.com/services/method-development |
 
 ---
