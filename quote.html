@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261203a">
+<link rel="stylesheet" href="/assets/site.css?v=20261209b">
 <link rel="alternate" type="application/rss+xml" title="OpenChemWorks: methods, notes and guides" href="/feed.xml">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-27TQ6F9EE9"></script>
@@ -40,7 +40,10 @@
 
   try{var _q=location.search;if(_q.indexOf('ocw_internal=1')>-1){localStorage.setItem('ocw-internal','1');}else if(_q.indexOf('ocw_internal=0')>-1){localStorage.removeItem('ocw-internal');}}catch(e){}
   var _ocwInt=false;try{_ocwInt=localStorage.getItem('ocw-internal')==='1';}catch(e){}
-  if(location.hostname==='openchemworks.com'&&!_ocwInt){gtag('config', 'G-27TQ6F9EE9');}
+  var _ocwPg=(function(p){p=String(p||'').toLowerCase();var r=[['qc_proof',/^\/qc/],['bench_notes',/^\/bench-notes/],['cdmo',/contract-manufacturers|lab-overflow|cleanup-overflow|subcontract|analyzer-vs-send-out|method-development/],['bioprocess',/cell-culture|spent-media|fermentation|cell-and-gene|cultivated-meat|cell-free|bioreactor|ammonia-cell|^\/notes|peptones|ammonia-glutamine|depletion-atlas|overflow|\/analytes\/ammonia|bioprocess-ai/],['supplement_food',/supplement|creatine|protein-content|sports-nutrition|protein-powders|protein-bars|protein-drink|protein-amino-spiking|verify-bcaa|food|sauces|seasoning|pet-food|animal-feed|plant-based|hydrolysates|label|collagen|homemade|nitrogen-math|medical-nutrition|pre-compliance|biostimulants|peptide-net/],['preclinical_geochem',/plasma|urine|sediment-soil-thaa/],['lab_shoppers',/^\/$|^\/index|^\/go|^\/services\/?$|^\/services\/(amino-acid-analysis|total-amino-acid-analysis|accq-tag|overnight|sample-submission|coa-analytical)|^\/pricing|^\/quote|^\/about|choosing-an-amino-acid-analysis|price-index|amino-acid-analysis-cost|amino-acid-testing-cost|accredited-amino-acid|how-much-sample|^\/(insights|applications|jobs|tools)\/?$/],['method_learners',/^\/methods|choosing-an-amino-acid-method|hydrolysis-losses|reading-a-lab-report|unit-converter/],['curiosity',/^\/analytes|nitrogen-conversion|protein-quality|essential-amino|free-glutamate|free-vs-total|what-does-an-amino-acid-panel/]];for(var i=0;i<r.length;i++){if(r[i][1].test(p))return r[i][0];}return 'other';})(location.pathname);
+  var _ocwExp='';try{var _em=document.querySelector('meta[name="ocw-exp"]');if(_em){_ocwExp=String(_em.getAttribute('content')||'').slice(0,40);}}catch(e){}
+  window._ocwGroup=_ocwPg;window._ocwExp=_ocwExp;
+  if(location.hostname==='openchemworks.com'&&!_ocwInt){var _cfg={page_group:_ocwPg,exp:_ocwExp||'none'};gtag('set',_cfg);gtag('config', 'G-27TQ6F9EE9', _cfg);}
 </script>
 </head>
 <body>
@@ -78,19 +81,14 @@
 <div class="prose" style="max-width:760px;margin-bottom:1.4rem"><h2>What to include</h2><ul><li>The sample type and how many samples you have.</li><li>The date you need results by, and whether you need overnight or expedited service.</li><li>Any special preparation, a new sample type, or the compound you want measured.</li></ul><p>Standard tests are priced on the <a href="/pricing">price list</a> and can be booked online without a quote. Free amino acids are $150, total amino acids $230, creatine powders/drinks $120, and creatine gummies $180 (includes matrix spike recovery); the minimum order is $180.</p></div>
 <form class="quote-form ob-form" novalidate style="max-width:760px;margin-top:0">
 <div class="ob-fields">
-<label>Name<input id="q-name" name="name" type="text" autocomplete="name"></label>
-<label>Work email <i>(required)</i><input id="q-email" name="email" type="email" autocomplete="email" required></label>
-<label>Organization<input id="q-org" name="organization" type="text" autocomplete="organization"></label>
-<label>Sample type<input id="q-type" name="sample_type" type="text" placeholder="e.g. spent media, powder, drink"></label>
-<label>Number of samples<input id="q-count" name="sample_count" type="text" inputmode="numeric"></label>
-<label>Needed-by date<input id="q-date" name="needed_by" type="date"></label>
-<label class="full" style="display:flex;gap:.6rem;align-items:center;font-weight:400"><input id="q-fast" name="overnight" type="checkbox" value="yes" style="width:auto"> I need overnight or expedited results</label>
-<label class="full">Notes<textarea id="q-notes" name="notes" rows="4" placeholder="Anything that helps us quote: sample prep, method, timing."></textarea></label>
+<label>Email *<input id="q-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+<label>Name / Org <i>optional</i><input id="q-name" name="name" type="text" autocomplete="name" placeholder="Alex, Acme Nutrition"></label>
+<label class="full">What are you testing &amp; sample count?<textarea id="q-notes" name="notes" rows="3" placeholder="e.g. Creatine gummies (3 lots), collagen powder, or 10 spent CHO media samples. Note if you need 48-72h rush."></textarea></label>
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
 </div>
-<p class="quote-msg" role="alert" hidden style="color:var(--danger);margin-top:.8rem"></p>
+<p class="quote-msg ob-err" role="alert" hidden></p>
 <div class="ob-submit"><button class="btn btn-orange" type="submit">Request a quote</button></div>
-<p class="ob-fine">Prefer email? Write to <a href="mailto:info@openchemworks.com">info@openchemworks.com</a>. Prices for the standard tests are on the <a href="/pricing">price list</a>.</p>
+<p class="ob-fine">Prefer email? Write to <a href="mailto:info@openchemworks.com">info@openchemworks.com</a>. Prices for standard tests are on the <a href="/pricing">price list</a> ($180 minimum).</p>
 </form>
 </div></section>
 <script>
@@ -115,15 +113,10 @@
     form.parentNode.replaceChild(done, form);
   }
   function details() {
-    return 'Org: ' + val('organization') +
-      ' | Sample type: ' + val('sample_type') +
-      ' | Samples: ' + val('sample_count') +
-      ' | Needed by: ' + val('needed_by') +
-      ' | Overnight: ' + (form.elements.overnight && form.elements.overnight.checked ? 'yes' : 'no') +
-      ' | Notes: ' + val('notes');
+    return 'What testing & count: ' + val('notes');
   }
   function mailtoFallback() {
-    var body = 'Name: ' + val('name') + '\nEmail: ' + val('email') + '\n' + details().split(' | ').join('\n');
+    var body = 'Name / Org: ' + val('name') + '\nEmail: ' + val('email') + '\n' + details();
     window.location.href = 'mailto:info@openchemworks.com?subject=' + encodeURIComponent('Quote request') +
       '&body=' + encodeURIComponent(body);
   }
@@ -133,7 +126,7 @@
     if (val('website')) { thanks(); return; }
     var email = val('email');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      showError('Please enter a valid work email so we can reply.');
+      showError('Please enter a valid email address so we can reply.');
       form.elements.email.focus();
       return;
     }
@@ -143,8 +136,8 @@
     params.append('entry.1173069997', details());
     params.append('entry.820294829', location.href);
     params.append('entry.1499992690', 'quote');
+    try { window.ocwTrack && window.ocwTrack('quote_submit', {page_group:'quote'}); } catch (err) {}
     fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: params }).then(function () {
-      try { if (typeof window.gtag === 'function') window.gtag('event', 'quote_submit'); } catch (err) {}
       thanks();
     }).catch(function () {
       showError('We could not send the form. Opening an email to info@openchemworks.com instead.');
@@ -175,7 +168,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=20261209a" defer></script>
+<script src="/assets/site.js?v=20261209b" defer></script>
 <script src="/assets/anim.js?v=20261009a" defer></script>
 <script src="/assets/consent.js" defer></script>
 <script src="/assets/track.js" defer></script>

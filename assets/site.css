@@ -1941,6 +1941,8 @@ table.guide td a { font-weight: 600; }
   box-shadow: 0 0 0 4px rgba(192, 57, 43, .1);
   animation: shake .35s;
 }
+.ob-err { color: var(--danger); font-size: .9rem; font-weight: 600; margin-top: .75rem; }
+.ob-err[hidden] { display: none; }
 @keyframes shake {
   25% { transform: translateX(-4px); }
   75% { transform: translateX(4px); }
@@ -4311,3 +4313,77 @@ table.guide td a { font-weight: 600; }
 .rband-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .rband-note { margin-top: 1.1rem; font-size: .95rem; color: var(--text-2); }
 @media (max-width: 700px) { .rband-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Stealth-safe Trust Guarantee bar */
+.trust-strip {
+  background: var(--wash);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+}
+.trust-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem 1.25rem;
+}
+.trust-list li {
+  display: grid;
+  gap: .15rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  border-radius: var(--r);
+  padding: .75rem .95rem;
+  font-size: .9rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.trust-list li strong {
+  color: var(--navy);
+  font-size: .92rem;
+  font-family: var(--head);
+}
+@media (max-width: 768px) {
+  .trust-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 1-screen mobile-first /go funnel */
+.go-hero.phero { padding-block: 1.35rem 1.2rem; }
+.go-hero h1 { font-size: clamp(1.45rem, 2.7vw, 2.05rem); }
+.go-hero .lead { margin-top: .4rem; font-size: .95rem; }
+.go-main.section { padding-block: 1.35rem 1.8rem; }
+.go-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .9rem;
+  margin-bottom: 1.25rem;
+}
+.go-cards .tile .body { padding: 1.05rem 1.1rem; gap: .4rem; }
+.go-cards .tile h2 { font-size: 1.05rem; color: var(--navy); }
+.go-cards .tile p { font-size: .9rem; }
+.go-micro {
+  background: var(--band);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  border-radius: var(--r);
+  padding: 1rem 1.2rem;
+  display: grid;
+  gap: .65rem;
+}
+.go-micro-hd h2 { font-size: 1.08rem; color: var(--navy); }
+.go-micro-hd p { font-size: .9rem; color: var(--text-2); margin-top: .15rem; }
+.go-links-row {
+  margin-top: 1rem;
+  font-size: .86rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .9rem;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .go-cards { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .go-hero.phero { padding-block: 1rem .95rem; }
+}

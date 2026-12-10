@@ -64,7 +64,7 @@
       ['bioprocess', /cell-culture|spent-media|fermentation|cell-and-gene|cultivated-meat|cell-free|bioreactor|ammonia-cell|^\/notes|peptones|ammonia-glutamine|depletion-atlas|overflow|\/analytes\/ammonia|bioprocess-ai/],
       ['supplement_food', /supplement|creatine|protein-content|sports-nutrition|protein-powders|protein-bars|protein-drink|protein-amino-spiking|verify-bcaa|food|sauces|seasoning|pet-food|animal-feed|plant-based|hydrolysates|label|collagen|homemade|nitrogen-math|medical-nutrition|pre-compliance|biostimulants|peptide-net/],
       ['preclinical_geochem', /plasma|urine|sediment-soil-thaa/],
-      ['lab_shoppers', /^\/$|^\/index|^\/services\/?$|^\/services\/(amino-acid-analysis|total-amino-acid-analysis|accq-tag|overnight|sample-submission|coa-analytical)|^\/pricing|^\/quote|^\/about|choosing-an-amino-acid-analysis|price-index|amino-acid-analysis-cost|amino-acid-testing-cost|accredited-amino-acid|how-much-sample|^\/(insights|applications|jobs|tools)\/?$/],
+      ['lab_shoppers', /^\/$|^\/index|^\/go|^\/services\/?$|^\/services\/(amino-acid-analysis|total-amino-acid-analysis|accq-tag|overnight|sample-submission|coa-analytical)|^\/pricing|^\/quote|^\/about|choosing-an-amino-acid-analysis|price-index|amino-acid-analysis-cost|amino-acid-testing-cost|accredited-amino-acid|how-much-sample|^\/(insights|applications|jobs|tools)\/?$/],
       ['method_learners', /^\/methods|choosing-an-amino-acid-method|hydrolysis-losses|reading-a-lab-report|unit-converter/],
       ['curiosity', /^\/analytes|nitrogen-conversion|protein-quality|essential-amino|free-glutamate|free-vs-total|what-does-an-amino-acid-panel/]
     ];
@@ -128,8 +128,8 @@
       if (!isProd() || isInternal()) { return; }
       if (typeof window.gtag === 'function') {
         params = params || {};
-        params.page_group = group;
-        if (exp) { params.exp = exp; }
+        if (!params.page_group) { params.page_group = group; }
+        params.exp = exp || 'none';
         if (HIGH_INTENT[name]) {
           params.landing_page = entryInfo.landing_page;
           params.entry_group = entryInfo.entry_group;
@@ -148,7 +148,7 @@
 
   try {
     if (isProd() && !isInternal() && typeof window.gtag === 'function') {
-      window.gtag('set', { page_group: group });
+      window.gtag('set', { page_group: group, exp: exp || 'none' });
     }
   } catch (e) {}
 

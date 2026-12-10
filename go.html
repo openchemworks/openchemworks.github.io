@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261203a">
+<link rel="stylesheet" href="/assets/site.css?v=20261209b">
 <link rel="alternate" type="application/rss+xml" title="OpenChemWorks: methods, notes and guides" href="/feed.xml">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-27TQ6F9EE9"></script>
@@ -39,7 +39,10 @@
   gtag('js', new Date());
   try{var _q=location.search;if(_q.indexOf('ocw_internal=1')>-1){localStorage.setItem('ocw-internal','1');}else if(_q.indexOf('ocw_internal=0')>-1){localStorage.removeItem('ocw-internal');}}catch(e){}
   var _ocwInt=false;try{_ocwInt=localStorage.getItem('ocw-internal')==='1';}catch(e){}
-  if(location.hostname==='openchemworks.com'&&!_ocwInt){gtag('config', 'G-27TQ6F9EE9');}
+  var _ocwPg=(function(p){p=String(p||'').toLowerCase();var r=[['qc_proof',/^\/qc/],['bench_notes',/^\/bench-notes/],['cdmo',/contract-manufacturers|lab-overflow|cleanup-overflow|subcontract|analyzer-vs-send-out|method-development/],['bioprocess',/cell-culture|spent-media|fermentation|cell-and-gene|cultivated-meat|cell-free|bioreactor|ammonia-cell|^\/notes|peptones|ammonia-glutamine|depletion-atlas|overflow|\/analytes\/ammonia|bioprocess-ai/],['supplement_food',/supplement|creatine|protein-content|sports-nutrition|protein-powders|protein-bars|protein-drink|protein-amino-spiking|verify-bcaa|food|sauces|seasoning|pet-food|animal-feed|plant-based|hydrolysates|label|collagen|homemade|nitrogen-math|medical-nutrition|pre-compliance|biostimulants|peptide-net/],['preclinical_geochem',/plasma|urine|sediment-soil-thaa/],['lab_shoppers',/^\/$|^\/index|^\/go|^\/services\/?$|^\/services\/(amino-acid-analysis|total-amino-acid-analysis|accq-tag|overnight|sample-submission|coa-analytical)|^\/pricing|^\/quote|^\/about|choosing-an-amino-acid-analysis|price-index|amino-acid-analysis-cost|amino-acid-testing-cost|accredited-amino-acid|how-much-sample|^\/(insights|applications|jobs|tools)\/?$/],['method_learners',/^\/methods|choosing-an-amino-acid-method|hydrolysis-losses|reading-a-lab-report|unit-converter/],['curiosity',/^\/analytes|nitrogen-conversion|protein-quality|essential-amino|free-glutamate|free-vs-total|what-does-an-amino-acid-panel/]];for(var i=0;i<r.length;i++){if(r[i][1].test(p))return r[i][0];}return 'other';})(location.pathname);
+  var _ocwExp='';try{var _em=document.querySelector('meta[name="ocw-exp"]');if(_em){_ocwExp=String(_em.getAttribute('content')||'').slice(0,40);}}catch(e){}
+  window._ocwGroup=_ocwPg;window._ocwExp=_ocwExp;
+  if(location.hostname==='openchemworks.com'&&!_ocwInt){var _cfg={page_group:_ocwPg,exp:_ocwExp||'none'};gtag('set',_cfg);gtag('config', 'G-27TQ6F9EE9', _cfg);}
 </script>
 </head>
 <body>
@@ -63,172 +66,73 @@
   </div>
 </header>
 <main id="main">
-<section class="phero">
+<section class="phero go-hero">
   <canvas class="anim" id="heroAnim" data-anim="quiet" aria-hidden="true"></canvas>
   <div class="container">
     <div class="inner">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span aria-current="page">Quick Links</span></nav>
-      <span class="kicker">From Our Videos &amp; Posts · Davis, CA</span>
-      <h1>OpenChemWorks Quick Links</h1>
-      <p class="lead">Grab our open HPLC datasets, free chemistry calculators, COA verification demo, or book sample testing with transparent published pricing.</p>
-      <div class="actions">
-        <a class="btn btn-orange" data-cta-slot="go_hero_book" href="/pricing#order">Book Sample Testing</a>
-        <a class="btn btn-outline-white" data-cta-slot="go_hero_csv" href="/insights/pantry-umami-sauce-amino-acid-dataset">Get 4-Sauce HPLC Dataset</a>
-      </div>
+      <span class="kicker">OpenChemWorks HPLC Lab · Davis, CA</span>
+      <h1>Test Samples, Audit a COA, or Open Our Lab Tools</h1>
+      <p class="lead">PhD-led analytical HPLC in 3 to 5 business days (non-ISO 17025 R&amp;D screening). $0 due to ship, invoiced only after your same-day box arrival photo.</p>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section go-main">
   <div class="container">
-    <div class="section-title">
-      <h2>Featured from recent videos &amp; studies</h2>
-      <p>Everything we discuss in Shorts, Reels, TikTok, and X threads links straight to verified raw numbers and free calculators.</p>
-    </div>
-    <div class="tiles">
-      <a class="tile plain" data-cta-slot="go_4sauces" href="/insights/pantry-umami-sauce-amino-acid-dataset">
+    <div class="go-cards">
+      <a class="tile plain" data-cta-slot="go_creatine_gummy" href="/pricing?add=CR-1G#order">
         <span class="body">
-          <span class="eyebrow">Dataset &middot; CC BY 4.0</span>
-          <h3>4 Pantry Sauces Tested by Calibrated HPLC</h3>
-          <p>Download the 72-row CSV comparing Regular Soy, Dark Soy, Maggi Seasoning, and Worcestershire across 18 analytes, GABA, and MSG equivalents.</p>
-          <span class="go">Open dataset &amp; CSV &rarr;</span>
-        </span>
-      </a>
-      <a class="tile plain" data-cta-slot="go_creatine_gummy" href="/insights/creatine-gummy-failure-mode-report">
-        <span class="body">
-          <span class="eyebrow">Creatine Gummies &middot; Kinetics</span>
-          <h3>Why Creatine Gummies Fail Before Opening</h3>
-          <p>Read the 2025-2026 audit synthesis, Arrhenius creatinine cyclization math, and interactive degradation overage calculator.</p>
-          <span class="go">Open report &amp; calculator &rarr;</span>
-        </span>
-      </a>
-      <a class="tile plain" data-cta-slot="go_peptide_tfa" href="/applications/peptide-net-content-nootropic-amino-acids">
-        <span class="body">
-          <span class="eyebrow">Peptides &middot; 25% TFA Dark Matter</span>
-          <h3>Peptide Net Content (NPC) vs. UV Purity</h3>
-          <p>See why 98% RP-HPLC UV COAs can still be 25% invisible TFA counterion + water, or request a $195 24-hour COA Analytical Data Audit.</p>
-          <span class="go">Explore NPC &amp; COA audit &rarr;</span>
-        </span>
-      </a>
-      <a class="tile plain" data-cta-slot="go_csv_direct" href="/datasets/pantry-umami-4sauces-2026-12.csv">
-        <span class="body">
-          <span class="eyebrow">Direct File &middot; CSV</span>
-          <h3>Download Pantry Sauce CSV (72 Rows)</h3>
-          <p>Instant download under CC BY 4.0 with mM, mg/100 mL, mg/tbsp, and taste-class breakdowns ready for Python, R, or Excel.</p>
-          <span class="go">Download CSV &rarr;</span>
-        </span>
-      </a>
-      <a class="tile plain" data-cta-slot="go_tools" href="/tools">
-        <span class="body">
-          <span class="eyebrow">Free Calculators &middot; 9 Tools</span>
-          <h3>All OpenChemWorks Calculators</h3>
-          <p>Creatine gummy degradation, salt-form converter, collagen Hyp spiking checker, protein nitrogen spiking, spent media, and unit converters.</p>
-          <span class="go">Launch calculators &rarr;</span>
-        </span>
-      </a>
-      <a class="tile plain" data-cta-slot="go_verify" href="/verify/">
-        <span class="body">
-          <span class="eyebrow">Trust &middot; Verification</span>
-          <h3>Public COA Verification &amp; Demo Lot</h3>
-          <p>See how brands share QR-linked Research Use Only verification pages backed by our chromatograms and QC tables.</p>
-          <span class="go">View verification demo &rarr;</span>
-        </span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="section band tight">
-  <div class="container">
-    <div class="section-title">
-      <h2>Work with OpenChemWorks</h2>
-      <p>Independent analytical HPLC testing in Davis, California. Research Use Only (not ISO/IEC 17025 accredited); 3 to 5 business day standard turnaround.</p>
-    </div>
-    <div class="tiles">
-      <a class="tile plain" data-cta-slot="go_pricing" href="/pricing#order">
-        <span class="body">
-          <span class="eyebrow">Online Order Builder</span>
-          <h3>Published Lab Pricing ($120-$260/sample)</h3>
-          <p>Creatine powders/drinks $120, creatine gummies w/ recovery $180, free amino acids $150, total protein AA-T $230 ($260 solids), $180 min.</p>
-          <span class="go">Price &amp; book samples &rarr;</span>
-        </span>
-      </a>
-      <a class="tile plain" data-cta-slot="go_qc" href="/qc/method-verification-and-chromatograms">
-        <span class="body">
-          <span class="eyebrow">Bench Proof</span>
-          <h3>Method Verification &amp; Real Chromatograms</h3>
-          <p>Inspect Agilent 1100 calibration linearity, resolution (Rs), and real standard traces before shipping your first sample.</p>
-          <span class="go">Inspect QC metrics &rarr;</span>
+          <span class="eyebrow">Live HPLC · Spike Recovery Included</span>
+          <h2>Creatine Gummy Potency &amp; Breakdown - $180</h2>
+          <p>Intact creatine plus creatinine degradation by PGC HPLC-UV. Raw chromatogram and check-standard QC included.</p>
+          <span class="go">Lock pricing &amp; shipping steps &rarr;</span>
         </span>
       </a>
       <a class="tile plain" data-cta-slot="go_coa_audit" href="/services/coa-analytical-data-audit">
         <span class="body">
-          <span class="eyebrow">24h Turnaround · $195</span>
-          <h3>Second-Opinion COA &amp; Data Audit</h3>
-          <p>Zero shipping required. Send a vendor COA, mass-balance question, or bioprocess CSV for a 24h PhD review ($75 credit toward testing).</p>
-          <span class="go">Request COA audit &rarr;</span>
+          <span class="eyebrow">24-Hour Turnaround · 0 Samples Shipped</span>
+          <h2>24-Hour Second-Opinion COA Audit - $195</h2>
+          <p>PhD chemist review of any vendor COA PDF or raw CSV ($75 credited toward confirmatory HPLC within 14 days).</p>
+          <span class="go">Request 24h COA audit &rarr;</span>
+        </span>
+      </a>
+      <a class="tile plain" data-cta-slot="go_tools" href="/tools">
+        <span class="body">
+          <span class="eyebrow">Free Calculators · CC BY 4.0 CSVs</span>
+          <h2>Free Calculators &amp; Open HPLC Datasets</h2>
+          <p>Gummy degradation kinetics, peptide net content, amino-spiking checker, and verified Agilent 1100 bench CSVs.</p>
+          <span class="go">Open calculators &amp; datasets &rarr;</span>
         </span>
       </a>
     </div>
-  </div>
-</section>
 
-<section class="section tight">
-  <div class="container">
-    <div class="section-title">
-      <h2>Follow OpenChemWorks</h2>
-      <p>Official laboratory channels for HPLC breakdowns, open food and supplement datasets, and bench notes.</p>
-    </div>
-    <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
-      <a class="tile plain" data-cta-slot="go_social_youtube" href="https://www.youtube.com/@OpenChemWorks" rel="noopener me" target="_blank">
-        <span class="body">
-          <span class="eyebrow">Video &middot; YouTube</span>
-          <h3>@OpenChemWorks</h3>
-          <p>Calibrated HPLC Shorts, chromatogram breakdowns, and lab explainers.</p>
-          <span class="go">Watch on YouTube &rarr;</span>
-        </span>
-      </a>
-      <a class="tile plain" data-cta-slot="go_social_tiktok" href="https://www.tiktok.com/@openchemworks" rel="noopener me" target="_blank">
-        <span class="body">
-          <span class="eyebrow">Short-Form &middot; TikTok</span>
-          <h3>@openchemworks</h3>
-          <p>60-second food, supplement, and bench chemistry experiments.</p>
-          <span class="go">Follow on TikTok &rarr;</span>
-        </span>
-      </a>
-      <a class="tile plain" data-cta-slot="go_social_instagram" href="https://www.instagram.com/openchemworks/" rel="noopener me" target="_blank">
-        <span class="body">
-          <span class="eyebrow">Reels &middot; Instagram</span>
-          <h3>@openchemworks</h3>
-          <p>Visual chromatograms, data cards, and analytical Reels.</p>
-          <span class="go">Follow on Instagram &rarr;</span>
-        </span>
-      </a>
-      <a class="tile plain" data-cta-slot="go_social_x" href="https://x.com/Openchemworks" rel="noopener me" target="_blank">
-        <span class="body">
-          <span class="eyebrow">Threads &middot; X</span>
-          <h3>@Openchemworks</h3>
-          <p>HPLC data threads, open CSV releases, and mass-balance notes.</p>
-          <span class="go">Follow on X &rarr;</span>
-        </span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="cta-band">
-  <div class="container">
-    <div class="cta-copy">
-      <span class="kicker">OpenChemWorks Laboratory · Davis, CA</span>
-      <h2>Questions about a sample or upcoming test?</h2>
-      <p>Email <a href="mailto:info@openchemworks.com" style="color:#fff;text-decoration:underline">info@openchemworks.com</a> with what you are trying to measure and we will reply with one plain price and sample prep instructions.</p>
-    </div>
-    <div class="cta-side">
-      <div class="actions">
-        <a class="btn btn-orange" data-cta-slot="go_bottom_book" href="/pricing#order">Price &amp; book</a>
-        <a class="btn btn-outline-white" data-cta-slot="go_bottom_pdf" href="/example-report.pdf">Example COA PDF</a>
+    <div class="go-micro">
+      <div class="go-micro-hd">
+        <h2>Email me a sample report &amp; shipping steps</h2>
+        <p>Get our example HPLC chromatogram PDF and plain-English Davis shipping instructions sent straight to your inbox ($0 due today).</p>
       </div>
+      <form class="capture-form" data-segment="go-sample-report" data-subject="Send sample report PDF & shipping steps" data-thanks="Sent! We will email the sample report PDF and Davis shipping steps to {email} shortly. <a href=&quot;/example-report.pdf&quot;>Open Example Report PDF now</a>." novalidate style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:end">
+        <div class="f" style="flex:1 1 230px"><label for="go-email">Email *<input autocomplete="email" id="go-email" name="email" placeholder="you@company.com" required type="email"></label></div>
+        <div class="f" style="flex:1 1 260px"><label for="go-products">What are you testing? <i>optional</i><input id="go-products" name="products" placeholder="e.g. creatine gummies, collagen, spent media" type="text"></label></div>
+        <input aria-hidden="true" autocomplete="off" name="website" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" tabindex="-1" type="text">
+        <div class="f-actions"><button class="btn btn-orange" type="submit">Send report &amp; shipping steps</button></div>
+        <p class="cap-err ob-err" role="alert" hidden style="flex-basis:100%;margin-top:.2rem"></p>
+      </form>
     </div>
+
+    <p class="go-links-row">
+      <span>Direct links:</span>
+      <a href="/pricing">Full price list ($120-$260)</a>
+      <span>·</span>
+      <a href="/example-report.pdf">Example COA PDF</a>
+      <span>·</span>
+      <a href="/qc/method-verification-and-chromatograms">Agilent 1100 QC traces</a>
+      <span>·</span>
+      <a href="/insights/pantry-umami-sauce-amino-acid-dataset">4-Sauce HPLC Dataset</a>
+      <span>·</span>
+      <a href="/verify/">Public COA verification demo</a>
+    </p>
   </div>
 </section>
 </main>
@@ -253,7 +157,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=20261209a" defer></script>
+<script src="/assets/site.js?v=20261209b" defer></script>
 <script src="/assets/anim.js?v=20261009a" defer></script>
 <script src="/assets/consent.js" defer></script>
 <script src="/assets/track.js" defer></script>

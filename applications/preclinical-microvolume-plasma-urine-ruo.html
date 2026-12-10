@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261203a">
+<link rel="stylesheet" href="/assets/site.css?v=20261209b">
 <link rel="alternate" type="application/rss+xml" title="OpenChemWorks: methods, notes and guides" href="/feed.xml">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-27TQ6F9EE9"></script>
@@ -40,7 +40,10 @@
   gtag('js', new Date());
   try{var _q=location.search;if(_q.indexOf('ocw_internal=1')>-1){localStorage.setItem('ocw-internal','1');}else if(_q.indexOf('ocw_internal=0')>-1){localStorage.removeItem('ocw-internal');}}catch(e){}
   var _ocwInt=false;try{_ocwInt=localStorage.getItem('ocw-internal')==='1';}catch(e){}
-  if(location.hostname==='openchemworks.com'&&!_ocwInt){gtag('config', 'G-27TQ6F9EE9');}
+  var _ocwPg=(function(p){p=String(p||'').toLowerCase();var r=[['qc_proof',/^\/qc/],['bench_notes',/^\/bench-notes/],['cdmo',/contract-manufacturers|lab-overflow|cleanup-overflow|subcontract|analyzer-vs-send-out|method-development/],['bioprocess',/cell-culture|spent-media|fermentation|cell-and-gene|cultivated-meat|cell-free|bioreactor|ammonia-cell|^\/notes|peptones|ammonia-glutamine|depletion-atlas|overflow|\/analytes\/ammonia|bioprocess-ai/],['supplement_food',/supplement|creatine|protein-content|sports-nutrition|protein-powders|protein-bars|protein-drink|protein-amino-spiking|verify-bcaa|food|sauces|seasoning|pet-food|animal-feed|plant-based|hydrolysates|label|collagen|homemade|nitrogen-math|medical-nutrition|pre-compliance|biostimulants|peptide-net/],['preclinical_geochem',/plasma|urine|sediment-soil-thaa/],['lab_shoppers',/^\/$|^\/index|^\/go|^\/services\/?$|^\/services\/(amino-acid-analysis|total-amino-acid-analysis|accq-tag|overnight|sample-submission|coa-analytical)|^\/pricing|^\/quote|^\/about|choosing-an-amino-acid-analysis|price-index|amino-acid-analysis-cost|amino-acid-testing-cost|accredited-amino-acid|how-much-sample|^\/(insights|applications|jobs|tools)\/?$/],['method_learners',/^\/methods|choosing-an-amino-acid-method|hydrolysis-losses|reading-a-lab-report|unit-converter/],['curiosity',/^\/analytes|nitrogen-conversion|protein-quality|essential-amino|free-glutamate|free-vs-total|what-does-an-amino-acid-panel/]];for(var i=0;i<r.length;i++){if(r[i][1].test(p))return r[i][0];}return 'other';})(location.pathname);
+  var _ocwExp='';try{var _em=document.querySelector('meta[name="ocw-exp"]');if(_em){_ocwExp=String(_em.getAttribute('content')||'').slice(0,40);}}catch(e){}
+  window._ocwGroup=_ocwPg;window._ocwExp=_ocwExp;
+  if(location.hostname==='openchemworks.com'&&!_ocwInt){var _cfg={page_group:_ocwPg,exp:_ocwExp||'none'};gtag('set',_cfg);gtag('config', 'G-27TQ6F9EE9', _cfg);}
 </script>
 </head>
 <body>
@@ -99,7 +102,7 @@
 <tr><td><strong>AA-1 Free Amino Acids</strong></td><td>15 uL plasma/serum/urine input; free AAs + NH3, chromatogram + calibration/QC report</td><td><strong>$150 / sample</strong> ($180 online min)</td></tr>
 <tr><td><strong>PACK-10 / PACK-25</strong></td><td>Prepaid longitudinal study blocks (10 or 25 plasma/urine samples, valid 12 months)</td><td><strong>$1,250 / $3,125</strong> ($125/sample)</td></tr>
 <tr><td><strong>Intact Tissue Prep Add-On</strong></td><td>Methanol/water homogenization + deproteinization for muscle, liver, brain, or seedlings</td><td><strong>+$75 to +$100 / sample</strong></td></tr>
-<tr><td><strong>48 to 72h Expedited Turnaround</strong></td><td>Priority bench queue after dry-ice receipt</td><td><strong>+50%</strong> ($300 min order)</td></tr>
+<tr><td><strong>48 to 72h Expedited Turnaround</strong></td><td>Priority bench queue after dry-ice receipt</td><td><strong>+50%</strong> ($180 min order)</td></tr>
 </tbody></table></div>
 
 <ul>
@@ -143,7 +146,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=20261209a" defer></script>
+<script src="/assets/site.js?v=20261209b" defer></script>
 <script src="/assets/anim.js?v=20261009a" defer></script>
 <script src="/assets/consent.js" defer></script>
 <script src="/assets/track.js" defer></script>

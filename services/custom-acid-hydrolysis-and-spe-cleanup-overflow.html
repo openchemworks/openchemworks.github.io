@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261203a">
+<link rel="stylesheet" href="/assets/site.css?v=20261209b">
 <link rel="alternate" type="application/rss+xml" title="OpenChemWorks: methods, notes and guides" href="/feed.xml">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-27TQ6F9EE9"></script>
@@ -41,7 +41,10 @@
   gtag('js', new Date());
   try{var _q=location.search;if(_q.indexOf('ocw_internal=1')>-1){localStorage.setItem('ocw-internal','1');}else if(_q.indexOf('ocw_internal=0')>-1){localStorage.removeItem('ocw-internal');}}catch(e){}
   var _ocwInt=false;try{_ocwInt=localStorage.getItem('ocw-internal')==='1';}catch(e){}
-  if(location.hostname==='openchemworks.com'&&!_ocwInt){gtag('config', 'G-27TQ6F9EE9');}
+  var _ocwPg=(function(p){p=String(p||'').toLowerCase();var r=[['qc_proof',/^\/qc/],['bench_notes',/^\/bench-notes/],['cdmo',/contract-manufacturers|lab-overflow|cleanup-overflow|subcontract|analyzer-vs-send-out|method-development/],['bioprocess',/cell-culture|spent-media|fermentation|cell-and-gene|cultivated-meat|cell-free|bioreactor|ammonia-cell|^\/notes|peptones|ammonia-glutamine|depletion-atlas|overflow|\/analytes\/ammonia|bioprocess-ai/],['supplement_food',/supplement|creatine|protein-content|sports-nutrition|protein-powders|protein-bars|protein-drink|protein-amino-spiking|verify-bcaa|food|sauces|seasoning|pet-food|animal-feed|plant-based|hydrolysates|label|collagen|homemade|nitrogen-math|medical-nutrition|pre-compliance|biostimulants|peptide-net/],['preclinical_geochem',/plasma|urine|sediment-soil-thaa/],['lab_shoppers',/^\/$|^\/index|^\/go|^\/services\/?$|^\/services\/(amino-acid-analysis|total-amino-acid-analysis|accq-tag|overnight|sample-submission|coa-analytical)|^\/pricing|^\/quote|^\/about|choosing-an-amino-acid-analysis|price-index|amino-acid-analysis-cost|amino-acid-testing-cost|accredited-amino-acid|how-much-sample|^\/(insights|applications|jobs|tools)\/?$/],['method_learners',/^\/methods|choosing-an-amino-acid-method|hydrolysis-losses|reading-a-lab-report|unit-converter/],['curiosity',/^\/analytes|nitrogen-conversion|protein-quality|essential-amino|free-glutamate|free-vs-total|what-does-an-amino-acid-panel/]];for(var i=0;i<r.length;i++){if(r[i][1].test(p))return r[i][0];}return 'other';})(location.pathname);
+  var _ocwExp='';try{var _em=document.querySelector('meta[name="ocw-exp"]');if(_em){_ocwExp=String(_em.getAttribute('content')||'').slice(0,40);}}catch(e){}
+  window._ocwGroup=_ocwPg;window._ocwExp=_ocwExp;
+  if(location.hostname==='openchemworks.com'&&!_ocwInt){var _cfg={page_group:_ocwPg,exp:_ocwExp||'none'};gtag('set',_cfg);gtag('config', 'G-27TQ6F9EE9', _cfg);}
 </script>
 </head>
 <body>
@@ -82,7 +85,7 @@
 <div class="table-wrap"><table><thead><tr><th>Overflow Package</th><th>Chemistry &amp; Prep Steps</th><th>Deliverables Returned</th><th>Reference Pricing</th></tr></thead><tbody>
 <tr><td><strong><code>AA-T</code> Hydrolysis + AQC Profile</strong></td><td>6 M HCl hydrolysis (110 C, 24 h), acid neutralization, AQC derivatization &amp; C18 HPLC-UV/FLD</td><td>16-analyte profile (g/100 g &amp; mol%), raw chromatograms, calibration &amp; blank QC</td><td><strong>$230/sample</strong> liquids · <strong>$260/sample</strong> solids (+$30 <code>PREP-1</code>)</td></tr>
 <tr><td><strong><code>GEOCH-THAA</code> Bulk THAA Isolation + QC</strong></td><td>6 M HCl hydrolysis on dried sediment/soil/biomass, <code>Dowex 50W-X8</code> (H+ form) cation-exchange cleanup, NH4OH elution, dry-down</td><td>Purified, desalted dry THAA vials + residual hydrolysate/solid return + 5-10% AQC-HPLC QC</td><td><strong>$295-$350/sample</strong> (tiered by batch size; $325 standard)</td></tr>
-<tr><td><strong>Custom Multi-Leg Batch Prep</strong></td><td>Solvent/HCl extraction, 10 kDa ultrafiltration or cold precipitation, or blinded aliquot splitting ahead of client LC-MS</td><td>Prepared extracts or dried vials shipped cold/dry with batch blank and surrogate logs</td><td>Quoted by email after matrix review ($250-$300 min)</td></tr>
+<tr><td><strong>Custom Multi-Leg Batch Prep</strong></td><td>Solvent/HCl extraction, 10 kDa ultrafiltration or cold precipitation, or blinded aliquot splitting ahead of client LC-MS</td><td>Prepared extracts or dried vials shipped cold/dry with batch blank and surrogate logs</td><td>Quoted by email after matrix review ($180 min)</td></tr>
 </tbody></table></div>
 
 <h2 id="why-outsource">Why labs &amp; primes outsource hydrolysis and SPE cleanup</h2>
@@ -140,7 +143,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=20261209a" defer></script>
+<script src="/assets/site.js?v=20261209b" defer></script>
 <script src="/assets/anim.js?v=20261009a" defer></script>
 <script src="/assets/consent.js" defer></script>
 <script src="/assets/track.js" defer></script>

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261208a">
+<link rel="stylesheet" href="/assets/site.css?v=20261209b">
 <link rel="alternate" type="application/rss+xml" title="OpenChemWorks: methods, notes and guides" href="/feed.xml">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-27TQ6F9EE9"></script>
@@ -43,7 +43,10 @@
 
   try{var _q=location.search;if(_q.indexOf('ocw_internal=1')>-1){localStorage.setItem('ocw-internal','1');}else if(_q.indexOf('ocw_internal=0')>-1){localStorage.removeItem('ocw-internal');}}catch(e){}
   var _ocwInt=false;try{_ocwInt=localStorage.getItem('ocw-internal')==='1';}catch(e){}
-  if(location.hostname==='openchemworks.com'&&!_ocwInt){gtag('config', 'G-27TQ6F9EE9');}
+  var _ocwPg=(function(p){p=String(p||'').toLowerCase();var r=[['qc_proof',/^\/qc/],['bench_notes',/^\/bench-notes/],['cdmo',/contract-manufacturers|lab-overflow|cleanup-overflow|subcontract|analyzer-vs-send-out|method-development/],['bioprocess',/cell-culture|spent-media|fermentation|cell-and-gene|cultivated-meat|cell-free|bioreactor|ammonia-cell|^\/notes|peptones|ammonia-glutamine|depletion-atlas|overflow|\/analytes\/ammonia|bioprocess-ai/],['supplement_food',/supplement|creatine|protein-content|sports-nutrition|protein-powders|protein-bars|protein-drink|protein-amino-spiking|verify-bcaa|food|sauces|seasoning|pet-food|animal-feed|plant-based|hydrolysates|label|collagen|homemade|nitrogen-math|medical-nutrition|pre-compliance|biostimulants|peptide-net/],['preclinical_geochem',/plasma|urine|sediment-soil-thaa/],['lab_shoppers',/^\/$|^\/index|^\/go|^\/services\/?$|^\/services\/(amino-acid-analysis|total-amino-acid-analysis|accq-tag|overnight|sample-submission|coa-analytical)|^\/pricing|^\/quote|^\/about|choosing-an-amino-acid-analysis|price-index|amino-acid-analysis-cost|amino-acid-testing-cost|accredited-amino-acid|how-much-sample|^\/(insights|applications|jobs|tools)\/?$/],['method_learners',/^\/methods|choosing-an-amino-acid-method|hydrolysis-losses|reading-a-lab-report|unit-converter/],['curiosity',/^\/analytes|nitrogen-conversion|protein-quality|essential-amino|free-glutamate|free-vs-total|what-does-an-amino-acid-panel/]];for(var i=0;i<r.length;i++){if(r[i][1].test(p))return r[i][0];}return 'other';})(location.pathname);
+  var _ocwExp='';try{var _em=document.querySelector('meta[name="ocw-exp"]');if(_em){_ocwExp=String(_em.getAttribute('content')||'').slice(0,40);}}catch(e){}
+  window._ocwGroup=_ocwPg;window._ocwExp=_ocwExp;
+  if(location.hostname==='openchemworks.com'&&!_ocwInt){var _cfg={page_group:_ocwPg,exp:_ocwExp||'none'};gtag('set',_cfg);gtag('config', 'G-27TQ6F9EE9', _cfg);}
 </script>
 </head>
 <body>
@@ -77,6 +80,15 @@
 <p class="lead">A fast, independent small-molecule HPLC laboratory in Davis, California covering Supplements &amp; Gummies, Amino Acids &amp; Collagen, 15 uL Blood/Plasma &amp; Urine (RUO), Bioprocess Spent Media, and Specialty Actives &amp; Lab Overflow.</p><div class="actions"><a class="btn btn-orange" data-cta-slot="about_hero_email" href="mailto:info@openchemworks.com?subject=Small-Molecule%20HPLC%20Inquiry">No forms needed: Email your samples</a><a class="btn btn-outline-white" data-cta-slot="about_hero_qc" href="/qc/method-verification-and-chromatograms">Inspect live QC chromatograms</a></div></div>
 </div>
 </section>
+<section class="trust-strip" aria-label="Laboratory guarantees">
+  <div class="container">
+    <ul class="trust-list">
+      <li><strong>PhD analytical chemist-led (Davis, CA)</strong><span>Fast pre-flight R&amp;D lab (non-ISO 17025): catch bad lots for $180 in 3 to 5 business days before risking $2,500+ at an approved ISO TIC lab.</span></li>
+      <li><strong>$0 due to ship</strong><span>Invoiced only after we email your same-day box arrival photo (no signature required on delivery).</span></li>
+      <li><strong>Raw chromatogram + QC re-run guarantee</strong><span>Raw chromatogram and check-standard QC attached to every report, with a free re-run if QC misses +/-5%.</span></li>
+    </ul>
+  </div>
+</section>
 <section class="section"><div class="container"><div class="about">
 <img alt="Chemist working at an HPLC system" src="/img/hplc-1200.jpg"/>
 <div class="copy">
@@ -101,8 +113,8 @@
 <div class="prose"><h2>How we work</h2>
 <p>Every result is reviewed before it is reported, and every report shows the chromatogram and the QC behind the numbers. A test joins the price list only after the published method runs on our instrument with passing calibration and QC.</p>
 <p>Free amino acids are measured by AQC derivatization and HPLC with an internal standard in every sample, total amino acids the same way after 6 N HCl hydrolysis, and creatine by HPLC-UV against a reference standard, with a quality-control or check standard in every run; <a href="/methods/quality-control">how we control quality</a> explains each check.</p>
-<h3>What not accredited means for you</h3>
-<p>We are not yet accredited (ISO 17025, GLP or GMP). Our results support research, product development and process monitoring. They are not for GMP lot release or clinical diagnosis. Performance figures come from the published method; every report includes our own calibration and QC for the run, so you can judge the numbers yourself. <a href="/example-report.pdf">See an example report</a>.</p></div>
+<h3>What non-ISO 17025 means for you</h3>
+<p>We are not yet accredited (ISO 17025, GLP or GMP). Instead of paying $2,500+ and waiting weeks for a formal compliance submission on an unverified lot, use our fast pre-flight R&amp;D testing to catch bad lots for $180 in 3 to 5 business days before risking $2,500+ at an approved ISO TIC lab. Every report includes our own calibration and QC for the run, with a free re-run if QC misses +/-5%. <a href="/example-report.pdf">See an example report</a>.</p></div>
 <div class="prose"><h2>How we write</h2>
 <p>The <a href="/methods/">methods library</a>, the <a href="/applications/">application pages</a> and the <a href="/insights/">insights</a> summarize published work and explain how it bears on running and reading an amino acid analysis. Methods and research pages cite their sources. Figures and animations are made in-house, and animated chromatograms are illustrative.</p>
 <p>Prices are published on the <a href="/pricing">prices page</a>, which is the one to trust if a number elsewhere differs.</p></div>
@@ -137,7 +149,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=20261209a" defer></script>
+<script src="/assets/site.js?v=20261209b" defer></script>
 <script src="/assets/anim.js?v=20261009a" defer></script>
 <script src="/assets/consent.js" defer></script>
 <script src="/assets/track.js" defer></script>
