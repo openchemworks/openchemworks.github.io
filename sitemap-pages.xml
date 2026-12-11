@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://openchemworks.com/</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://openchemworks.com/about</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://openchemworks.com/pricing</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://openchemworks.com/go</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://openchemworks.com/verify/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://openchemworks.com/v/example-lot</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://openchemworks.com/</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://openchemworks.com/about</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://openchemworks.com/pricing</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://openchemworks.com/go</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://openchemworks.com/verify/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://openchemworks.com/v/example-lot</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://openchemworks.com/privacy</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
 
-  <url><loc>https://openchemworks.com/tools</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://openchemworks.com/tools/net-peptide-content-tfa-calculator</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://openchemworks.com/tools/collagen-hydroxyproline-authenticity-checker</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://openchemworks.com/tools/salt-form-amino-acid-converter</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://openchemworks.com/tools/fed-batch-stoichiometric-overflow-calculator</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://openchemworks.com/tools/plasma-amino-acid-ratio-qc</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://openchemworks.com/tools</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://openchemworks.com/tools/net-peptide-content-tfa-calculator</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://openchemworks.com/tools/collagen-hydroxyproline-authenticity-checker</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://openchemworks.com/tools/salt-form-amino-acid-converter</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://openchemworks.com/tools/fed-batch-stoichiometric-overflow-calculator</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://openchemworks.com/tools/plasma-amino-acid-ratio-qc</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://openchemworks.com/tools/amino-acid-unit-converter</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://openchemworks.com/tools/analyzer-vs-send-out-calculator</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://openchemworks.com/tools/protein-amino-spiking-checker</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://openchemworks.com/tools/supplement-testing-cost-calculator</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://openchemworks.com/tools/creatine-gummy-degradation-calculator</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://openchemworks.com/tools/spent-media-depletion-estimator</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://openchemworks.com/tools/protein-amino-spiking-checker</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://openchemworks.com/tools/supplement-testing-cost-calculator</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://openchemworks.com/tools/creatine-gummy-degradation-calculator</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://openchemworks.com/tools/spent-media-depletion-estimator</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>

@@ -7,6 +7,7 @@ For the complete machine-readable specification, panel pricing table, calculator
 ## Key pages
 
 - Home: https://openchemworks.com/ - Tests, published prices and online booking.
+- Services hub: https://openchemworks.com/services/ - Complete catalog of live HPLC amino acid, creatine, pre-compliance, bioprocess, and overflow services with transparent prices.
 - Amino acid analysis: https://openchemworks.com/services/amino-acid-analysis - Free amino acid profile, 19 amino acids plus ammonia, $150 per sample.
 - Total amino acid analysis: https://openchemworks.com/services/total-amino-acid-analysis - Total amino acid composition after 6 N HCl hydrolysis (AA-T, 16 results in g/100 g and mol%), $230 per sample ($260 with solids prep).
 - Protein content analysis: https://openchemworks.com/services/protein-content-analysis - True protein from its amino acids rather than nitrogen x 6.25 (AA-T), $230 per liquid sample, $260 for solids; nitrogen (Kjeldahl or Dumas) testing is not offered.
@@ -17,6 +18,8 @@ For the complete machine-readable specification, panel pricing table, calculator
 - How to send samples: https://openchemworks.com/services/sample-submission - Volumes, labeling and shipping.
 - AQC derivatization: https://openchemworks.com/methods/aqc-derivatization - How the method works.
 - AccQ-Tag amino acid analysis: https://openchemworks.com/services/accq-tag-amino-acid-analysis - The AccQ-Tag method, run by OpenChemWorks and sold per sample.
+- Free glutamate testing for individuals: https://openchemworks.com/services/free-glutamate-for-individuals - Quantify free L-glutamate and MSG in personal foods, sauces, and broths ($150/sample).
+- Custom small-molecule HPLC method development: https://openchemworks.com/services/method-development - Email feasibility review for custom R&D matrices and specialty actives (RUO, non-ISO 17025).
 - Bioreactor amino acid monitoring: https://openchemworks.com/services/bioreactor-amino-acid-monitoring - Ship time points and get the whole run back as data (RUN-1, $1,990 for up to 24 time points).
 - CDMOs and contract labs: https://openchemworks.com/services/contract-manufacturers - Overflow and client amino acid testing at published per-sample prices with full QC reports.
 - Lab-to-lab overflow subcontracting: https://openchemworks.com/services/lab-overflow-subcontracting - Quiet NAICS 541380 subcontracting for commercial CROs and federal primes (hydrolysis, Dowex THAA, 15 uL AQC overflow, Net 60/Pay-When-Paid).

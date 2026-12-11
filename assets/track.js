@@ -190,6 +190,11 @@
 
   function ctaSlot(el) {
     if (!el || !el.closest) { return 'body'; }
+    var slotted = el.closest('[data-cta-slot]');
+    if (slotted) {
+      var val = String(slotted.getAttribute('data-cta-slot') || '').trim();
+      if (val) { return val.slice(0, 60); }
+    }
     if (el.closest('header, .ubar')) { return 'header'; }
     if (el.closest('.lot-strip')) { return 'lot_strip'; }
     if (el.closest('.run-strip')) { return 'run_strip'; }
