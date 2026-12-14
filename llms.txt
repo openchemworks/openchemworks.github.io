@@ -43,6 +43,7 @@ For the complete machine-readable specification, panel pricing table, calculator
 - Sports-nutrition testing: https://openchemworks.com/services/sports-nutrition - BCAA, EAA, glutamine, taurine, and creatine label-claim checks for sports-nutrition brands ($120-$230/sample).
 - Supplement testing cost: https://openchemworks.com/jobs/supplement-testing-cost - Published per-sample prices and pre-compliance vs ISO 17025 guidance.
 - Spent media analysis: https://openchemworks.com/applications/spent-media - 19 free amino acids plus ammonia in cell culture spent media ($150/sample, $1,990 RUN-1).
+- Spent media analysis for CHO, HEK293 and cell therapy: https://openchemworks.com/applications/spent-media/cho-hek293-cell-therapy - What runs low and what builds up by cell line, what to send, and RUN-1 ($1,990 for up to 24 time points).
 - Dietary supplements testing: https://openchemworks.com/applications/dietary-supplements - Free amino acid, total amino acid, and creatine testing for powders, capsules, liquids, and gummies ($120-$230/lot).
 - Amino acid testing for food products: https://openchemworks.com/applications/food-testing - Free vs total amino acids for food products, sample amounts and prices.
 - Preclinical micro-volume plasma & urine (15 uL RUO): https://openchemworks.com/applications/preclinical-microvolume-plasma-urine-ruo - Longitudinal mouse/rat tail-bleed sparing profiling ($150/sample, $125 Pack-10/25).
