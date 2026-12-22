@@ -1,13 +1,13 @@
 # OpenChemWorks
 
-OpenChemWorks is a fast, independent small-molecule HPLC laboratory in Davis, California serving five core pillars: (1) Supplements & Gummies (Creatine & Creatinine live $120-$180, plus Early-Access Sleep & Calm and Energy/Pre-Workout panels $150-$260), (2) Amino Acids & Collagen ($150 free AA, $230-$260 6 M HCl total AA + hydroxyproline), (3) Blood, Plasma & Urine (15 uL RUO, $150), (4) Bioprocess Spent Media ($150/pt or $1,990 RUN-1), and (5) Specialty Actives & Lab Overflow (Early-Access 5-ALA & Propyl Gallate $180, custom HPLC, and 6 M HCl overflow). Every live order runs without intake forms, includes a same-day box arrival photo, and delivers chromatograms and run QC (non-ISO/IEC 17025 R&D and pre-compliance scope).
+OpenChemWorks is a fast, independent small-molecule HPLC laboratory in Davis, California serving five core pillars: (1) Supplements & Gummies (creatine and creatinine $120-$180; melatonin, L-theanine, GABA, 5-HTP, caffeine, taurine, beta-alanine, vitamins B3 and B6, NAC and curcumin $150-$260), (2) Amino Acids & Collagen ($150 free AA, $230-$260 6 M HCl total AA + hydroxyproline), (3) Blood, Plasma & Urine (15 uL RUO, $150), (4) Bioprocess Spent Media ($150/pt or $1,990 RUN-1), and (5) Specialty Actives & Lab Overflow (5-ALA & Propyl Gallate $180, custom HPLC, and 6 M HCl overflow). Every order runs without intake forms, includes a same-day box arrival photo, and delivers chromatograms and run QC (non-ISO/IEC 17025 R&D and pre-compliance scope).
 
 For the complete machine-readable specification, panel pricing table, calculators, and CSV datasets, see: https://openchemworks.com/llms-full.txt
 
 ## Key pages
 
 - Home: https://openchemworks.com/ - Tests, published prices and online booking.
-- Services hub: https://openchemworks.com/services/ - Complete catalog of live HPLC amino acid, creatine, pre-compliance, bioprocess, and overflow services with transparent prices.
+- Services hub: https://openchemworks.com/services/ - Complete catalog of HPLC amino acid, creatine, pre-compliance, bioprocess, and overflow services with transparent prices.
 - Amino acid analysis: https://openchemworks.com/services/amino-acid-analysis - Free amino acid profile, 19 amino acids plus ammonia, $150 per sample.
 - Total amino acid analysis: https://openchemworks.com/services/total-amino-acid-analysis - Total amino acid composition after 6 N HCl hydrolysis (AA-T, 16 results in g/100 g and mol%), $230 per sample ($260 with solids prep).
 - Protein content analysis: https://openchemworks.com/services/protein-content-analysis - True protein from its amino acids rather than nitrogen x 6.25 (AA-T), $230 per liquid sample, $260 for solids; nitrogen (Kjeldahl or Dumas) testing is not offered.
@@ -35,9 +35,15 @@ For the complete machine-readable specification, panel pricing table, calculator
 - Creatine testing: https://openchemworks.com/services/creatine-testing - CR-1 ($120 powders, capsules, drinks) and CR-1G ($180 gummies and chews, includes matrix spike recovery plus creatine and creatinine quantitation; +$120 uniformity CR-1U, +$100 taurine CR-1T); $180 minimum order.
 - Gummy & supplement contract manufacturers: https://openchemworks.com/services/gummy-contract-manufacturers - 3 to 5 business day HPLC pilot & production batch verification for co-packers ($180 creatine gummies, +$100 taurine, $480 stability pack, no intake forms required).
 - Formulation consultant partners: https://openchemworks.com/services/formulation-consultant-partners - Analytical HPLC lab partner beside US co-manufacturers with 10% recurring referral share or 15%/25% wholesale agency pricing.
-- Sleep & calm supplement testing (Early-Access Onboarding: Reserve First Batch): https://openchemworks.com/services/sleep-calm-gummy-testing - Melatonin, L-Theanine, GABA, 5-HTP ($260 4-active panel, $180 single gummy, $150 single powder/capsule/liquid).
-- Energy, pre-workout & nootropic testing (Early-Access Onboarding: Reserve First Batch): https://openchemworks.com/services/energy-preworkout-testing - Caffeine, Taurine, Beta-Alanine, L-Theanine, Vitamin B3 (Niacinamide), Vitamin B6 (Pyridoxine) ($260 multiplex, $150 powder/RTD, $180 gummy).
-- 5-ALA & Propyl Gallate testing (Early-Access Onboarding: Reserve First Batch): https://openchemworks.com/services/5-ala-specialty-actives-testing - Targeted quantitation for 5-Aminolevulinic Acid (5-ALA) and Propyl Gallate ($180/sample).
+- Supplement ingredient testing: https://openchemworks.com/services/supplement-ingredient-testing - One active per test: melatonin, L-theanine, GABA, 5-HTP, caffeine, taurine, beta-alanine, niacinamide, pyridoxine, NAC or curcumin ($150 powders, capsules and drinks; $180 gummies).
+- Melatonin testing: https://openchemworks.com/services/melatonin-testing - Melatonin in gummies ($180) and in powders, capsules and drops ($150) by HPLC.
+- Caffeine testing: https://openchemworks.com/services/caffeine-testing - Caffeine in pre-workouts, drinks, capsules ($150) and gummies ($180) by HPLC.
+- NAC testing: https://openchemworks.com/services/nac-testing - N-acetylcysteine in capsules, powders and drinks ($150) by HPLC.
+- Curcumin testing: https://openchemworks.com/services/curcumin-testing - Curcumin in turmeric extracts, capsules and drinks ($150) by HPLC.
+- Degree of hydrolysis testing: https://openchemworks.com/services/degree-of-hydrolysis-testing - OPA method for enzyme-treated proteins and peptones, priced by email.
+- Sleep & calm supplement testing: https://openchemworks.com/services/sleep-calm-gummy-testing - Melatonin, L-Theanine, GABA, 5-HTP ($260 4-active panel, $180 single gummy, $150 single powder/capsule/liquid).
+- Energy, pre-workout & nootropic testing: https://openchemworks.com/services/energy-preworkout-testing - Caffeine, Taurine, Beta-Alanine, L-Theanine, Vitamin B3 (Niacinamide), Vitamin B6 (Pyridoxine) ($260 multiplex, $150 powder/RTD, $180 gummy).
+- 5-ALA & Propyl Gallate testing: https://openchemworks.com/services/5-ala-specialty-actives-testing - Targeted quantitation for 5-Aminolevulinic Acid (5-ALA) and Propyl Gallate ($180/sample).
 - Nutrition clinical trial & study CRO testing (Exploratory RUO): https://openchemworks.com/services/nutrition-clinical-trial-cro-testing - Exploratory 15 uL RUO human/animal plasma & urine cohort bioanalysis ($99 at 100+, $125 at 30-99, 5-10d) + CTM potency/stability ($180 gummies, $480 3-pt pack, 15%-25% volume tiers; non-CLIA, non-GLP, non-ISO 17025).
 - Supplement lot testing: https://openchemworks.com/services/supplement-lot-testing - Every production or ingredient lot of amino acid and creatine supplements, from $125 per sample at 15+ a month ($180 minimum order).
 - Sports-nutrition testing: https://openchemworks.com/services/sports-nutrition - BCAA, EAA, glutamine, taurine, and creatine label-claim checks for sports-nutrition brands ($120-$230/sample).
@@ -85,7 +91,7 @@ For the complete machine-readable specification, panel pricing table, calculator
 - Why Stopping a C18 Column in 100% Aqueous Buffer Shifts Peaks Early: https://openchemworks.com/bench-notes/c18-phase-dewetting-early-retention-shift - Pore de-wetting (-2.5 to -3.4 min RT shift, N halved), failed aqueous restart, and single-wash 60% ACN proof.
 - Quick links & social hub: https://openchemworks.com/go - Direct links to datasets, calculators, COA verification, and sample booking.
 - Opt-in COA verification & demo record: https://openchemworks.com/verify/ and https://openchemworks.com/v/example-lot - How public QR COA verification works under RUO scope.
-- Melatonin gummy uniformity (opening Q1 2027; CR-1G/CR-1U gummy tests live): https://openchemworks.com/insights/melatonin-gummy-dose-uniformity-hplc
-- Matcha & energy drink L-theanine vs caffeine ratios (L-theanine requestable with AA-1 today; dual caffeine panel Q1 2027): https://openchemworks.com/insights/matcha-energy-drink-l-theanine-caffeine-ratio
-- Pre-workout multi-analyte HPLC (Creatine & amino acids live today; Beta-Alanine & Caffeine opening Q1 2027): https://openchemworks.com/insights/pre-workout-multi-analyte-hplc-beta-alanine-caffeine-creatine
+- Melatonin gummy uniformity: https://openchemworks.com/insights/melatonin-gummy-dose-uniformity-hplc
+- Matcha & energy drink L-theanine vs caffeine ratios: https://openchemworks.com/insights/matcha-energy-drink-l-theanine-caffeine-ratio
+- Pre-workout multi-analyte HPLC: https://openchemworks.com/insights/pre-workout-multi-analyte-hplc-beta-alanine-caffeine-creatine
 - Why High-Glutamate Powders Lose Half Their Recovery During Extraction: https://openchemworks.com/bench-notes/high-glutamate-powder-solubility-extraction-losses - Zwitterion solubility ceiling (L-Glu 8.6 g/L vs. MSG ~740 g/L), extract pH <= 2 headroom, pre-dissolved liquid spikes, and gravimetric aliquots.
