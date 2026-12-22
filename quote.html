@@ -83,7 +83,9 @@
 <div class="ob-fields">
 <label>Email *<input id="q-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
 <label>Name / Org <i>optional</i><input id="q-name" name="name" type="text" autocomplete="name" placeholder="Alex, Acme Nutrition"></label>
-<label class="full">What are you testing &amp; sample count?<textarea id="q-notes" name="notes" rows="3" placeholder="e.g. Creatine gummies (3 lots), collagen powder, or 10 spent CHO media samples. Note if you need 48-72h rush."></textarea></label>
+<label>What do you need tested? <i>optional</i><select id="q-service" name="service"><option value="">Select one</option><option data-key="amino">Amino acids (free or total)</option><option data-key="creatine">Creatine or creatinine</option><option data-key="protein">Protein content or protein powder check</option><option data-key="collagen">Collagen or hydroxyproline</option><option data-key="plasma">Plasma, serum or urine (research use only)</option><option data-key="media">Cell culture or spent media</option><option data-key="glutamate">Free glutamate / MSG</option><option data-key="sleep">Sleep or calm actives, such as melatonin (early access)</option><option data-key="energy">Energy or pre-workout actives, such as caffeine (early access)</option><option data-key="5ala">5-ALA or propyl gallate (early access)</option><option data-key="method">Custom HPLC method</option><option data-key="audit">Second opinion on a lab report</option><option data-key="overflow">Overflow from our own lab</option><option data-key="other">Something else</option></select></label>
+<label>How did you find us? <i>optional</i><select id="q-found" name="found"><option value="">Select one</option><option>Google search</option><option>ChatGPT or another AI assistant</option><option>Referral or word of mouth</option><option>Social media</option><option>Another website</option><option>Other</option></select></label>
+<label class="full">What are you testing &amp; sample count?<textarea id="q-notes" name="notes" rows="3" placeholder="e.g. 10 spent CHO media samples, 3 lots of collagen powder, or creatine gummies. Note if you need 48-72h rush."></textarea></label>
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
 </div>
 <p class="quote-msg ob-err" role="alert" hidden></p>
@@ -109,17 +111,29 @@
     var done = document.createElement('div');
     done.className = 'sent';
     done.setAttribute('role', 'status');
-    done.textContent = "Thank you. We'll reply by email to confirm timing and price.";
+    done.textContent = "Thank you. We'll reply by email to confirm timing and price. If you don't hear back, write to info@openchemworks.com.";
     form.parentNode.replaceChild(done, form);
   }
   function details() {
-    return 'What testing & count: ' + val('notes');
+    var parts = [];
+    if (val('service')) parts.push('Service: ' + val('service'));
+    parts.push('What testing & count: ' + val('notes'));
+    if (val('found')) parts.push('Found us: ' + val('found'));
+    return parts.join(' | ');
   }
   function mailtoFallback() {
     var body = 'Name / Org: ' + val('name') + '\nEmail: ' + val('email') + '\n' + details();
     window.location.href = 'mailto:info@openchemworks.com?subject=' + encodeURIComponent('Quote request') +
       '&body=' + encodeURIComponent(body);
   }
+  // Preselect the service when arriving from a service page, e.g. /quote?service=plasma
+  try {
+    var key = new URLSearchParams(location.search).get('service');
+    var list = form.elements.service.options;
+    for (var i = 0; key && i < list.length; i++) {
+      if (list[i].getAttribute('data-key') === key) { list[i].selected = true; }
+    }
+  } catch (err) {}
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     msg.hidden = true;
@@ -136,7 +150,7 @@
     params.append('entry.1173069997', details());
     params.append('entry.820294829', location.href);
     params.append('entry.1499992690', 'quote');
-    try { window.ocwTrack && window.ocwTrack('quote_submit', {page_group:'quote'}); } catch (err) {}
+    try { window.ocwTrack && window.ocwTrack('quote_submit', {page_group:'quote', service:val('service').slice(0,60), found:val('found').slice(0,60)}); } catch (err) {}
     fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: params }).then(function () {
       thanks();
     }).catch(function () {
