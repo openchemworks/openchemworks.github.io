@@ -79,7 +79,7 @@
 - Precision fermentation & cultivated meat: https://openchemworks.com/applications/fermentation and https://openchemworks.com/applications/cultivated-meat
 - Marine sediment & soil bulk THAA geochemistry (`6 M HCl` + `Dowex 50W-X8` + AQC QC, `$295-$350/sample`): https://openchemworks.com/applications/sediment-soil-thaa-geochemistry
 - Collagen, gelatin & bone broth hydroxyproline (`Hyp`) authenticity (`AA-T + Hyp`, `$250-$280/sample`): https://openchemworks.com/applications/collagen-hydroxyproline-authenticity
-- Pet food taurine (DCM) & aquaculture / insect-protein limiting amino acids (`AA-1 Taurine` `$150 + $30 solids`, `AA-T` `$230 + $30 solids`): https://openchemworks.com/applications/pet-food-aquaculture-taurine-amino-acids
+- Pet supplements, pet food taurine and aquaculture / insect-protein feeds (`AA-1 Taurine` `$150 + $30 solids`, `AA-T` `$230 + $30 solids`): https://openchemworks.com/applications/pet-food
 - Agricultural amino-acid biostimulants & liquid organic fertilizers (`AA-1 $150` / `AA-T $230 + $30 solids`): https://openchemworks.com/applications/agricultural-biostimulants-amino-acid-fertilizers
 - Research/cosmetic Net Peptide Content (`AA-T $230 + $30 solids`) & nootropic/hydration amino acids: https://openchemworks.com/applications/peptide-net-content-nootropic-amino-acids
 
